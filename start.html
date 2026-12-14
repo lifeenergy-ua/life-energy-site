@@ -121,16 +121,21 @@
   .check-list li::before{content:""; position:absolute; left:0; top:.45em; width:14px; height:8px; border-left:2px solid var(--green); border-bottom:2px solid var(--green); transform:rotate(-45deg);}
   .check-list .bonus-mark{font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#3b2c00; background:rgba(217,169,22,.25); padding:2px 8px; border-radius:100px; margin-left:4px; white-space:nowrap;}
 
-  /* Cases */
-  .cases{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-  .case{background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px; display:flex; flex-direction:column;}
-  .case .who{font-weight:700; color:var(--blue);}
-  .case .who small{display:block; font-weight:400; color:var(--muted);}
-  .case dl{margin:14px 0 0;}
-  .case dt{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green); margin-top:12px;}
-  .case dd{margin:2px 0 0;}
-  .case blockquote{margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line); font-family:var(--serif); font-style:italic; color:var(--blue);}
-  .case.placeholder{border-style:dashed; color:var(--muted);}
+  /* Відгуки */
+  .rv-grid{columns:3 280px; column-gap:20px;}
+  .rv-card{break-inside:avoid; margin-bottom:20px !important; background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; margin:0; display:flex; flex-direction:column; gap:14px; box-shadow:0 14px 34px -24px rgba(27,51,88,.3);}
+  .rv-kick{margin:0; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green);}
+  .rv-card blockquote,.rv-s blockquote{margin:0; font-size:.95rem; line-height:1.6; color:rgba(27,51,88,.85);}
+  .rv-card figcaption,.rv-s figcaption{display:flex; align-items:center; gap:10px; margin-top:auto;}
+  .rv-av{flex:0 0 38px; width:38px; height:38px; border-radius:50%; background:#0A478D; color:#fff; font-weight:700; font-size:.8rem; display:flex; align-items:center; justify-content:center;}
+  .rv-who{font-weight:700; font-size:.9rem; color:#0A478D; line-height:1.3; word-break:break-word;}
+  .rv-who small{display:block; font-weight:400; font-size:.78rem; color:rgba(27,51,88,.6);}
+  .rv-wall-title{margin:40px 0 16px; font-size:1.15rem;}
+  .rv-wall{columns:3 260px; column-gap:16px;}
+  .rv-s{break-inside:avoid; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:0 0 16px; display:flex; flex-direction:column; gap:10px;}
+  .rv-s .rv-av{flex-basis:30px; width:30px; height:30px; font-size:.7rem; background:#317A29;}
+  .rv-note{margin-top:26px; font-size:.88rem; color:rgba(27,51,88,.6);}
+  .rv-more{display:inline-block; margin-top:18px; font-weight:700; color:#0A478D;}
 
   /* About */
   .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:start;}
@@ -228,7 +233,7 @@
 
   @media (max-width:900px){
     .hero-grid,.two-col,.about-grid,.free-grid{grid-template-columns:1fr;}
-    .results,.cases{grid-template-columns:1fr 1fr;}
+    .results{grid-template-columns:1fr 1fr;}
     .ladder-track{grid-template-columns:repeat(3,1fr); align-items:stretch;}
     .ladder-track .step-card{margin-top:0 !important;}
     .ladder-base,.ladder-legend{display:none;}
@@ -241,7 +246,7 @@
   }
   @media (max-width:560px){
     section{padding:56px 0;}
-    .pain-list,.results,.cases,.ladder-track,.founders{grid-template-columns:1fr;}
+    .pain-list,.results,.ladder-track,.founders{grid-template-columns:1fr;}
     .mentors-grid{grid-template-columns:1fr 1fr;}
     .module-body{padding:0 18px 18px;}
     .btn-row .btn{width:100%;}
@@ -263,7 +268,7 @@
       <li><a href="index.html">← Головна</a></li>
       <li><a href="#program">Програма</a></li>
       <li><a href="#format">Формат</a></li>
-      <li><a href="#cases">Кейси</a></li>
+      <li><a href="#reviews">Відгуки</a></li>
       <li><a href="#price">Ціна</a></li>
       <li><a href="#faq">Питання</a></li>
     </ul>
@@ -493,45 +498,22 @@
   </div>
 </section>
 
-<!-- 6. КЕЙСИ -->
-<!-- ЯК ДОДАТИ КЕЙС: скопіюйте блок <article class="case">…</article> і замініть текст.
-     Публікуємо лише справжні історії, з дозволу людини. Блоки з class="case placeholder" видалити. -->
-<section id="cases">
+<!-- 6. ВІДГУКИ -->
+<!-- ВІДГУКИ: справжні відгуки з Instagram, текст без змін. Кейси додамо, коли будуть реальні історії з цифрами та дозволом. -->
+<section id="reviews">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Кейси</p>
-      <h2>Історії людей, які навели лад у фінансах</h2>
-      <p>Справжні історії наших учасників — публікуємо з їхнього дозволу.</p>
+      <p class="eyebrow">Відгуки</p>
+      <h2>Що кажуть люди, які працюють з Іриною</h2>
+      <p>Клієнти, партнери й рідні — своїми словами. Справжні відгуки з Instagram, без редагування змісту.</p>
     </div>
-    <div class="cases">
-      <article class="case placeholder reveal">
-        <div class="who">Ім'я, вік<small>місто або професія</small></div>
-        <dl>
-          <dt>З чим прийшла</dt><dd>[Кейс 1 — текст від Ірини]</dd>
-          <dt>Що зробили</dt><dd>[…]</dd>
-          <dt>Результат</dt><dd>[бажано в цифрах]</dd>
-        </dl>
-        <blockquote>«[Цитата учасника]»</blockquote>
-      </article>
-      <article class="case placeholder reveal">
-        <div class="who">Ім'я, вік<small>місто або професія</small></div>
-        <dl>
-          <dt>З чим прийшов</dt><dd>[Кейс 2 — текст від Ірини]</dd>
-          <dt>Що зробили</dt><dd>[…]</dd>
-          <dt>Результат</dt><dd>[бажано в цифрах]</dd>
-        </dl>
-        <blockquote>«[Цитата учасника]»</blockquote>
-      </article>
-      <article class="case placeholder reveal">
-        <div class="who">Ім'я, вік<small>місто або професія</small></div>
-        <dl>
-          <dt>З чим прийшла</dt><dd>[Кейс 3 — текст від Ірини]</dd>
-          <dt>Що зробили</dt><dd>[…]</dd>
-          <dt>Результат</dt><dd>[бажано в цифрах]</dd>
-        </dl>
-        <blockquote>«[Цитата учасника]»</blockquote>
-      </article>
+    <div class="rv-grid">
+      <figure class="rv-card reveal"><p class="rv-kick">Без тиску — з розумінням</p><blockquote>«Дуже люблю, коли складне стає простим. Ірина саме такий спеціаліст: спокійно, зрозуміло, без тиску і без «вам терміново потрібно ось це». Після розмови з нею з&#x27;являється головне — розуміння і стратегія. Рада співпрацювати! Рекомендую від душі.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">НС</span><span class="rv-who">Наталія Стороженко<small>@natalia_storozhenko</small></span></figcaption></figure>
+      <figure class="rv-card reveal"><p class="rv-kick">Реальний практик</p><blockquote>«Вважаю великою вдачею можливість отримати досвід від такої особистості, як Ірина. Це не новоспечена спікерка, а реальний практик із реальними кейсами.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">HL</span><span class="rv-who">@hlavatskayao</span></figcaption></figure>
+      <figure class="rv-card reveal"><p class="rv-kick">Рекомендую друзям</p><blockquote>«Ірино, я дуже рада нашому знайомству. Увесь матеріал, який ви пишете, свідчить про вашу експертність у сфері фінансів і страхування! Тепер я точно знаю, кого рекомендуватиму друзям. Якраз днями подруга питала, чи не знаю я перевіреного фінансового експерта, — направляю її до вас!»</blockquote><figcaption><span class="rv-av" aria-hidden="true">MA</span><span class="rv-who">@mariyakos_astrology</span></figcaption></figure>
     </div>
+    <a class="rv-more" href="index.html#reviews">Усі відгуки →</a>
+    <p class="rv-note">Історії учасників з цифрами (кейси) з’являться тут, коли перші випускники погодяться ними поділитися.</p>
   </div>
 </section>
 

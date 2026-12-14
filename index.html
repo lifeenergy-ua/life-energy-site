@@ -43,8 +43,8 @@
   }
   nav.wrap{display:flex; align-items:center; justify-content:space-between; height:82px;}
   .brand-logo{height:36px;}
-  .nav-links{display:flex; gap:30px; list-style:none; margin:0; padding:0; font-size:.94rem; font-weight:600;}
-  .nav-links a{text-decoration:none; color:var(--navy); opacity:.82; transition:opacity .2s;}
+  .nav-links{display:flex; gap:clamp(12px,1.6vw,26px); list-style:none; margin:0; padding:0; font-size:.94rem; font-weight:600;}
+  .nav-links a{white-space:nowrap; text-decoration:none; color:var(--navy); opacity:.82; transition:opacity .2s;}
   .nav-links a:hover{opacity:1; color:var(--green);}
   .nav-cta{
     display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#fff;
@@ -193,12 +193,21 @@
   .fa-card li::before{content:"✓"; position:absolute; left:0; color:var(--green); font-weight:700;}
   .fa-text p{color:rgba(27,51,88,.72);}
 
-  /* Кейси */
-  .cases-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-  .case-card{background:#fff; border:1px dashed rgba(27,51,88,.25); border-radius:16px; padding:24px; font-size:.92rem; color:rgba(27,51,88,.7);}
-  .case-card h3{font-size:1rem;}
-  .case-card b{display:block; font-family:'IBM Plex Mono',monospace; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--green); margin-top:10px;}
-
+  /* Відгуки */
+  .rv-grid{columns:3 280px; column-gap:20px;}
+  .rv-card{break-inside:avoid; margin-bottom:20px !important; background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; margin:0; display:flex; flex-direction:column; gap:14px; box-shadow:0 14px 34px -24px rgba(27,51,88,.3);}
+  .rv-kick{margin:0; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green);}
+  .rv-card blockquote,.rv-s blockquote{margin:0; font-size:.95rem; line-height:1.6; color:rgba(27,51,88,.85);}
+  .rv-card figcaption,.rv-s figcaption{display:flex; align-items:center; gap:10px; margin-top:auto;}
+  .rv-av{flex:0 0 38px; width:38px; height:38px; border-radius:50%; background:#0A478D; color:#fff; font-weight:700; font-size:.8rem; display:flex; align-items:center; justify-content:center;}
+  .rv-who{font-weight:700; font-size:.9rem; color:#0A478D; line-height:1.3; word-break:break-word;}
+  .rv-who small{display:block; font-weight:400; font-size:.78rem; color:rgba(27,51,88,.6);}
+  .rv-wall-title{margin:40px 0 16px; font-size:1.15rem;}
+  .rv-wall{columns:3 260px; column-gap:16px;}
+  .rv-s{break-inside:avoid; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:0 0 16px; display:flex; flex-direction:column; gap:10px;}
+  .rv-s .rv-av{flex-basis:30px; width:30px; height:30px; font-size:.7rem; background:#317A29;}
+  .rv-note{margin-top:26px; font-size:.88rem; color:rgba(27,51,88,.6);}
+  .rv-more{display:inline-block; margin-top:18px; font-weight:700; color:#0A478D;}
   /* Клуби під драбиною */
   .clubs-row{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:22px;}
   .club{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; display:flex; justify-content:space-between; align-items:center; gap:16px;}
@@ -215,7 +224,6 @@
     .jstep{height:auto !important; min-height:150px;}
     .journey-legend{display:none;}
     .fa-grid{grid-template-columns:1fr;}
-    .cases-grid{grid-template-columns:1fr;}
     .clubs-row{grid-template-columns:1fr;}
     .hero-grid{grid-template-columns:1fr;}
     .hero-wave{width:520px; top:-20px; right:-140px;}
@@ -224,9 +232,12 @@
     .ladder-track{grid-template-columns:1fr;}
     .mentors-grid{grid-template-columns:repeat(2,1fr);}
     .steps-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{flex-direction:column;}
+  }
+  @media (max-width:1120px){
     .nav-links{display:none;}
     .burger{display:block;}
-    .footer-grid{flex-direction:column;}
+    .nav-links.open{display:flex; flex-direction:column; gap:14px; position:absolute; top:100%; left:0; right:0; background:#fff; padding:18px 24px 22px; border-bottom:1px solid var(--line); box-shadow:0 14px 30px -20px rgba(27,51,88,.35); z-index:60;}
   }
   @media (max-width:520px){
     .journey-steps{grid-template-columns:1fr 1fr;}
@@ -255,6 +266,7 @@
       <li><a href="start.html">Програма «Старт»</a></li>
       <li><a href="#programs">Програми</a></li>
       <li><a href="#analysis">Фінансовий аналіз</a></li>
+      <li><a href="#reviews">Відгуки</a></li>
       <li><a href="#mentors">Партнери</a></li>
       <li><a href="irina-card.html">Візитка Ірини</a></li>
     </ul>
@@ -435,18 +447,42 @@
   </div>
 </section>
 
-<!-- КЕЙСИ: замініть тексти в картках на справжні історії (з дозволу людей) -->
-<section id="cases" style="background:var(--bg-soft);">
+<!-- ВІДГУКИ: справжні відгуки з Instagram, текст без змін. Кейси додамо, коли будуть реальні історії з цифрами та дозволом. -->
+<section id="reviews" style="background:var(--bg-soft);">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Кейси</p>
-      <h2>Історії людей, які навели лад у фінансах</h2>
+      <p class="eyebrow">Відгуки</p>
+      <h2>Що кажуть люди, які працюють з Іриною</h2>
+      <p>Клієнти, партнери й рідні — своїми словами. Справжні відгуки з Instagram, без редагування змісту.</p>
     </div>
-    <div class="cases-grid">
-      <div class="case-card reveal"><h3>[Ім'я, вік]</h3><b>З чим прийшла</b>[Кейс 1]<b>Результат</b>[в цифрах]</div>
-      <div class="case-card reveal"><h3>[Ім'я, вік]</h3><b>З чим прийшов</b>[Кейс 2]<b>Результат</b>[в цифрах]</div>
-      <div class="case-card reveal"><h3>[Ім'я, вік]</h3><b>З чим прийшла</b>[Кейс 3]<b>Результат</b>[в цифрах]</div>
+    <div class="rv-grid">
+      <figure class="rv-card reveal"><p class="rv-kick">Довіра як основа</p><blockquote>«Щиро раджу познайомитися з Ірою особисто. Іра — дуже багатогранна людина, профі у своєму напрямку. І дуже важливо, що Іра — та сама людина, якій можна довіряти. А довіра — це основа будь-якого бізнесу і будь-якої справи.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">Ю</span><span class="rv-who">Юлія<small>@_web_ua_</small></span></figcaption></figure>
+      <figure class="rv-card reveal"><p class="rv-kick">Без тиску — з розумінням</p><blockquote>«Дуже люблю, коли складне стає простим. Ірина саме такий спеціаліст: спокійно, зрозуміло, без тиску і без «вам терміново потрібно ось це». Після розмови з нею з&#x27;являється головне — розуміння і стратегія. Рада співпрацювати! Рекомендую від душі.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">НС</span><span class="rv-who">Наталія Стороженко<small>@natalia_storozhenko</small></span></figcaption></figure>
+      <figure class="rv-card reveal"><p class="rv-kick">Реальний практик</p><blockquote>«Вважаю великою вдачею можливість отримати досвід від такої особистості, як Ірина. Це не новоспечена спікерка, а реальний практик із реальними кейсами.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">HL</span><span class="rv-who">@hlavatskayao</span></figcaption></figure>
+      <figure class="rv-card reveal"><p class="rv-kick">Професіоналізм з перших розмов</p><blockquote>«З перших зустрічей я звернула увагу на те, наскільки Ірина активна, відкрита і завжди готова допомогти. А її професіоналізм відчувається буквально з перших розмов: видно, що вона добре знає свою справу й постійно розвивається. Щиро рекомендую!»</blockquote><figcaption><span class="rv-av" aria-hidden="true">NA</span><span class="rv-who">@n_a_t_a_n_i_k_a</span></figcaption></figure>
+      <figure class="rv-card reveal"><p class="rv-kick">Рекомендую друзям</p><blockquote>«Ірино, я дуже рада нашому знайомству. Увесь матеріал, який ви пишете, свідчить про вашу експертність у сфері фінансів і страхування! Тепер я точно знаю, кого рекомендуватиму друзям. Якраз днями подруга питала, чи не знаю я перевіреного фінансового експерта, — направляю її до вас!»</blockquote><figcaption><span class="rv-av" aria-hidden="true">MA</span><span class="rv-who">@mariyakos_astrology</span></figcaption></figure>
+      <figure class="rv-card reveal"><p class="rv-kick">Довіряю більше за всіх</p><blockquote>«Я знаю цю людину все своє життя, бо це моя мама. Тому можу цілком чесно сказати: я ще не зустрічав фінансового консультанта, якому довіряв би більше і якого вважав би сильнішим. Для мене вона — найкращий фахівець у своїй справі.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">DD</span><span class="rv-who">@dddemidovvv<small>Син і клієнт</small></span></figcaption></figure>
+      <figure class="rv-card reveal"><p class="rv-kick">Чесність і порядність</p><blockquote>«Ірочко, ми щасливі, що в нас є такі друзі й партнери. Ти правильно сказала: нас об&#x27;єднали цінності чесності й порядності щодо всіх учасників процесу. У вас із Сашею велике майбутнє, і, бачачи вашу глибину, я розумію, що воно вже почалося.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">АМ</span><span class="rv-who">Андрій Мудрієвський<small>Партнер</small></span></figcaption></figure>
     </div>
+    <h3 class="rv-wall-title reveal">Ще теплі слова</h3>
+    <div class="rv-wall reveal">
+        <figure class="rv-s"><blockquote>«Рекомендую! Якісно, надійно та професійно!»</blockquote><figcaption><span class="rv-av" aria-hidden="true">AN</span><span class="rv-who">@andriy_._ivantsiv</span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Приємна та надійна людина, професіонал своєї справи.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">AL</span><span class="rv-who">@aleksa.odessa</span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Я знаю тебе як людину слова! Сказано — зроблено.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">AN</span><span class="rv-who">@angel_wings_fairy</span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Знайомство розкриває її несподівані для мене професійні грані, одну за одною. Не уявляю, скільки ще попереду!»</blockquote><figcaption><span class="rv-av" aria-hidden="true">ОП</span><span class="rv-who">Ольга Псарева<small>@olga_psareva_odessa</small></span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Моя фінансова опора та найрідніша людина.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">SW</span><span class="rv-who">@swtxsqx._<small>Донька і клієнтка</small></span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Дуже подобається, як ти розвиваєш свою справу. Видно, скільки душі й праці ти в це вкладаєш! Пишаюся тобою.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">FO</span><span class="rv-who">@_fox_nf_</span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Професіонал і така чудова людина, що просто обожнюю.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">І</span><span class="rv-who">Іван<small>@n666ya</small></span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Так тримати, я тобою пишаюся. Професіонал своєї справи.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">NA</span><span class="rv-who">@nataliaulanovskaia</span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Ти на своєму місці! Дуже важливо займатися тим, що подобається. Розумниця!»</blockquote><figcaption><span class="rv-av" aria-hidden="true">Л</span><span class="rv-who">Людмила<small>@matiiko_kilim</small></span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Іруся — майстриня своєї справи. Окрім того, що ця жінка чудова мати й дружина, вона ще й живе своєю справою.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">Н</span><span class="rv-who">Надія<small>@nadusha_777_</small></span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Найкращі фінансові консультанти. Дякую!»</blockquote><figcaption><span class="rv-av" aria-hidden="true">NA</span><span class="rv-who">@natali.dementeva.marketolog</span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Круто, підтверджую як клієнтка.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">OD</span><span class="rv-who">@odesskate<small>Клієнтка</small></span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Хороша й надійна людина, удачі тобі!»</blockquote><figcaption><span class="rv-av" aria-hidden="true">А</span><span class="rv-who">Алевтина<small>@alevtina.bulakh</small></span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Дякую! Дуже корисна інформація.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">AL</span><span class="rv-who">@aleksandra.kolesnikova</span></figcaption></figure>
+        <figure class="rv-s"><blockquote>«Іришо, ти молодчина, я тобою захоплююся.»</blockquote><figcaption><span class="rv-av" aria-hidden="true">KA</span><span class="rv-who">@katrine_shulga</span></figcaption></figure>
+    </div>
+    <p class="rv-note">Історії учасників з цифрами (кейси) з’являться тут, коли перші випускники погодяться ними поділитися.</p>
   </div>
 </section>
 
@@ -587,5 +623,6 @@
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 
+<script>document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".nav-links").classList.remove("open")));</script>
 </body>
 </html>
