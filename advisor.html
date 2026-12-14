@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>«Фінансовий радник» — професія з Life Energy</title>
+<meta name="description" content="Програма «Фінансовий радник» від Life Energy: фінансовий аналіз для клієнта, робота з клієнтами, практика з наставником. 17 200 грн, доступ 6 місяців.">
+<meta property="og:title" content="«Фінансовий радник» — Life Energy">
+<meta property="og:description" content="Професія фінансового радника: аналіз, клієнти, практика з наставником. 17 200 грн.">
+<meta property="og:image" content="assets/founders.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0A478D;
+    --green:#317A29;
+    --gold:#D9A916;
+    --bg:#FFFFFF;
+    --warm:#F5F3EF;
+    --ink:#2B2B2B;
+    --muted:#5E5E5E;
+    --line:rgba(10,71,141,0.12);
+    --max:1140px;
+    --serif:'Playfair Display', Georgia, serif;
+    --sans:'Golos Text', 'Segoe UI', Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--serif); font-weight:700; color:var(--blue); margin:0 0 .45em; line-height:1.2;}
+  h3{font-size:1.15rem;}
+  p{margin:0 0 1em;}
+  a{color:inherit;} img{display:block; max-width:100%;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+  .eyebrow{font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--green); font-weight:700; margin-bottom:10px;}
+  .gold-line{width:56px; height:2px; background:var(--gold); margin:14px 0 18px;}
+  .center .gold-line{margin-left:auto; margin-right:auto;}
+
+  /* Header */
+  header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:74px; gap:16px;}
+  .brand-logo{height:44px; width:auto;}
+  .nav-links{display:flex; gap:26px; list-style:none; margin:0; padding:0; font-size:.93rem; font-weight:600;}
+  .nav-links a{text-decoration:none; color:var(--blue); opacity:.85;}
+  .nav-links a:hover{opacity:1; color:var(--green);}
+  .nav-cta{background:var(--green); color:#fff; padding:11px 20px; border-radius:100px; font-weight:700; font-size:.9rem; text-decoration:none; white-space:nowrap;}
+  .nav-cta:hover{background:var(--blue);}
+  .burger{display:none; background:none; border:none; cursor:pointer; padding:8px;}
+  .burger span{display:block; width:22px; height:2px; background:var(--blue); margin:5px 0;}
+
+  /* Buttons */
+  .btn{display:inline-block; text-decoration:none; font-weight:700; font-size:.98rem; padding:14px 26px; border-radius:100px; transition:background .2s, transform .2s, border-color .2s; text-align:center; cursor:pointer; font-family:inherit; border:none;}
+  .btn-primary{background:var(--green); color:#fff;}
+  .btn-primary:hover{background:var(--blue); transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--blue); border:1.5px solid rgba(10,71,141,.3); padding:12.5px 24px;}
+  .btn-ghost:hover{border-color:var(--green); color:var(--green);}
+  .btn-row{display:flex; gap:12px; flex-wrap:wrap;}
+
+  /* Hero */
+  .hero{position:relative; overflow:hidden; padding:64px 0 56px; background:var(--warm);}
+  .hero-wave{position:absolute; bottom:-30px; left:-80px; width:900px; opacity:.55; pointer-events:none;}
+  .hero-grid{position:relative; display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center;}
+  .hero h1{font-size:clamp(2rem, 4vw, 3.1rem); letter-spacing:-.01em;}
+  .hero h1 em{color:var(--green); font-style:italic;}
+  .hero .lede{font-size:1.12rem; color:var(--ink); max-width:52ch;}
+  .hero .pains{color:var(--muted); max-width:52ch;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 26px;}
+  .chip{background:#fff; border:1px solid var(--line); border-radius:100px; padding:6px 14px; font-size:.88rem; font-weight:600; color:var(--blue);}
+  .chip.price{background:var(--blue); color:#fff; border-color:var(--blue);}
+  .photo-card{background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 30px 60px -28px rgba(10,71,141,.35); border:1px solid var(--line);}
+  .photo-card figcaption{padding:14px 20px; font-size:.88rem; color:var(--muted);}
+  .photo-card figcaption b{color:var(--blue);}
+  figure{margin:0;}
+
+  /* Sections */
+  section{padding:80px 0;}
+  section.soft{background:var(--warm);}
+  .section-head{max-width:680px; margin:0 0 40px;}
+  .section-head.center{text-align:center; margin-left:auto; margin-right:auto;}
+  .section-head h2{font-size:clamp(1.6rem, 3vw, 2.25rem);}
+  .section-head p{color:var(--muted); font-size:1.03rem;}
+
+  .pain-list{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .pain-list li{background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:12px; padding:16px 18px;}
+  .pain-list li.prof{grid-column:1 / -1; border-left-color:var(--green); color:var(--muted);}
+
+  .results{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:r;}
+  .result{background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px;}
+  .result::before{counter-increment:r; content:counter(r); display:inline-flex; width:34px; height:34px; border-radius:50%; background:var(--green); color:#fff; font-weight:700; align-items:center; justify-content:center; margin-bottom:12px;}
+  .result p{margin:0;}
+
+  /* Program */
+  .part-title{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0 0 6px;}
+  .part-title .tag{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--blue); padding:4px 10px; border-radius:100px;}
+  .part-title .tag.bonus{background:var(--gold); color:#3b2c00;}
+  details.module{background:#fff; border:1px solid var(--line); border-radius:14px; margin-bottom:10px; overflow:hidden;}
+  details.module summary{list-style:none; cursor:pointer; padding:18px 22px; display:flex; gap:16px; align-items:center; font-weight:700; color:var(--blue);}
+  details.module summary::-webkit-details-marker{display:none;}
+  details.module summary .n{flex-shrink:0; width:36px; height:36px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--serif); color:var(--blue);}
+  details.module summary .t{flex:1;}
+  details.module summary .t small{display:block; font-weight:400; color:var(--muted); font-size:.9rem;}
+  details.module summary::after{content:"+"; font-size:1.5rem; color:var(--green); font-weight:400;}
+  details.module[open] summary::after{content:"–";}
+  .module-body{padding:0 22px 20px 74px; color:var(--ink);}
+  .module-body ol{margin:0 0 12px; padding-left:18px;}
+  .module-body li{margin-bottom:4px;}
+  .task{background:var(--warm); border-radius:10px; padding:10px 14px; font-size:.94rem;}
+  .task b{color:var(--green);}
+  .bonus-box{margin-top:44px; background:#fff; border:1px dashed rgba(217,169,22,.8); border-radius:18px; padding:28px;}
+  .bonus-box ul{margin:0 0 14px; padding-left:20px;}
+  .bonus-box li{margin-bottom:5px;}
+  .honest{font-size:.93rem; color:var(--muted); background:var(--warm); border-radius:12px; padding:14px 16px; margin:0;}
+
+  /* Format */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px;}
+  .check-list{list-style:none; padding:0; margin:0;}
+  .check-list li{position:relative; padding-left:28px; margin-bottom:11px;}
+  .check-list li::before{content:""; position:absolute; left:0; top:.45em; width:14px; height:8px; border-left:2px solid var(--green); border-bottom:2px solid var(--green); transform:rotate(-45deg);}
+  .check-list .bonus-mark{font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#3b2c00; background:rgba(217,169,22,.25); padding:2px 8px; border-radius:100px; margin-left:4px; white-space:nowrap;}
+
+  /* Cases */
+  .cases{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .case{background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px; display:flex; flex-direction:column;}
+  .case .who{font-weight:700; color:var(--blue);}
+  .case .who small{display:block; font-weight:400; color:var(--muted);}
+  .case dl{margin:14px 0 0;}
+  .case dt{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green); margin-top:12px;}
+  .case dd{margin:2px 0 0;}
+  .case blockquote{margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line); font-family:var(--serif); font-style:italic; color:var(--blue);}
+  .case.placeholder{border-style:dashed; color:var(--muted);}
+
+  /* About */
+  .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:start;}
+  .about-grid .lead{font-size:1.1rem;}
+  .founders{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px;}
+  .founder{background:var(--warm); border-radius:14px; padding:18px;}
+  .founder b{color:var(--blue); display:block; font-family:var(--serif); font-size:1.08rem;}
+  .founder span{font-size:.92rem; color:var(--muted);}
+  .principles{list-style:none; padding:0; margin:0;}
+  .principles li{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; font-weight:600; color:var(--blue);}
+  .principles li span{display:block; font-weight:400; color:var(--muted); font-size:.92rem;}
+
+  /* Price */
+  .price-card{max-width:620px; margin:0 auto; text-align:center; background:#fff; border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:22px; padding:40px 32px; box-shadow:0 26px 50px -30px rgba(10,71,141,.35);}
+  .price-card .amount{font-family:var(--serif); font-size:3.2rem; font-weight:700; color:var(--blue); line-height:1;}
+  .price-card .amount small{font-size:1.4rem;}
+  .price-card .note{color:var(--muted); font-size:.92rem; margin:14px 0 0;}
+  .price-card .includes{text-align:left; margin:22px auto 26px; max-width:420px;}
+
+  /* Free steps: test + marathon */
+  .free-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .free-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px; display:flex; flex-direction:column;}
+  .free-card .label{font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green);}
+  .free-card p{color:var(--muted); flex:1;}
+  .free-card .meta{font-weight:700; color:var(--blue); margin-bottom:16px;}
+
+  /* Ladder (драбина продуктів) */
+  .ladder-track{display:grid; grid-template-columns:repeat(6,1fr); gap:14px; align-items:start; position:relative; padding-top:10px;}
+  .step-card{position:relative; background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 16px 18px; display:flex; flex-direction:column; box-shadow:0 14px 34px -24px rgba(10,71,141,.35); transition:transform .25s;}
+  .step-card:hover{transform:translateY(-4px);}
+  .ladder-track .step-card:nth-child(1){margin-top:150px;}
+  .ladder-track .step-card:nth-child(2){margin-top:120px;}
+  .ladder-track .step-card:nth-child(3){margin-top:90px;}
+  .ladder-track .step-card:nth-child(4){margin-top:60px;}
+  .ladder-track .step-card:nth-child(5){margin-top:30px;}
+  .ladder-track .step-card:nth-child(6){margin-top:0px;}
+  .step-card .stage{width:36px; height:36px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; margin-bottom:12px; font-family:var(--serif); font-size:.95rem;}
+  .step-card .kind{font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .step-card.featured{border:2px solid var(--green);}
+  .step-card .badge{position:absolute; top:-12px; left:16px; background:var(--green); color:#fff; font-size:.7rem; font-weight:700; padding:4px 10px; border-radius:100px; white-space:nowrap;}
+  .step-card h3{font-size:1.02rem; margin-bottom:4px;}
+  .step-card .price{font-weight:700; color:var(--green); font-size:.98rem; line-height:1.3;}
+  .step-card .price small{display:block; color:var(--muted); font-weight:400; font-size:.8rem; margin-top:2px;}
+  .step-card ul{list-style:none; padding:0; margin:12px 0 16px; flex:1;}
+  .step-card li{font-size:.85rem; color:var(--muted); padding-left:14px; position:relative; margin-bottom:6px; line-height:1.4;}
+  .step-card li::before{content:"—"; position:absolute; left:0; color:var(--green);}
+  .step-card a{text-align:center; text-decoration:none; font-weight:700; font-size:.85rem; border:1.5px solid rgba(10,71,141,.25); border-radius:100px; padding:9px 6px; color:var(--blue);}
+  .step-card a:hover{border-color:var(--green); color:var(--green);}
+  .step-card.featured a{background:var(--green); color:#fff; border-color:var(--green);}
+  .step-card.featured a:hover{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .ladder-base{height:3px; border-radius:3px; background:linear-gradient(90deg,var(--green),var(--blue)); margin-top:14px; opacity:.5;}
+  .ladder-legend{display:flex; justify-content:space-between; font-size:.85rem; font-weight:600; color:var(--muted); margin-top:18px; padding-top:10px; border-top:2px solid rgba(10,71,141,.15);}
+  .toggle{display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:100px; padding:4px;}
+  .toggle button{border:none; background:transparent; padding:8px 18px; border-radius:100px; font-weight:700; color:var(--blue); cursor:pointer; font-family:inherit;}
+  .toggle button.on{background:var(--blue); color:#fff;}
+  .ladder-head{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:36px;}
+  .ladder-head .section-head{margin:0;}
+  .small-note{font-size:.88rem; color:var(--muted); margin-top:18px;}
+
+  /* FAQ */
+  .faq{max-width:820px; margin:0 auto;}
+  .faq details{border-bottom:1px solid var(--line); padding:4px 0;}
+  .faq summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:700; color:var(--blue); display:flex; justify-content:space-between; gap:16px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+"; color:var(--green); font-size:1.4rem; line-height:1;}
+  .faq details[open] summary::after{content:"–";}
+  .faq details p{margin:0 0 16px; color:var(--ink);}
+
+  /* Partners */
+  .mentors-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .mentor-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px;}
+  .mentor-avatar{width:46px; height:46px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:700; margin-bottom:12px;}
+  .mentor-card h3{font-size:1rem; margin-bottom:4px;}
+  .mentor-card .role{font-size:.86rem; color:var(--muted); display:block; margin-bottom:8px; line-height:1.45;}
+  .mentor-card a.ig{font-size:.84rem; color:var(--green); text-decoration:none; font-weight:700;}
+  .mentor-card a.ig:hover{text-decoration:underline;}
+
+  /* Final */
+  .final-cta{background:var(--blue); color:#fff; text-align:center;}
+  .final-cta h2{color:#fff; font-size:clamp(1.7rem,3vw,2.4rem);}
+  .final-cta p{color:rgba(255,255,255,.85); max-width:54ch; margin:0 auto 26px;}
+  .final-cta .btn-row{justify-content:center;}
+  .final-cta .btn-ghost{color:#fff; border-color:rgba(255,255,255,.45);}
+  .final-cta .btn-ghost:hover{border-color:#fff; color:#fff; background:rgba(255,255,255,.08);}
+  .final-cta .gold-line{margin:16px auto 22px;}
+
+  footer{padding:40px 0; background:#fff; border-top:1px solid var(--line);}
+  .footer-grid{display:flex; justify-content:space-between; gap:28px; flex-wrap:wrap;}
+  footer img{height:40px; margin-bottom:10px;}
+  footer p{font-size:.85rem; color:var(--muted); margin:0 0 6px; max-width:60ch;}
+  footer a{color:var(--blue);}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1; transform:none;}
+
+  @media (max-width:900px){
+    .hero-grid,.two-col,.about-grid,.free-grid{grid-template-columns:1fr;}
+    .results,.cases{grid-template-columns:1fr 1fr;}
+    .ladder-track{grid-template-columns:repeat(3,1fr); align-items:stretch;}
+    .ladder-track .step-card{margin-top:0 !important;}
+    .ladder-base,.ladder-legend{display:none;}
+    .mentors-grid{grid-template-columns:repeat(3,1fr);}
+    .nav-links{display:none; position:absolute; top:74px; left:0; right:0; background:#fff; flex-direction:column; gap:0; padding:8px 24px 16px; border-bottom:1px solid var(--line);}
+    .nav-links.open{display:flex;}
+    .nav-links a{display:block; padding:10px 0;}
+    .burger{display:block;}
+    .nav-cta{display:none;}
+  }
+  @media (max-width:560px){
+    section{padding:56px 0;}
+    .pain-list,.results,.cases,.ladder-track,.founders{grid-template-columns:1fr;}
+    .mentors-grid{grid-template-columns:1fr 1fr;}
+    .module-body{padding:0 18px 18px;}
+    .btn-row .btn{width:100%;}
+    .brand-logo{height:38px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{transition:none; opacity:1; transform:none;}
+  }
+  :focus-visible{outline:2px solid var(--green); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" aria-label="Life Energy — на головну"><img class="brand-logo" src="assets/logo.png" alt="Life Energy"></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">← Головна</a></li>
+      <li><a href="#inside">Що входить</a></li>
+      <li><a href="#how">Як працює радник</a></li>
+      <li><a href="#price">Ціна</a></li>
+      <li><a href="#faq">Питання</a></li>
+    </ul>
+    <a class="nav-cta" href="#price">Записатися</a>
+    <button class="burger" aria-label="Меню" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <img class="hero-wave" src="assets/wave.png" alt="" aria-hidden="true">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Етап 2 · Професія</p>
+      <h1>«Фінансовий <em>радник</em>»</h1>
+      <div class="gold-line"></div>
+      <p class="lede">Для тих, хто вирішив працювати з людьми і їхніми грошима: робити фінансовий аналіз, супроводжувати клієнтів і будувати власну практику.</p>
+      <p class="pains">Навчання на реальних фінансових аналізах під супроводом наставників — практиків з багаторічним досвідом.</p>
+      <div class="hero-meta">
+        <span class="chip price">17 200 грн</span>
+        <span class="chip">доступ 6 місяців</span>
+        <span class="chip">онлайн</span>
+        <span class="chip">українською</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#price">Записатися</a>
+        <a class="btn btn-ghost" href="#inside">Що входить</a>
+      </div>
+    </div>
+    <figure class="photo-card reveal">
+      <img src="assets/founders.jpg" alt="Ірина Демидова та Олександр Попов" width="560" height="650">
+      <figcaption><b>Ірина Демидова</b> — фінансовий радник з 2013 року, понад 2000 фінансових аналізів</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="for">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Для кого</p>
+      <h2>Кому підходить програма</h2>
+    </div>
+    <ul class="pain-list">
+      <li class="reveal">Пройшли «Старт», навели лад у власних фінансах і хочете допомагати в цьому іншим.</li>
+      <li class="reveal">Шукаєте професію, яку можна поєднати з основною роботою або вести дистанційно.</li>
+      <li class="reveal">Вже працюєте у фінансовій сфері чи страхуванні й хочете системно робити фінансовий аналіз для клієнтів.</li>
+      <li class="reveal">Підприємці та експерти, які хочуть додати фінансову компетенцію до своєї практики.</li>
+      <li class="reveal prof">Рекомендуємо спершу пройти «Старт»: щоб радити іншим, треба вміти навести лад у власних фінансах.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="soft" id="inside">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Що входить</p>
+      <h2>Чого ви навчитеся</h2>
+    </div>
+    <div class="results">
+      <div class="result reveal"><p><b>Повний фінансовий аналіз для клієнта</b> — як його проводити і зрозуміло пояснювати людині.</p></div>
+      <div class="result reveal"><p><b>Робота з клієнтами</b> — перша зустріч, правильні питання, супровід.</p></div>
+      <div class="result reveal"><p><b>Продажі без тиску</b> — як чесно розповідати про продукти і переговори.</p></div>
+      <div class="result reveal"><p><b>Особистий бренд радника</b> — як про вас дізнаються і довіряють вам.</p></div>
+      <div class="result reveal"><p><b>Практика з наставником</b> на реальних фінансових аналізах.</p></div>
+      <div class="result reveal"><p><b>Підготовка до сертифікації в партнерів</b> — брокера чи компанію ви обираєте самі.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap two-col">
+    <div class="card reveal">
+      <h3>Як заробляє радник</h3>
+      <ul class="check-list">
+        <li>За фінансові аналізи й супровід власних клієнтів.</li>
+        <li>Хто хоче працювати зі страхуванням життя, ризиковим страхуванням чи банківськими продуктами — відкриває ФОП і укладає власні договори з партнерами. Life Energy допомагає їх укласти.</li>
+        <li>Скільки заробляє радник, залежить від його практики. Гарантованого доходу немає, і ми його не обіцяємо.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Чесно: це не мережевий маркетинг</h3>
+      <ul class="check-list">
+        <li>Ми не платимо за приведених людей.</li>
+        <li>Жодних відсотків з чужих угод — тільки за власну роботу з клієнтами.</li>
+        <li>Ми не просимо ваш список контактів.</li>
+        <li>Сертифікат Life Energy підтверджує проходження програми і не є ліцензією. Сертифікат партнера видає брокер або компанія, з якою ви працюватимете.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="price">
+  <div class="wrap">
+    <div class="price-card reveal">
+      <p class="eyebrow">Програма «Фінансовий радник»</p>
+      <h2>Етап 2 у шляху Life Energy</h2>
+      <div class="amount">17 200 <small>грн</small></div>
+      <ul class="check-list includes">
+        <li>Доступ до програми — 6 місяців</li>
+        <li>Практика з наставником на реальних аналізах</li>
+        <li>Підготовка до сертифікації в партнерів</li>
+      </ul>
+      <a class="btn btn-primary" href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Записатися через Telegram</a>
+      <p class="note">Спершу — коротка знайомча зустріч: розповімо про програму й відповімо на питання. Оплата в гривнях, карткою українського банку.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Часті запитання</p>
+      <h2>Відповідаємо чесно</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Чи обов'язково спершу пройти «Старт»?</summary><p>Рекомендуємо. «Старт» дає базу: як навести лад у власних фінансах і зробити фінансовий аналіз для себе. Деталі обговоримо на знайомчій зустрічі.</p></details>
+      <details><summary>Я отримаю ліцензію після навчання?</summary><p>Ні. Від Life Energy ви отримуєте сертифікат про проходження програми. Сертифікат партнера видає брокер або компанія, з якою ви працюватимете, а ліцензію чи реєстрацію ви оформлюєте не в Life Energy.</p></details>
+      <details><summary>Це мережевий маркетинг?</summary><p>Ні. У мережевому маркетингу заробляють на тих, кого привели, і на відсотках з їхніх продажів. У нас цього немає: радник отримує тільки за свою роботу зі своїми клієнтами.</p></details>
+      <details><summary>Скільки заробляє фінансовий радник?</summary><p>Залежить від практики: скільки фінансових аналізів ви робите і скількох людей супроводжуєте. Гарантованого доходу немає.</p></details>
+      <details><summary>Що далі після програми?</summary><p>За бажанням — клуб Life Energy: Telegram-група, онлайн-клуб або офлайн-клуб Professional &amp; Leader у Одесі, де регулярно з'являється свіжа інформація про ринок, закони й нові компанії.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <img src="assets/logo.png" alt="Life Energy">
+      <p>Освітня екосистема: вчимося розумітися на власних грошах, а за бажанням — освоюємо професію фінансового радника.</p>
+    </div>
+    <div>
+      <p>ФОП Попов Олександр Михайлович · Одеса, Канатна 22</p>
+      <p><a href="tel:+380938255407">+380 93 825 54 07</a></p>
+      <p>Life Energy — приватна платформа неформальної освіти. Сертифікат Life Energy підтверджує проходження програми і не є державною ліцензією чи кваліфікацією. Ми не гарантуємо дохід чи працевлаштування.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+  // Перемикач «місяць / рік» для клубів
+  document.querySelectorAll('.toggle button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.toggle button').forEach(b=>b.classList.toggle('on', b===btn));
+      const p = btn.dataset.period;
+      document.querySelectorAll('.price-sw').forEach(el=>{ el.textContent = el.dataset[p]; });
+    });
+  });
+</script>
+</body>
+</html>
