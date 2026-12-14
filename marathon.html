@@ -6,13 +6,13 @@
 <title>Фітнес-фінанс: від дивана до мільйона — Life Energy</title>
 <style>
   :root{
-    --green:#2fae6a; --green-light:#8bd18f; --blue:#2f6fae; --blue-deep:#1c3f66;
-    --yellow:#f3c34e; --bg-soft:#f6f8f7; --text:#1a2b28;
+    --green:#317A29; --green-light:#8fb88a; --blue:#0A478D; --blue-deep:#0A478D;
+    --yellow:#D9A916; --bg-soft:#F5F3EF; --text:#2B2B2B;
   }
   *{box-sizing:border-box;}
   body{
-    margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-    background:linear-gradient(180deg,#eaf6ef 0%,var(--bg-soft) 45%);
+    margin:0; font-family:'Golos Text','Segoe UI',Arial,sans-serif;
+    background:var(--bg-soft);
     color:var(--text); min-height:100vh; display:flex; justify-content:center;
     padding:22px 12px 60px;
   }
@@ -21,7 +21,14 @@
   .logo{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
   .logo-badge{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--blue));flex-shrink:0;}
   .logo-text{font-weight:700; color:var(--blue-deep);}
-  h1{font-size:1.3rem; color:var(--blue-deep); margin:4px 0 6px;}
+  h1{font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; color:var(--blue-deep); margin:4px 0 6px; line-height:1.25;}
+  .logo img{height:40px;}
+  .logo{justify-content:space-between;}
+  .logo a.back{font-size:.85rem; color:var(--blue); text-decoration:none;}
+  .about-list{margin:0 0 16px; padding-left:20px; color:#41504c; font-size:.93rem;}
+  .about-list li{margin-bottom:5px;}
+  .steps-mini{background:var(--bg-soft); border-radius:14px; padding:14px 16px; font-size:.9rem; margin:14px 0;}
+  .steps-mini b{color:var(--blue);}
   .sub{color:#5b6b66; font-size:0.94rem; margin-bottom:20px;}
   .screen{display:none;}
   .screen.active{display:block; animation:fade .25s ease;}
@@ -39,9 +46,9 @@
   .q h3{font-size:1.05rem; margin-bottom:12px;}
   .opt{display:block; width:100%; text-align:left; background:var(--bg-soft); border:2px solid transparent;
     border-radius:14px; padding:13px 15px; margin-bottom:9px; font-size:0.96rem; cursor:pointer;}
-  .opt.selected{border-color:var(--green); background:#eaf7ee; font-weight:600;}
+  .opt.selected{border-color:var(--green); background:#edf4ea; font-weight:600;}
   .nav{display:flex; justify-content:space-between; margin-top:14px;}
-  .btn{border:none; border-radius:12px; padding:12px 20px; font-size:0.94rem; cursor:pointer; font-weight:600;}
+  .btn{text-decoration:none; border:none; border-radius:12px; padding:12px 20px; font-size:0.94rem; cursor:pointer; font-weight:600;}
   .btn-primary{background:var(--green); color:#fff;}
   .btn-primary:disabled{background:#c9dfd0; cursor:not-allowed;}
   .btn-ghost{background:transparent; color:#7c8a86;}
@@ -87,87 +94,42 @@
   .footnote{font-size:0.76rem; color:#93a29d; margin-top:18px; text-align:center;}
   .error-msg{font-size:0.86rem; color:#c0392b; margin-top:6px; text-align:center;}
 </style>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="card">
 
-  <div class="logo"><div class="logo-badge"></div><div class="logo-text">Life Energy</div></div>
+  <div class="logo"><a href="index.html" aria-label="Life Energy — на головну"><img src="assets/logo.png" alt="Life Energy"></a><a class="back" href="index.html">← На сайт</a></div>
 
-  <!-- SCREEN -1: PAYWALL -->
-  <div class="screen" id="screen-paywall">
-    <h1>Марафон "Фітнес-фінанс" 🏁</h1>
-    <p class="sub">Безкоштовний тест ти вже пройшов(-ла) — сам 6-тижневий марафон з трекером і нотатками платний.</p>
+  <!-- SCREEN 1: ОПЛАТА І КОД ДОСТУПУ -->
+  <div class="screen active" id="screen-paywall">
+    <h1>Марафон «Фітнес-фінанс» 🏁</h1>
+    <p class="sub">6 тижнів по 6 маленьких дій на тиждень (1 день — вихідний). Без тиску — у твоєму темпі.</p>
+    <ul class="about-list">
+      <li>Тиждень 1–2: побачити свої гроші й розібрати завали</li>
+      <li>Тиждень 3–4: відкласти першу суму і закріпити звички</li>
+      <li>Тиждень 5–6: подушка, ризики і ціль на рік</li>
+      <li>Трекер з нотатками і Telegram-канал учасників</li>
+    </ul>
     <div class="price-box">
-      <div class="amount">€1 / 51 грн</div>
+      <div class="amount">51 грн</div>
       <div class="sub2">Разовий символічний внесок — 6 тижнів практики</div>
     </div>
     <p class="sub">Чому не безкоштовно: маленька плата підвищує шанс, що ти дійсно пройдеш марафон, а не забудеш про нього завтра. Це вже перший крок дисципліни 🙂</p>
-    <a class="btn btn-primary btn-block" id="payBtn" href="https://surl.li/jvuldg" target="_blank" rel="noopener">Оплатити €1 / 51 грн</a>
-    <p class="hint">Після оплати напиши мені особисто в Telegram і додай скріншот або чек — у відповідь надішлю код доступу.</p>
-    <input type="text" class="code-input" id="accessCode" placeholder="Введи код доступу">
+    <div class="steps-mini">
+      <b>1.</b> Оплати 51 грн (на сторінці оплати «Life Energy» введи суму 51 грн).<br>
+      <b>2.</b> Надішли чек Ірині в Telegram — у відповідь отримаєш код доступу й посилання на канал марафону.<br>
+      <b>3.</b> Введи код нижче — і марафон відкриється.
+    </div>
+    <a class="btn btn-primary btn-block" id="payBtn" href="https://surl.li/jvuldg" target="_blank" rel="noopener">Оплатити 51 грн</a>
+    <a class="btn btn-ghost btn-block" href="https://t.me/IrinaDemydova" target="_blank" rel="noopener">Надіслати чек у Telegram</a>
+    <input type="text" class="code-input" id="accessCode" placeholder="Введи код доступу, напр. LE-XXXXX" autocomplete="off">
     <button class="btn btn-primary btn-block" id="unlockBtn">Розпочати марафон →</button>
     <div class="error-msg" id="codeError"></div>
-    <a class="btn btn-ghost btn-block" href="https://t.me/IrinaDemydova" target="_blank" rel="noopener">Написати мені в Telegram і надіслати чек</a>
-  </div>
-
-  <!-- SCREEN 0: INTRO -->
-  <div class="screen active" id="screen-intro">
-    <h1>Ласкаво просимо до марафону 🏁</h1>
-    <p class="sub">6 тижнів, по 6 маленьких дій на тиждень (1 день — вихідний). Без тиску — тільки твій темп.</p>
-    <p class="sub">Спочатку — швидкий тест (3 хв), щоб зрозуміти, з чого почати саме тобі.</p>
-    <button class="btn btn-primary btn-block" id="startBtn">Почати тест →</button>
-  </div>
-
-  <!-- SCREEN 1: QUIZ -->
-  <div class="screen" id="screen-quiz">
-    <h1>Наскільки лад у твоїх фінансах?</h1>
-    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-
-    <div class="q active" data-q="0">
-      <h3>1. Чи знаєш ти точно, скільки грошей витрачаєш щомісяця?</h3>
-      <button class="opt" data-v="2">Так, веду облік</button>
-      <button class="opt" data-v="1">Приблизно уявляю</button>
-      <button class="opt" data-v="0">Ні, зовсім не рахую</button>
-    </div>
-    <div class="q" data-q="1">
-      <h3>2. Чи є в тебе фінансова подушка на 3+ місяці витрат?</h3>
-      <button class="opt" data-v="2">Так, є</button>
-      <button class="opt" data-v="1">Є, але менше ніж на 3 місяці</button>
-      <button class="opt" data-v="0">Немає</button>
-    </div>
-    <div class="q" data-q="2">
-      <h3>3. Чи маєш ти письмовий фінансовий план на рік вперед?</h3>
-      <button class="opt" data-v="2">Так</button>
-      <button class="opt" data-v="1">Тримаю в голові, не записував</button>
-      <button class="opt" data-v="0">Ні</button>
-    </div>
-    <div class="q" data-q="3">
-      <h3>4. Чи інвестуєш ти або відкладаєш гроші системно (не випадково)?</h3>
-      <button class="opt" data-v="2">Так, регулярно</button>
-      <button class="opt" data-v="1">Іноді</button>
-      <button class="opt" data-v="0">Ні</button>
-    </div>
-    <div class="q" data-q="4">
-      <h3>5. Чи відчуваєш ти впевненість у своєму фінансовому майбутньому?</h3>
-      <button class="opt" data-v="2">Так, повністю</button>
-      <button class="opt" data-v="1">Частково</button>
-      <button class="opt" data-v="0">Ні, тривожусь</button>
-    </div>
-
-    <div class="nav">
-      <button class="btn btn-ghost" id="backBtn" style="visibility:hidden;">Назад</button>
-      <button class="btn btn-primary" id="nextBtn" disabled>Далі</button>
-    </div>
-  </div>
-
-  <!-- SCREEN 2: RESULT -->
-  <div class="screen" id="screen-result">
-    <div class="result-card">
-      <div class="big" id="resultScore">0/10</div>
-      <div class="lbl">Твій фінансовий бал</div>
-    </div>
-    <p class="sub" id="resultText"></p>
-    <button class="btn btn-primary btn-block" id="beginMarathonBtn">Почати марафон 6 тижнів →</button>
+    <p class="hint" style="text-align:center;">Ще не знаєш, з чого почати? <a href="test.html" style="color:var(--blue);">Пройди безкоштовний тест</a></p>
   </div>
 
   <!-- SCREEN 3: MARATHON TRACKER -->
@@ -275,7 +237,6 @@
   // ---------- Стан ----------
   let state = loadState() || {
     unlocked: false,
-    answers: new Array(5).fill(null),
     completed: {},
     notes: {},
     streak: 0,
@@ -318,22 +279,11 @@
     "LE-XC0JC","LE-XNTCC","LE-Y9M3Z","LE-Z5OL9"
   ];
 
-  function checkDirectMarathonLink(){
-    const params = new URLSearchParams(window.location.search);
-    return params.get('marathon') === '1';
-  }
-
-  // Пряме посилання виду marathon.html?marathon=1 одразу показує оплату,
-  // минаючи безкоштовний тест.
-  if (!state.unlocked && checkDirectMarathonLink()){
-    showScreen('screen-paywall');
-  }
-
   document.getElementById('unlockBtn').addEventListener('click', () => {
     const code = document.getElementById('accessCode').value.trim().toUpperCase();
     const errorEl = document.getElementById('codeError');
     if (!code){
-      errorEl.textContent = 'Введи код доступу, який отримав(-ла) у Telegram після підтвердження оплати.';
+      errorEl.textContent = 'Введи код доступу, який ти отримав(-ла) в Telegram після оплати.';
       return;
     }
     if (VALID_CODES.indexOf(code) === -1){
@@ -350,75 +300,9 @@
     showScreen('screen-marathon');
   });
 
-  // ---------- Intro ----------
-  document.getElementById('startBtn').addEventListener('click', () => showScreen('screen-quiz'));
-
-  // ---------- Quiz ----------
-  const questions = document.querySelectorAll('#screen-quiz .q');
-  const total = questions.length;
-  let current = 0;
-  const nextBtn = document.getElementById('nextBtn');
-  const backBtn = document.getElementById('backBtn');
-  const progressBar = document.getElementById('progressBar');
-
-  function updateProgress(){ progressBar.style.width = (current/total*100) + '%'; }
-  function showQuestion(i){
-    questions.forEach(q => q.classList.remove('active'));
-    questions[i].classList.add('active');
-    backBtn.style.visibility = i === 0 ? 'hidden' : 'visible';
-    nextBtn.textContent = i === total - 1 ? 'Показати результат' : 'Далі';
-    nextBtn.disabled = state.answers[i] === null;
-    updateProgress();
-  }
-  questions.forEach((q, qi) => {
-    q.querySelectorAll('.opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        q.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.answers[qi] = parseInt(btn.dataset.v, 10);
-        saveState();
-        nextBtn.disabled = false;
-      });
-    });
-  });
-  backBtn.addEventListener('click', () => { if (current > 0){ current--; showQuestion(current); } });
-  nextBtn.addEventListener('click', () => {
-    if (current < total - 1){ current++; showQuestion(current); }
-    else { finishQuiz(); }
-  });
-
   let resultKey = '';
-  function finishQuiz(){
-    const score = state.answers.reduce((a,b) => a + b, 0);
-    const confidentCount = state.answers.filter(v => v === 2).length;
-    let text;
-    if (confidentCount >= 4){
-      resultKey = 'A';
-      text = "У тебе вже хороша база. Марафон допоможе закріпити звички та піти на професійний рівень.";
-    } else if (confidentCount >= 2){
-      resultKey = 'B';
-      text = "Ти на правильному шляху, є кілька прогалин. 6 тижнів марафону саме заповнять їх.";
-    } else {
-      resultKey = 'C';
-      text = "Чесний і дуже поширений результат. Марафон — м'який спосіб почати, без тиску.";
-    }
-    document.getElementById('resultScore').textContent = score + '/10';
-    document.getElementById('resultText').textContent = text;
-    sendEvent('quiz_completed', { result: resultKey, score });
-    showScreen('screen-result');
-  }
 
   // ---------- Marathon ----------
-  document.getElementById('beginMarathonBtn').addEventListener('click', () => {
-    if (!state.unlocked){
-      showScreen('screen-paywall');
-      return;
-    }
-    renderMarathon();
-    showScreen('screen-marathon');
-    sendEvent('marathon_started', {});
-  });
-
   function totalTasksCount(){ return plan.reduce((sum,w) => sum + w.tasks.length, 0); }
 
   function isWeekComplete(wi){
@@ -549,7 +433,7 @@
       statusEl.textContent = 'Встав, будь ласка, посилання на пост чи відео.';
       return;
     }
-    statusEl.style.color = '#2fae6a';
+    statusEl.style.color = '#317A29';
     statusEl.textContent = 'Дякуємо! Перевіримо й надішлемо подарунок у Telegram 🎁';
     sendEvent('review_submitted', { reviewLink: link });
   });
@@ -575,7 +459,7 @@
       statusMsg.textContent = "Заповни, будь ласка, ім'я та контакт.";
       return;
     }
-    statusMsg.style.color = '#2fae6a';
+    statusMsg.style.color = '#317A29';
     statusMsg.textContent = 'Надсилаємо...';
     sendEvent('lead_submitted', { name, contact }).then(() => {
       statusMsg.textContent = "Дякуємо! Ми з тобою зв'яжемось найближчим часом.";
@@ -594,7 +478,7 @@
     const payload = Object.assign({
       event: eventType,
       resultKey: resultKey,
-      score: state.answers.reduce((a,b) => a + (b||0), 0),
+      
       streak: state.streak,
       totalDone: Object.values(state.completed).filter(Boolean).length,
       source: 'fitness-finance-marathon',
@@ -608,7 +492,11 @@
   }
 
   // ---------- Init ----------
-  showQuestion(0);
+  // Хто вже ввів код — одразу потрапляє в марафон, без оплати й тесту.
+  if (state.unlocked){
+    renderMarathon();
+    showScreen('screen-marathon');
+  }
   saveState();
 </script>
 </body>
