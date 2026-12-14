@@ -626,10 +626,11 @@
         : 'Повний розбір твого рівня, усі три рівні і пам\'ятку з порадами надішлемо в Telegram.';
       const link = botLink(pts, priority);
       $('tBotBtn').href = link;
-      $('tBotBtn').onclick = () => ev('test_to_bot', { code: link.split('start=')[1], score });
+      const answers = pts.join(',') + ' · пріоритет ' + priority;
+      $('tBotBtn').onclick = () => ev('test_to_bot', { code: link.split('start=')[1], score, resultKey: lvl.name, answers });
       $('tBar').style.width = '100%';
       show('t-result');
-      if (send) ev('test_result', { code: link.split('start=')[1], score, level: lvl.name, priority });
+      if (send) ev('test_result', { code: link.split('start=')[1], score, level: lvl.name, resultKey: lvl.name, answers, priority });
     }
 
     $('tStart').addEventListener('click', () => { ev('test_start'); show('t-quiz'); renderQ(); });
