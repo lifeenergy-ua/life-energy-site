@@ -157,19 +157,37 @@
   .free-card p{color:var(--muted); flex:1;}
   .free-card .meta{font-weight:700; color:var(--blue); margin-bottom:16px;}
 
-  /* Next steps */
-  .next-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
-  .plan{background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; display:flex; flex-direction:column;}
-  .plan h3{font-size:1.08rem;}
-  .plan .price{font-weight:700; color:var(--green); font-size:1.05rem;}
-  .plan .price small{display:block; color:var(--muted); font-weight:400; font-size:.85rem;}
-  .plan ul{padding-left:18px; margin:12px 0 0; color:var(--muted); font-size:.92rem; flex:1;}
-  .plan li{margin-bottom:5px;}
-  .plan .more{margin-top:16px; font-weight:700; color:var(--blue); text-decoration:none; font-size:.92rem;}
-  .plan .more:hover{color:var(--green);}
-  .toggle{display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:100px; padding:4px; margin-bottom:22px;}
+  /* Ladder (драбина продуктів) */
+  .ladder-track{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; position:relative; align-items:end;}
+  .ladder-track::before{content:""; position:absolute; left:6%; right:6%; top:19px; height:2px; background:linear-gradient(90deg,var(--green),var(--blue)); opacity:.25;}
+  .step-card{position:relative; background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 22px; display:flex; flex-direction:column; box-shadow:0 14px 34px -24px rgba(10,71,141,.35); transition:transform .25s;}
+  .step-card:hover{transform:translateY(-4px);}
+  .ladder-track .step-card:nth-child(1){margin-bottom:0;}
+  .ladder-track .step-card:nth-child(2){margin-bottom:24px;}
+  .ladder-track .step-card:nth-child(3){margin-bottom:48px;}
+  .ladder-track .step-card:nth-child(4){margin-bottom:72px;}
+  .step-card .stage{width:40px; height:40px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; margin-bottom:16px; font-family:var(--serif);}
+  .step-card.featured{border:2px solid var(--green);}
+  .step-card .badge{position:absolute; top:-12px; right:18px; background:var(--green); color:#fff; font-size:.72rem; font-weight:700; padding:4px 10px; border-radius:100px; letter-spacing:.04em;}
+  .step-card h3{font-size:1.12rem; margin-bottom:4px;}
+  .step-card .price{font-weight:700; color:var(--green); font-size:1.05rem;}
+  .step-card .price small{display:block; color:var(--muted); font-weight:400; font-size:.85rem;}
+  .step-card ul{list-style:none; padding:0; margin:14px 0 18px; flex:1;}
+  .step-card li{font-size:.92rem; color:var(--muted); padding-left:18px; position:relative; margin-bottom:8px;}
+  .step-card li::before{content:"—"; position:absolute; left:0; color:var(--green);}
+  .step-card a{text-align:center; text-decoration:none; font-weight:700; font-size:.9rem; border:1.5px solid rgba(10,71,141,.25); border-radius:100px; padding:10px; color:var(--blue);}
+  .step-card a:hover{border-color:var(--green); color:var(--green);}
+  .step-card.featured a{background:var(--green); color:#fff; border-color:var(--green);}
+  .step-card.featured a:hover{background:var(--blue); border-color:var(--blue); color:#fff;}
+  .clubs-mini{font-size:.88rem; margin:12px 0 0;}
+  .clubs-mini div{display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px dashed var(--line);}
+  .clubs-mini b{color:var(--blue); font-weight:600;}
+  .clubs-mini span{color:var(--green); font-weight:700; white-space:nowrap;}
+  .toggle{display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:100px; padding:4px;}
   .toggle button{border:none; background:transparent; padding:8px 18px; border-radius:100px; font-weight:700; color:var(--blue); cursor:pointer; font-family:inherit;}
   .toggle button.on{background:var(--blue); color:#fff;}
+  .ladder-head{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:40px;}
+  .ladder-head .section-head{margin:0;}
   .small-note{font-size:.88rem; color:var(--muted); margin-top:18px;}
 
   /* FAQ */
@@ -181,15 +199,14 @@
   .faq details[open] summary::after{content:"–";}
   .faq details p{margin:0 0 16px; color:var(--ink);}
 
-  /* Partners (compact) */
-  .partners{padding:56px 0;}
-  .partners h2{font-size:1.4rem;}
-  .partners .section-head{margin-bottom:22px;}
-  .partner-list{display:grid; grid-template-columns:repeat(3,1fr); gap:10px 24px; list-style:none; padding:0; margin:0;}
-  .partner-list li{padding:10px 0; border-bottom:1px solid var(--line); font-size:.92rem;}
-  .partner-list b{color:var(--blue);}
-  .partner-list span{color:var(--muted);}
-  .partner-list a{color:var(--green); text-decoration:none; font-weight:600; font-size:.85rem; margin-left:4px; white-space:nowrap;}
+  /* Partners */
+  .mentors-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .mentor-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px;}
+  .mentor-avatar{width:46px; height:46px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:700; margin-bottom:12px;}
+  .mentor-card h3{font-size:1rem; margin-bottom:4px;}
+  .mentor-card .role{font-size:.86rem; color:var(--muted); display:block; margin-bottom:8px; line-height:1.45;}
+  .mentor-card a.ig{font-size:.84rem; color:var(--green); text-decoration:none; font-weight:700;}
+  .mentor-card a.ig:hover{text-decoration:underline;}
 
   /* Final */
   .final-cta{background:var(--blue); color:#fff; text-align:center;}
@@ -212,8 +229,10 @@
   @media (max-width:900px){
     .hero-grid,.two-col,.about-grid,.free-grid{grid-template-columns:1fr;}
     .results,.cases{grid-template-columns:1fr 1fr;}
-    .next-grid{grid-template-columns:1fr 1fr;}
-    .partner-list{grid-template-columns:1fr 1fr;}
+    .ladder-track{grid-template-columns:1fr 1fr;}
+    .ladder-track::before{display:none;}
+    .ladder-track .step-card{margin-bottom:0 !important;}
+    .mentors-grid{grid-template-columns:repeat(3,1fr);}
     .nav-links{display:none; position:absolute; top:74px; left:0; right:0; background:#fff; flex-direction:column; gap:0; padding:8px 24px 16px; border-bottom:1px solid var(--line);}
     .nav-links.open{display:flex;}
     .nav-links a{display:block; padding:10px 0;}
@@ -222,7 +241,8 @@
   }
   @media (max-width:560px){
     section{padding:56px 0;}
-    .pain-list,.results,.cases,.next-grid,.partner-list,.founders{grid-template-columns:1fr;}
+    .pain-list,.results,.cases,.ladder-track,.founders{grid-template-columns:1fr;}
+    .mentors-grid{grid-template-columns:1fr 1fr;}
     .module-body{padding:0 18px 18px;}
     .btn-row .btn{width:100%;}
     .brand-logo{height:38px;}
@@ -243,7 +263,8 @@
       <li><a href="#program">Програма</a></li>
       <li><a href="#cases">Кейси</a></li>
       <li><a href="#about">Про нас</a></li>
-      <li><a href="#price">Ціна</a></li>
+      <li><a href="#ladder">Шлях</a></li>
+      <li><a href="#partners">Партнери</a></li>
       <li><a href="#free">Тест і марафон</a></li>
       <li><a href="#faq">Питання</a></li>
     </ul>
@@ -587,63 +608,72 @@
   </div>
 </section>
 
-<!-- 10. ЩО ДАЛІ -->
-<section id="next">
+<!-- 10. ДРАБИНА ПРОДУКТІВ -->
+<section id="ladder">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Що далі після «Старту»</p>
-      <h2>Професія і клуб Life Energy</h2>
-      <p>За бажанням. Почати можна з будь-якого кроку, який вам зараз потрібен.</p>
+    <div class="ladder-head">
+      <div class="section-head reveal">
+        <p class="eyebrow">Шлях у Life Energy</p>
+        <h2>Драбина: від власних грошей до професії</h2>
+        <p>Кожен наступний крок будується на попередньому — і на будь-якому можна зупинитися.</p>
+      </div>
+      <div class="toggle reveal" role="group" aria-label="Період оплати клубу">
+        <button type="button" class="on" data-period="month">Клуб щомісяця</button>
+        <button type="button" data-period="year">Клуб за рік</button>
+      </div>
     </div>
-    <div class="toggle reveal" role="group" aria-label="Період оплати клубу">
-      <button type="button" class="on" data-period="month">Щомісяця</button>
-      <button type="button" data-period="year">За рік</button>
-    </div>
-    <div class="next-grid">
-      <div class="plan reveal">
+    <div class="ladder-track">
+      <div class="step-card featured reveal">
+        <span class="badge">Почніть звідси</span>
+        <div class="stage" style="background:var(--green);">01</div>
+        <h3>«Старт»</h3>
+        <div class="price">1777 грн<small>1,5 місяця · доступ 3 місяці</small></div>
+        <ul>
+          <li>Стань сам собі фінансовим радником — 7 модулів</li>
+          <li>Бонус: перші кроки в професії</li>
+          <li>Бонус: «Фінансовий навігатор» на рік</li>
+        </ul>
+        <a href="#price">Почати навчання</a>
+      </div>
+      <div class="step-card reveal">
+        <div class="stage" style="background:var(--blue);">02</div>
         <h3>«Фінансовий радник»</h3>
         <div class="price">17 200 грн<small>доступ 6 місяців</small></div>
         <ul>
           <li>Повний фінансовий аналіз для клієнта</li>
-          <li>Робота з клієнтами: перша зустріч, супровід</li>
-          <li>Продажі без тиску, особистий бренд</li>
+          <li>Робота з клієнтами, продажі без тиску</li>
+          <li>Особистий бренд радника</li>
           <li>Практика з наставником</li>
         </ul>
-        <a class="more" href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Дізнатись більше →</a>
+        <a href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Дізнатись більше</a>
       </div>
-      <div class="plan reveal">
-        <h3>Telegram-група</h3>
-        <div class="price" data-month="1000 грн / міс" data-year="10 000 грн / рік<small>2 місяці в подарунок</small>">1000 грн / міс</div>
+      <div class="step-card reveal">
+        <div class="stage" style="background:var(--gold);">03</div>
+        <h3>Клуб Life Energy</h3>
+        <div class="price">від 1000 грн / міс<small>онлайн, для всіх, хто хоче бути в курсі</small></div>
+        <div class="clubs-mini">
+          <div><b>Telegram-група</b><span class="price-sw" data-month="1000 грн/міс" data-year="10 000 грн/рік">1000 грн/міс</span></div>
+          <div><b>Онлайн-клуб</b><span class="price-sw" data-month="1500 грн/міс" data-year="15 000 грн/рік">1500 грн/міс</span></div>
+        </div>
         <ul>
-          <li>Зміни в законах про ваші гроші</li>
-          <li>Нові компанії, банки, інвесткомпанії</li>
-          <li>Без зустрічей — читаєте, коли зручно</li>
+          <li>Зміни в законах, нові компанії й банки</li>
+          <li>Онлайн-клуб: 2 зустрічі на місяць</li>
         </ul>
-        <a class="more" href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Дізнатись більше →</a>
+        <a href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Дізнатись більше</a>
       </div>
-      <div class="plan reveal">
-        <h3>Онлайн-клуб</h3>
-        <div class="price" data-month="1500 грн / міс" data-year="15 000 грн / рік<small>2 місяці в подарунок</small>">1500 грн / міс</div>
-        <ul>
-          <li>Усе з Telegram-групи</li>
-          <li>2 онлайн-зустрічі на місяць</li>
-          <li>Розбір ваших питань і кейсів групою</li>
-        </ul>
-        <a class="more" href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Дізнатись більше →</a>
-      </div>
-      <div class="plan reveal">
-        <h3>Офлайн-клуб</h3>
-        <div class="price" data-month="4000 грн / міс" data-year="44 200 грн / рік<small>замість 48 000 грн</small>">4000 грн / міс</div>
+      <div class="step-card reveal">
+        <div class="stage" style="background:var(--ink);">04</div>
+        <h3>Professional &amp; Leader</h3>
+        <div class="price"><span class="price-sw" data-month="4000 грн / міс" data-year="44 200 грн / рік">4000 грн / міс</span><small>офлайн-клуб · Одеса, Канатна 22</small></div>
         <ul>
           <li>2 зустрічі управлінського клубу (рефлексивне управління)</li>
           <li>2 зустрічі фінансового клубу</li>
           <li>2 онлайн-розбори, чат учасників</li>
-          <li>Одеса, Канатна 22</li>
         </ul>
-        <a class="more" href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Дізнатись більше →</a>
+        <a href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Дізнатись більше</a>
       </div>
     </div>
-    <p class="small-note reveal">Оплата в гривнях, карткою українського банку.</p>
+    <p class="small-note reveal">Оплата в гривнях, карткою українського банку. За річну оплату клубу — 2 місяці в подарунок (офлайн-клуб: 44 200 грн замість 48 000).</p>
   </div>
 </section>
 
@@ -667,26 +697,88 @@
   </div>
 </section>
 
-<!-- 12. ЛЕКТОРИ ТА ПАРТНЕРИ (компактно, внизу) -->
-<!-- Регалії: замініть текст у <span> на повний опис від Ірини. -->
-<section class="partners" id="partners">
+<!-- 12. НАСТАВНИКИ ТА ПАРТНЕРИ (внизу) -->
+<!-- Регалії: замініть текст у <span class="role"> на повний опис. -->
+<section id="partners">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="eyebrow">Лектори та партнери</p>
-      <h2>Хто ще навчає і проводить вебінари</h2>
+      <p class="eyebrow">Наставники та партнери</p>
+      <h2>Навчають практики зі своїх напрямків</h2>
+      <p>Засновники та експерти, які ведуть модулі й вебінари. Команда лекторів поповнюється.</p>
     </div>
-    <ul class="partner-list reveal">
-      <li><b>Ксенія Федорова</b> — <span>ринок цінних паперів</span><a href="https://instagram.com/fedorovakseniia75" target="_blank" rel="noopener">Instagram</a></li>
-      <li><b>Наталія Стороженко</b> — <span>страхування ризиків</span><a href="https://instagram.com/natalia_storozhenko" target="_blank" rel="noopener">Instagram</a></li>
-      <li><b>Олег Радкевич</b> — <span>убезпечення життя</span></li>
-      <li><b>Катерина Черниш</b> — <span>банківська система</span><a href="https://instagram.com/mala_pozhezha" target="_blank" rel="noopener">Instagram</a></li>
-      <li><b>Олександр Дідич</b> — <span>ончейн-технології, криптовалюта</span><a href="https://instagram.com/oleksandrdidych" target="_blank" rel="noopener">Instagram</a></li>
-      <li><b>Ірина Аляб'єва</b> — <span>краудінвестинг</span><a href="https://instagram.com/alaybieva_herself" target="_blank" rel="noopener">Instagram</a></li>
-      <li><b>Олена Бондарчук</b> — <span>гранти та комерційна нерухомість</span><a href="https://instagram.com/olena_bondarchuk.od" target="_blank" rel="noopener">Instagram</a></li>
-      <li><b>Наталія Улановська</b> — <span>фінансовий радник</span><a href="https://instagram.com/nataliaulanovskaia" target="_blank" rel="noopener">Instagram</a></li>
-      <li><b>Оксана Пєнкова</b> — <span>структура бізнесу, відділ продажів</span><a href="https://instagram.com/new_reality_by_oksana_penkova" target="_blank" rel="noopener">Instagram</a></li>
-      <li><b>Олександра Замороцька</b> — <span>бізнес-психолог</span><a href="https://instagram.com/aleksa.odessa" target="_blank" rel="noopener">Instagram</a></li>
-    </ul>
+    <div class="mentors-grid">
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--green);">ІД</div>
+        <h3>Ірина Демидова</h3>
+        <span class="role">Засновниця Life Energy, фінансовий радник з 2013 року (Україна, Німеччина), авторка гри «Абетка Життя»</span>
+        <a class="ig" href="https://instagram.com/irina_demydova" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--blue);">ОП</div>
+        <h3>Олександр Попов</h3>
+        <span class="role">Співзасновник Life Energy, рефлексивне управління й ораторське мистецтво, автор гри «Сократ»</span>
+        <a class="ig" href="https://instagram.com/oleksandr_popovv" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--green);">КФ</div>
+        <h3>Ксенія Федорова</h3>
+        <span class="role">Ринок цінних паперів</span>
+        <a class="ig" href="https://instagram.com/fedorovakseniia75" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--blue);">НС</div>
+        <h3>Наталія Стороженко</h3>
+        <span class="role">Страхування ризиків</span>
+        <a class="ig" href="https://instagram.com/natalia_storozhenko" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--ink);">ОР</div>
+        <h3>Олег Радкевич</h3>
+        <span class="role">Убезпечення життя</span>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--green);">КЧ</div>
+        <h3>Катерина Черниш</h3>
+        <span class="role">Банківська система</span>
+        <a class="ig" href="https://instagram.com/mala_pozhezha" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--blue);">ОД</div>
+        <h3>Олександр Дідич</h3>
+        <span class="role">Ончейн-технології нового покоління, криптовалюта</span>
+        <a class="ig" href="https://instagram.com/oleksandrdidych" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--ink);">ІА</div>
+        <h3>Ірина Аляб'єва</h3>
+        <span class="role">Краудінвестинг</span>
+        <a class="ig" href="https://instagram.com/alaybieva_herself" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--green);">ОБ</div>
+        <h3>Олена Бондарчук</h3>
+        <span class="role">Гранти та комерційна нерухомість</span>
+        <a class="ig" href="https://instagram.com/olena_bondarchuk.od" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--blue);">НУ</div>
+        <h3>Наталія Улановська</h3>
+        <span class="role">Фінансовий радник</span>
+        <a class="ig" href="https://instagram.com/nataliaulanovskaia" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--ink);">ОП</div>
+        <h3>Оксана Пєнкова</h3>
+        <span class="role">Структура бізнесу, відділ продажів</span>
+        <a class="ig" href="https://instagram.com/new_reality_by_oksana_penkova" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-avatar" style="background:var(--green);">ОЗ</div>
+        <h3>Олександра Замороцька</h3>
+        <span class="role">Бізнес-психолог</span>
+        <a class="ig" href="https://instagram.com/aleksa.odessa" target="_blank" rel="noopener">Instagram →</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -735,7 +827,7 @@
     btn.addEventListener('click',()=>{
       document.querySelectorAll('.toggle button').forEach(b=>b.classList.toggle('on', b===btn));
       const p = btn.dataset.period;
-      document.querySelectorAll('.price[data-month]').forEach(el=>{ el.innerHTML = el.dataset[p]; });
+      document.querySelectorAll('.price-sw').forEach(el=>{ el.textContent = el.dataset[p]; });
     });
   });
 </script>
