@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Навчальна платформа — Life Energy</title>
+<meta name="description" content="Особистий кабінет учня Life Energy: уроки, домашні завдання, тести й сертифікат.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0A478D; --green:#317A29; --gold:#D9A916;
+    --bg:#FFFFFF; --warm:#F5F3EF; --ink:#2B2B2B; --muted:#5E5E5E;
+    --line:rgba(10,71,141,0.12);
+    --serif:'Playfair Display', Georgia, serif;
+    --sans:'Golos Text', 'Segoe UI', Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--warm); color:var(--ink); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--serif); font-weight:700; color:var(--blue); margin:0 0 .4em; line-height:1.2;}
+  h1{font-size:clamp(1.7rem,3.2vw,2.4rem);} h2{font-size:1.45rem;} h3{font-size:1.1rem;}
+  p{margin:0 0 1em;} a{color:var(--blue);} img{display:block; max-width:100%;}
+  button,input,textarea{font-family:inherit; font-size:1rem;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 20px;}
+  .eyebrow{font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--green); font-weight:700; margin-bottom:6px;}
+  .gold-line{width:56px; height:2px; background:var(--gold); margin:12px 0 18px;}
+  .muted{color:var(--muted);} .small{font-size:.88rem;}
+
+  header{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  header .wrap{display:flex; align-items:center; justify-content:space-between; height:68px; gap:12px;}
+  .logo{height:40px; width:auto;}
+  .top-nav{display:flex; align-items:center; gap:18px; font-weight:600; font-size:.92rem;}
+  .top-nav a{text-decoration:none; color:var(--blue); opacity:.85;}
+  .top-nav a:hover{opacity:1; color:var(--green);}
+  .avatar{width:34px; height:34px; border-radius:50%; background:var(--blue); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.9rem;}
+
+  main{padding:36px 0 70px; min-height:70vh;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:20px;}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-weight:700; font-size:.95rem; padding:12px 22px; border-radius:100px; border:none; cursor:pointer; transition:background .2s, border-color .2s, color .2s;}
+  .btn-primary{background:var(--green); color:#fff;} .btn-primary:hover{background:var(--blue);}
+  .btn-ghost{background:transparent; color:var(--blue); border:1.5px solid rgba(10,71,141,.3); padding:10.5px 20px;}
+  .btn-ghost:hover{border-color:var(--green); color:var(--green);}
+  .btn[disabled]{opacity:.45; cursor:not-allowed;} .btn[disabled]:hover{background:var(--green);}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+
+  input[type=text],input[type=email],textarea{width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #dcdcd6; background:#fff; color:var(--ink);}
+  input:focus,textarea:focus{outline:none; border-color:var(--blue);}
+  label{display:block; font-weight:600; font-size:.9rem; margin:14px 0 6px; color:var(--blue);}
+  .error{color:#a33; font-size:.9rem; min-height:1.2em; margin-top:8px;}
+  .ok{color:var(--green); font-weight:600; font-size:.9rem;}
+
+  /* Login */
+  .login{max-width:460px; margin:30px auto;}
+  .login .card{padding:34px;}
+
+  /* Course card */
+  .course-card{display:flex; flex-direction:column; gap:10px;}
+  .course-card .meta{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip{background:var(--warm); border-radius:100px; padding:4px 12px; font-size:.8rem; font-weight:600; color:var(--blue);}
+  .chip.locked{background:#fff; border:1px solid var(--line); color:var(--muted);}
+  .chip.done{background:var(--green); color:#fff;}
+  .progress{height:8px; background:var(--warm); border-radius:100px; overflow:hidden;}
+  .progress > span{display:block; height:100%; background:var(--green); border-radius:100px; transition:width .4s;}
+  .course-card .actions{margin-top:auto; padding-top:8px;}
+
+  /* Course page */
+  .course-head{display:grid; grid-template-columns:1fr 300px; gap:24px; align-items:start; margin-bottom:24px;}
+  .stat{font-family:var(--serif); font-size:2.2rem; color:var(--blue); font-weight:700; line-height:1;}
+  .module{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:12px; overflow:hidden;}
+  .module summary{list-style:none; cursor:pointer; padding:16px 20px; display:flex; align-items:center; gap:14px;}
+  .module summary::-webkit-details-marker{display:none;}
+  .mod-num{width:34px; height:34px; flex:none; border-radius:50%; border:1.5px solid var(--gold); color:var(--blue); font-weight:700; display:grid; place-items:center; font-family:var(--serif);}
+  .mod-title{flex:1; font-weight:700; color:var(--blue);}
+  .mod-count{font-size:.85rem; color:var(--muted); white-space:nowrap;}
+  .lesson-list{list-style:none; margin:0; padding:0 0 8px;}
+  .lesson-list a, .lesson-list .locked-row{display:flex; align-items:center; gap:12px; padding:10px 20px 10px 68px; text-decoration:none; color:var(--ink); font-size:.95rem;}
+  .lesson-list a:hover{background:var(--warm);}
+  .locked-row{color:var(--muted) !important;}
+  .tick{width:22px; height:22px; flex:none; border-radius:50%; border:1.5px solid #cfcfc8; display:grid; place-items:center; font-size:.75rem; color:#fff;}
+  .tick.on{background:var(--green); border-color:var(--green);}
+  .tick.lock{border-style:dashed;}
+  .lesson-tags{margin-left:auto; display:flex; gap:6px;}
+  .tag{font-size:.72rem; padding:2px 8px; border-radius:100px; background:var(--warm); color:var(--muted); font-weight:600;}
+
+  /* Lesson page */
+  .lesson-layout{display:grid; grid-template-columns:1fr 300px; gap:24px; align-items:start;}
+  .crumbs{font-size:.88rem; margin-bottom:14px;} .crumbs a{text-decoration:none;}
+  .video{position:relative; aspect-ratio:16/9; background:#2B2B2B; border-radius:16px; overflow:hidden; margin-bottom:22px;}
+  .video iframe,.video video{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .video-empty{aspect-ratio:16/9; border-radius:16px; margin-bottom:22px; background:#fff; border:1.5px dashed rgba(10,71,141,.25); display:grid; place-items:center; text-align:center; color:var(--muted); padding:20px;}
+  .lesson-body{font-size:1.02rem;}
+  .lesson-body ul{padding-left:1.2em;}
+  .block{margin-top:22px;}
+  .files a{display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); text-decoration:none; font-weight:600;}
+  .q{margin-bottom:18px;} .q-title{font-weight:700; margin-bottom:8px;}
+  .opt{display:flex; gap:10px; align-items:flex-start; padding:10px 14px; border:1.5px solid #e3e3dc; border-radius:12px; margin-bottom:6px; cursor:pointer; font-weight:400; color:var(--ink); font-size:.95rem;}
+  .opt input{margin-top:5px;}
+  .opt.right{border-color:var(--green); background:rgba(49,122,41,.07);}
+  .opt.wrong{border-color:#c66; background:rgba(204,102,102,.07);}
+  .side-list{list-style:none; margin:0; padding:0; font-size:.9rem;}
+  .side-list li a,.side-list li span{display:flex; gap:10px; align-items:center; padding:7px 0; text-decoration:none; color:var(--ink);}
+  .side-list li.current a{color:var(--blue); font-weight:700;}
+  .side-list .tick{width:18px; height:18px; font-size:.65rem;}
+  .side-mod{font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--green); font-weight:700; margin:14px 0 4px;}
+  .sticky{position:sticky; top:88px; max-height:calc(100vh - 110px); overflow:auto;}
+  .complete-bar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:26px; padding-top:20px; border-top:1px solid var(--line);}
+
+  /* Certificate */
+  .cert{background:#fff; max-width:900px; margin:0 auto; aspect-ratio:1.414/1; border-radius:6px; box-shadow:0 30px 60px -30px rgba(10,71,141,.35); padding:6% 8%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; border:1px solid var(--line);}
+  .cert::before{content:""; position:absolute; inset:18px; border:1.5px solid var(--gold); border-radius:4px; pointer-events:none;}
+  .cert img{width:110px; margin-bottom:14px;}
+  .cert .c-label{letter-spacing:.24em; text-transform:uppercase; color:var(--green); font-weight:700; font-size:.85rem;}
+  .cert .c-name{font-family:var(--serif); font-style:italic; font-size:clamp(1.8rem,4.5vw,3rem); color:var(--blue); margin:10px 0 6px;}
+  .cert .c-course{font-family:var(--serif); font-size:clamp(1rem,2.2vw,1.4rem); color:var(--blue); font-weight:700; max-width:30ch;}
+  .cert .c-foot{display:flex; justify-content:space-between; width:100%; margin-top:auto; font-size:.8rem; color:var(--muted); gap:20px;}
+  .cert .c-note{font-size:.7rem; color:var(--muted); max-width:60ch; margin-top:14px;}
+
+  footer{border-top:1px solid var(--line); background:#fff; padding:24px 0; font-size:.8rem; color:var(--muted);}
+  footer a{color:var(--muted);}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(30px); opacity:0; background:var(--ink); color:#fff; padding:12px 20px; border-radius:100px; font-size:.92rem; transition:.3s; z-index:50; pointer-events:none;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:860px){
+    .course-head,.lesson-layout{grid-template-columns:1fr;}
+    .sticky{position:static; max-height:none;}
+    .top-nav .hide-sm{display:none;}
+    .lesson-list a,.lesson-list .locked-row{padding-left:20px;}
+    .lesson-tags{display:none;}
+  }
+  @media print{
+    @page{size:A4 landscape; margin:0;}
+    header,footer,.no-print,.toast{display:none !important;}
+    body,main{background:#fff; padding:0; margin:0;}
+    .wrap{max-width:none; padding:0;}
+    .cert{box-shadow:none; border:none; width:297mm; height:209mm; max-width:none; aspect-ratio:auto; border-radius:0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#/"><img class="logo" src="../assets/logo.png" alt="Life Energy"></a>
+    <nav class="top-nav" id="topNav"></nav>
+  </div>
+</header>
+
+<main><div class="wrap" id="app"></div></main>
+
+<footer class="no-print">
+  <div class="wrap">
+    Life Energy — приватна платформа неформальної освіти. Сертифікат Life Energy підтверджує проходження програми і не є державною ліцензією чи кваліфікацією. ·
+    <a href="../oferta.html">Договір оферти</a> · <a href="../privacy.html">Політика конфіденційності</a> · <a href="../index.html">На головну сайту</a>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script src="courses.js"></script>
+<script>
+(function(){
+  'use strict';
+  const CFG = window.LMS_CONFIG || {};
+  const COURSES = window.LMS_COURSES || [];
+  const CODES = window.LMS_ACCESS_CODES || [];
+  const KEY = 'le_lms_v1';
+  const app = document.getElementById('app');
+
+  // ---------- State ----------
+  function load(){
+    try{ return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); }
+    catch(e){ return blank(); }
+  }
+  function blank(){ return { user:null, unlocked:[], done:{}, homework:{}, quiz:{}, certs:{}, last:null }; }
+  let S = load();
+  function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+
+  // ---------- Helpers ----------
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2600); }
+  function send(event, extra){
+    if (!CFG.endpoint) return;
+    const u = S.user || {};
+    const body = Object.assign({ event, source:'lms', timestamp:new Date().toISOString(), name:u.name, contact:u.contact, studentId:u.id }, extra || {});
+    try{ fetch(CFG.endpoint, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body) }); }catch(e){}
+  }
+  async function sha256(text){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  const course = id => COURSES.find(c => c.id === id);
+  const lessonsOf = c => c.modules.flatMap((m, mi) => m.lessons.map(l => Object.assign({ moduleIndex:mi, moduleTitle:m.title }, l)));
+  const hasAccess = c => c.free || S.unlocked.includes(c.id);
+  function progress(c){
+    const ls = lessonsOf(c); const d = ls.filter(l => S.done[l.id]).length;
+    return { done:d, total:ls.length, pct: ls.length ? Math.round(d / ls.length * 100) : 0 };
+  }
+  function isOpen(c, lesson){
+    if (!hasAccess(c)) return false;
+    if (!c.sequential) return true;
+    const ls = lessonsOf(c); const i = ls.findIndex(l => l.id === lesson.id);
+    return i <= 0 || !!S.done[ls[i-1].id];
+  }
+  function nextLesson(c){
+    const ls = lessonsOf(c);
+    return ls.find(l => !S.done[l.id] && isOpen(c, l)) || ls[0];
+  }
+  function fmtDate(ts){ return new Date(ts).toLocaleDateString('uk-UA', { day:'numeric', month:'long', year:'numeric' }); }
+
+  function embed(url){
+    if (!url) return '';
+    let m;
+    if ((m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/)))
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))
+      return `<iframe src="https://player.vimeo.com/video/${m[1]}${m[2] ? '?h=' + m[2] : ''}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    if ((m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/)))
+      return `<iframe src="https://drive.google.com/file/d/${m[1]}/preview" allow="fullscreen" allowfullscreen></iframe>`;
+    if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) return `<video src="${esc(url)}" controls playsinline></video>`;
+    return `<iframe src="${esc(url)}" allow="fullscreen" allowfullscreen></iframe>`;
+  }
+
+  // ---------- Header ----------
+  function renderNav(){
+    const nav = $('topNav');
+    if (!S.user){ nav.innerHTML = `<a href="../index.html">Сайт Life Energy</a>`; return; }
+    const initials = S.user.name.split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
+    nav.innerHTML = `<a href="#/">Мої курси</a><a class="hide-sm" href="${esc(CFG.telegramCurator)}" target="_blank" rel="noopener">Куратор</a><a href="#/profile" title="Профіль"><span class="avatar">${esc(initials)}</span></a>`;
+  }
+
+  // ---------- Views ----------
+  function viewLogin(){
+    app.innerHTML = `
+      <div class="login">
+        <div class="eyebrow">Навчальна платформа</div>
+        <h1>Вітаємо в кабінеті учня</h1>
+        <div class="gold-line"></div>
+        <p class="muted">Тут ваші уроки, домашні завдання, тести й сертифікат. Представтеся, щоб куратор бачив ваші відповіді.</p>
+        <form class="card" id="loginForm">
+          <label for="lName">Ім'я та прізвище</label>
+          <input type="text" id="lName" autocomplete="name" required placeholder="Як писати у сертифікаті">
+          <label for="lContact">Телефон, email або нік у Telegram</label>
+          <input type="text" id="lContact" autocomplete="email" required placeholder="Щоб куратор міг з вами зв'язатися">
+          <label for="lCode">Код доступу <span class="muted small">(якщо вже маєте)</span></label>
+          <input type="text" id="lCode" autocomplete="off" placeholder="Напр. START-XXXX">
+          <div class="error" id="lErr"></div>
+          <button class="btn btn-primary" style="width:100%; margin-top:8px;">Увійти</button>
+          <p class="small muted" style="margin:14px 0 0;">Код доступу ви отримуєте від Ірини в Telegram після оплати. Прогрес зберігається в цьому браузері — у профілі можна перенести його на інший пристрій. <a href="../privacy.html">Політика конфіденційності</a>.</p>
+        </form>
+      </div>`;
+    $('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = $('lName').value.trim(), contact = $('lContact').value.trim(), code = $('lCode').value;
+      if (name.length < 2 || contact.length < 3){ $('lErr').textContent = 'Будь ласка, вкажіть ім\'я та контакт.'; return; }
+      S.user = { name, contact, id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), since: Date.now() };
+      save(); send('lms_login');
+      if (code.trim()){ const ok = await redeem(code); if (!ok) toast('Код не підійшов — його можна ввести пізніше на сторінці курсу'); }
+      route();
+    });
+  }
+
+  async function redeem(code){
+    const clean = code.trim().toUpperCase().replace(/\s+/g,'');
+    if (!clean) return false;
+    const h = await sha256('le-lms:' + clean);
+    const hit = CODES.find(c => c.hash === h);
+    if (!hit){ send('lms_invalid_code', { code: clean }); return false; }
+    const added = hit.courses.filter(id => !S.unlocked.includes(id));
+    S.unlocked.push(...added); save();
+    send('lms_code_redeemed', { code: clean, courses: hit.courses.join(', ') });
+    toast(added.length ? 'Доступ відкрито ✓' : 'Цей курс уже відкритий');
+    return true;
+  }
+
+  function courseCard(c){
+    const p = progress(c), open = hasAccess(c);
+    let chip = open ? (p.pct === 100 ? '<span class="chip done">Завершено ✓</span>' : `<span class="chip">${p.done} з ${p.total} уроків</span>`) : '<span class="chip locked">🔒 Потрібен код доступу</span>';
+    const action = !open
+      ? `<a class="btn btn-ghost" href="#/course/${c.id}">Ввести код</a>`
+      : p.pct === 100
+        ? `<div class="btn-row"><a class="btn btn-ghost" href="#/course/${c.id}">Програма</a>${c.certificate ? `<a class="btn btn-primary" href="#/certificate/${c.id}">Сертифікат</a>` : ''}</div>`
+        : `<a class="btn btn-primary" href="#/lesson/${c.id}/${nextLesson(c).id}">${p.done ? 'Продовжити' : 'Почати навчання'}</a>`;
+    return `
+      <div class="card course-card">
+        <div class="eyebrow">${esc(c.subtitle || '')}</div>
+        <h3 style="font-size:1.3rem;">${esc(c.title)}</h3>
+        <div class="meta">${chip}<span class="chip">${c.modules.length} модулів</span>${c.duration ? `<span class="chip">${esc(c.duration)}</span>` : ''}</div>
+        ${open ? `<div class="progress"><span style="width:${p.pct}%"></span></div>` : ''}
+        <p class="muted small" style="margin:0;">${esc(c.description || '')}</p>
+        <div class="actions">${action}</div>
+      </div>`;
+  }
+
+  function viewHome(){
+    const mine = COURSES.filter(hasAccess), other = COURSES.filter(c => !hasAccess(c));
+    const first = S.user.name.split(/\s+/)[0];
+    let resume = '';
+    if (S.last){ const c = course(S.last.course); const l = c && lessonsOf(c).find(x => x.id === S.last.lesson);
+      if (c && l && hasAccess(c)) resume = `<div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:26px;"><div><div class="eyebrow">Ви зупинилися тут</div><b style="color:var(--blue)">${esc(l.title)}</b><div class="small muted">${esc(c.title)}</div></div><a class="btn btn-primary" href="#/lesson/${c.id}/${l.id}">Продовжити урок</a></div>`; }
+    app.innerHTML = `
+      <div class="eyebrow">Кабінет учня</div>
+      <h1>Вітаю, ${esc(first)}!</h1>
+      <div class="gold-line"></div>
+      ${resume}
+      ${mine.length ? `<h2>Мої курси</h2><div class="grid" style="margin-bottom:36px;">${mine.map(courseCard).join('')}</div>` : `<div class="card" style="margin-bottom:30px;"><h3>У вас поки немає відкритих курсів</h3><p class="muted">Введіть код доступу, який ви отримали після оплати.</p><form id="homeCode" class="btn-row"><input type="text" id="hc" placeholder="Код доступу" style="max-width:260px;"><button class="btn btn-primary">Відкрити</button></form><div class="error" id="hcErr"></div></div>`}
+      ${other.length ? `<h2>${mine.length ? 'Інші програми' : 'Програми Life Energy'}</h2><div class="grid">${other.map(courseCard).join('')}</div>` : ''}`;
+    const f = $('homeCode');
+    if (f) f.addEventListener('submit', async e => { e.preventDefault(); if (await redeem($('hc').value)) route(); else $('hcErr').textContent = 'Код не знайдено. Перевірте написання або напишіть Ірині в Telegram.'; });
+  }
+
+  function viewCourse(id){
+    const c = course(id); if (!c) return notFound();
+    const p = progress(c), open = hasAccess(c);
+    const mods = c.modules.map((m, mi) => {
+      const d = m.lessons.filter(l => S.done[l.id]).length;
+      const rows = m.lessons.map(l => {
+        const ok = isOpen(c, l), done = !!S.done[l.id];
+        const tags = (l.video ? '<span class="tag">відео</span>' : '') + (l.homework ? '<span class="tag">завдання</span>' : '') + (l.quiz ? '<span class="tag">тест</span>' : '');
+        const tick = `<span class="tick ${done ? 'on' : ok ? '' : 'lock'}">${done ? '✓' : ''}</span>`;
+        return ok ? `<li><a href="#/lesson/${c.id}/${l.id}">${tick}<span>${esc(l.title)}</span><span class="lesson-tags">${tags}</span></a></li>`
+                  : `<li><span class="locked-row">${tick}<span>${esc(l.title)}</span><span class="lesson-tags">${open ? '<span class="tag">після попереднього</span>' : ''}</span></span></li>`;
+      }).join('');
+      const isCurrent = open && m.lessons.some(l => !S.done[l.id]) && (mi === 0 || c.modules[mi-1].lessons.every(l => S.done[l.id]));
+      return `<details class="module" ${isCurrent || !open && mi === 0 ? 'open' : ''}><summary><span class="mod-num">${mi+1}</span><span class="mod-title">${esc(m.title)}</span><span class="mod-count">${open ? d + ' / ' : ''}${m.lessons.length} уроків</span></summary><ul class="lesson-list">${rows}</ul></details>`;
+    }).join('');
+    const side = open ? `
+      <div class="card">
+        <div class="eyebrow">Ваш прогрес</div>
+        <div class="stat">${p.pct}%</div>
+        <p class="small muted" style="margin:6px 0 12px;">${p.done} з ${p.total} уроків пройдено</p>
+        <div class="progress" style="margin-bottom:18px;"><span style="width:${p.pct}%"></span></div>
+        ${p.pct === 100 ? (c.certificate ? `<a class="btn btn-primary" style="width:100%" href="#/certificate/${c.id}">Отримати сертифікат</a>` : '<span class="ok">Курс завершено ✓</span>')
+                        : `<a class="btn btn-primary" style="width:100%" href="#/lesson/${c.id}/${nextLesson(c).id}">${p.done ? 'Продовжити' : 'Почати'}</a>`}
+      </div>` : `
+      <form class="card" id="codeForm">
+        <div class="eyebrow">Доступ</div>
+        <h3>Введіть код доступу</h3>
+        <p class="small muted">Код надсилає Ірина в Telegram після оплати.</p>
+        <input type="text" id="cc" placeholder="Код доступу" autocomplete="off">
+        <div class="error" id="ccErr"></div>
+        <button class="btn btn-primary" style="width:100%;">Відкрити курс</button>
+        ${c.salesPage ? `<p class="small" style="margin:14px 0 0; text-align:center;"><a href="${esc(c.salesPage)}">Про програму й оплату →</a></p>` : ''}
+      </form>`;
+    app.innerHTML = `
+      <div class="crumbs"><a href="#/">← Мої курси</a></div>
+      <div class="course-head">
+        <div><div class="eyebrow">${esc(c.subtitle || '')}</div><h1>${esc(c.title)}</h1><div class="gold-line"></div><p class="muted">${esc(c.description || '')}</p></div>
+        ${side}
+      </div>
+      <h2>Програма</h2>
+      ${mods}`;
+    const f = $('codeForm');
+    if (f) f.addEventListener('submit', async e => { e.preventDefault(); if (await redeem($('cc').value)) route(); else $('ccErr').textContent = 'Код не знайдено. Перевірте написання.'; });
+  }
+
+  function viewLesson(cid, lid){
+    const c = course(cid); if (!c) return notFound();
+    const ls = lessonsOf(c), idx = ls.findIndex(l => l.id === lid), l = ls[idx];
+    if (!l) return notFound();
+    if (!hasAccess(c)){ location.hash = '#/course/' + c.id; return; }
+    if (!isOpen(c, l)){ toast('Спершу завершіть попередній урок'); location.hash = '#/lesson/' + c.id + '/' + nextLesson(c).id; return; }
+    S.last = { course:c.id, lesson:l.id }; save();
+    const prev = ls[idx-1], next = ls[idx+1], done = !!S.done[l.id];
+    const qState = S.quiz[l.id], hw = S.homework[l.id];
+    const quizNeeded = l.quiz && l.quiz.length && !(qState && qState.passed);
+
+    const video = l.video ? `<div class="video">${embed(l.video)}</div>`
+                          : `<div class="video-empty"><div><div style="font-size:2rem;">🎬</div><b style="color:var(--blue)">Відео з'явиться тут</b><div class="small">після запису ефіру. Поки — матеріали уроку нижче.</div></div></div>`;
+    const files = l.files && l.files.length ? `<div class="block card"><h3>Матеріали</h3><div class="files">${l.files.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">📄 ${esc(f.title)}</a>`).join('')}</div></div>` : '';
+    const homework = l.homework ? `
+      <div class="block card">
+        <div class="eyebrow">Практичне завдання</div>
+        <p style="font-weight:600;">${esc(l.homework)}</p>
+        <textarea id="hwText" rows="6" placeholder="Ваша відповідь…">${esc(hw ? hw.text : '')}</textarea>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-ghost" id="hwSend">${hw && hw.sentAt ? 'Надіслати оновлену відповідь' : 'Надіслати куратору'}</button>
+          <span class="small muted" id="hwStatus">${hw && hw.sentAt ? 'Надіслано ' + fmtDate(hw.sentAt) : 'Чернетка зберігається автоматично'}</span>
+        </div>
+      </div>` : '';
+    const quiz = l.quiz && l.quiz.length ? `
+      <div class="block card" id="quizBox">
+        <div class="eyebrow">Тест до модуля</div>
+        <p class="small muted">Щоб зарахувати урок, потрібно ${CFG.quizPassPercent || 70}% правильних відповідей. Спроб — скільки завгодно.</p>
+        ${l.quiz.map((q, qi) => `<div class="q"><div class="q-title">${qi+1}. ${esc(q.q)}</div>${q.options.map((o, oi) => `<label class="opt" data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}">${esc(o)}</label>`).join('')}</div>`).join('')}
+        <div class="btn-row"><button class="btn btn-ghost" id="quizCheck">Перевірити</button><span id="quizRes" class="small">${qState ? (qState.passed ? '<span class="ok">Тест зараховано ✓ (' + qState.score + ' з ' + qState.total + ')</span>' : 'Останній результат: ' + qState.score + ' з ' + qState.total) : ''}</span></div>
+      </div>` : '';
+
+    let sideHtml = '';
+    c.modules.forEach((m, mi) => {
+      sideHtml += `<div class="side-mod">${mi+1}. ${esc(m.title)}</div><ul class="side-list">` + m.lessons.map(x => {
+        const ok = isOpen(c, x), d = !!S.done[x.id];
+        const t = `<span class="tick ${d ? 'on' : ok ? '' : 'lock'}">${d ? '✓' : ''}</span>`;
+        return `<li class="${x.id === l.id ? 'current' : ''}">${ok ? `<a href="#/lesson/${c.id}/${x.id}">${t}${esc(x.title)}</a>` : `<span class="muted">${t}${esc(x.title)}</span>`}</li>`;
+      }).join('') + '</ul>';
+    });
+    const p = progress(c);
+
+    app.innerHTML = `
+      <div class="crumbs"><a href="#/">Мої курси</a> / <a href="#/course/${c.id}">${esc(c.title)}</a></div>
+      <div class="lesson-layout">
+        <article>
+          <div class="eyebrow">Модуль ${l.moduleIndex + 1} · ${esc(l.moduleTitle)}</div>
+          <h1>${esc(l.title)}</h1>
+          <div class="gold-line"></div>
+          ${video}
+          <div class="lesson-body">${l.text || ''}</div>
+          ${files}${homework}${quiz}
+          <div class="complete-bar">
+            <div class="btn-row">${prev ? `<a class="btn btn-ghost" href="#/lesson/${c.id}/${prev.id}">← Назад</a>` : ''}</div>
+            <div class="btn-row">
+              ${done ? '<span class="ok">Урок пройдено ✓</span>' : `<button class="btn btn-primary" id="markDone" ${quizNeeded ? 'disabled title="Спершу пройдіть тест"' : ''}>Урок пройдено ✓</button>`}
+              ${next && done ? `<a class="btn btn-primary" href="#/lesson/${c.id}/${next.id}">Далі →</a>` : ''}
+              ${!next && done && c.certificate ? `<a class="btn btn-primary" href="#/certificate/${c.id}">Сертифікат →</a>` : ''}
+            </div>
+          </div>
+          ${quizNeeded && !done ? '<p class="small muted" style="text-align:right; margin-top:8px;">Кнопка стане активною після тесту.</p>' : ''}
+        </article>
+        <aside class="sticky card">
+          <div class="eyebrow">Прогрес курсу · ${p.pct}%</div>
+          <div class="progress"><span style="width:${p.pct}%"></span></div>
+          ${sideHtml}
+          <p class="small" style="margin:18px 0 0;"><a href="${esc(CFG.telegramCurator)}" target="_blank" rel="noopener">Є питання? Написати куратору →</a></p>
+        </aside>
+      </div>`;
+    window.scrollTo(0, 0);
+
+    // Homework
+    const ta = $('hwText');
+    if (ta){
+      ta.addEventListener('input', () => { S.homework[l.id] = Object.assign({}, S.homework[l.id], { text: ta.value }); save(); });
+      $('hwSend').addEventListener('click', () => {
+        const text = ta.value.trim();
+        if (text.length < 5){ toast('Напишіть, будь ласка, відповідь'); return; }
+        S.homework[l.id] = { text, sentAt: Date.now() }; save();
+        send('lms_homework', { course: c.title, lesson: l.title, lessonId: l.id, answer: text });
+        $('hwStatus').innerHTML = '<span class="ok">Надіслано куратору ✓</span>';
+        $('hwSend').textContent = 'Надіслати оновлену відповідь';
+      });
+    }
+    // Quiz
+    const qc = $('quizCheck');
+    if (qc){
+      if (qState && qState.answers) qState.answers.forEach((a, qi) => { const r = document.querySelector(`input[name=q${qi}][value="${a}"]`); if (r) r.checked = true; });
+      qc.addEventListener('click', () => {
+        let score = 0; const answers = [];
+        let missing = false;
+        l.quiz.forEach((q, qi) => {
+          const r = document.querySelector(`input[name=q${qi}]:checked`);
+          document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(el => el.classList.remove('right','wrong'));
+          if (!r){ missing = true; answers.push(null); return; }
+          const a = +r.value; answers.push(a);
+          if (a === q.answer) score++;
+          r.closest('.opt').classList.add(a === q.answer ? 'right' : 'wrong');
+        });
+        if (missing){ toast('Дайте відповідь на всі запитання'); return; }
+        const total = l.quiz.length, passed = score / total * 100 >= (CFG.quizPassPercent || 70);
+        S.quiz[l.id] = { score, total, passed: passed || !!(qState && qState.passed), answers }; save();
+        send('lms_quiz', { course: c.title, lesson: l.title, lessonId: l.id, score, total, passed });
+        if (passed){ toast('Тест зараховано ✓'); viewLesson(cid, lid); document.getElementById('quizBox').scrollIntoView({ block:'center' }); }
+        else $('quizRes').textContent = `${score} з ${total}. Перегляньте урок і спробуйте ще раз.`;
+      });
+    }
+    // Complete
+    const md = $('markDone');
+    if (md) md.addEventListener('click', () => {
+      S.done[l.id] = Date.now(); save();
+      send('lms_lesson_done', { course: c.title, lesson: l.title, lessonId: l.id });
+      const pr = progress(c);
+      if (pr.pct === 100 && !S.certs[c.id]){
+        S.certs[c.id] = { date: Date.now(), number: 'LE-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2,7).toUpperCase() }; save();
+        send('lms_course_done', { course: c.title, certificate: S.certs[c.id].number });
+        location.hash = c.certificate ? '#/certificate/' + c.id : '#/course/' + c.id; return;
+      }
+      if (next){ location.hash = '#/lesson/' + c.id + '/' + next.id; toast('Урок пройдено ✓'); }
+      else viewLesson(cid, lid);
+    });
+  }
+
+  function viewCertificate(cid){
+    const c = course(cid); if (!c) return notFound();
+    const cert = S.certs[c.id];
+    if (!cert || progress(c).pct < 100){ location.hash = '#/course/' + c.id; return; }
+    app.innerHTML = `
+      <div class="crumbs no-print"><a href="#/course/${c.id}">← До курсу</a></div>
+      <div class="no-print" style="text-align:center; margin-bottom:22px;">
+        <h1>Вітаємо із завершенням! 🎓</h1>
+        <p class="muted">Ви пройшли всі уроки програми. Збережіть сертифікат у PDF або роздрукуйте.</p>
+        <div class="btn-row" style="justify-content:center;"><button class="btn btn-primary" onclick="window.print()">Зберегти PDF / друк</button><a class="btn btn-ghost" href="#/">Мої курси</a></div>
+      </div>
+      <div class="cert">
+        <img src="emblem.png" alt="Life Energy">
+        <div class="c-label">Сертифікат</div>
+        <div class="small muted" style="margin-top:8px;">підтверджує, що</div>
+        <div class="c-name">${esc(S.user.name)}</div>
+        <div class="small muted" style="margin-bottom:8px;">пройшов(-ла) навчальну програму</div>
+        <div class="c-course">«${esc(c.title)}»</div>
+        <div class="c-note">Сертифікат Life Energy підтверджує проходження програми неформальної освіти і не є державною ліцензією чи кваліфікацією.</div>
+        <div class="c-foot" style="margin-top:28px;"><span>№ ${esc(cert.number)}</span><span>Ірина Демидова, засновниця Life Energy</span><span>${fmtDate(cert.date)}</span></div>
+      </div>`;
+  }
+
+  function viewProfile(){
+    const u = S.user;
+    const totalDone = Object.keys(S.done).length, hwCount = Object.values(S.homework).filter(h => h.sentAt).length;
+    app.innerHTML = `
+      <div class="crumbs"><a href="#/">← Мої курси</a></div>
+      <div class="eyebrow">Профіль</div><h1>${esc(u.name)}</h1><div class="gold-line"></div>
+      <div class="grid">
+        <div class="card"><div class="stat">${totalDone}</div><p class="muted small">уроків пройдено</p><div class="stat">${hwCount}</div><p class="muted small" style="margin:0;">завдань надіслано куратору</p></div>
+        <form class="card" id="pForm">
+          <h3>Мої дані</h3>
+          <label for="pName">Ім'я для сертифіката</label><input type="text" id="pName" value="${esc(u.name)}">
+          <label for="pContact">Контакт</label><input type="text" id="pContact" value="${esc(u.contact)}">
+          <button class="btn btn-ghost" style="margin-top:14px;">Зберегти</button>
+        </form>
+        <form class="card" id="pCode">
+          <h3>Додати код доступу</h3>
+          <p class="small muted">Щоб відкрити ще одну програму.</p>
+          <input type="text" id="pc" placeholder="Код доступу" autocomplete="off">
+          <div class="error" id="pcErr"></div>
+          <button class="btn btn-primary">Відкрити</button>
+        </form>
+        <div class="card">
+          <h3>Перенести прогрес</h3>
+          <p class="small muted">Прогрес зберігається в цьому браузері. Щоб продовжити на іншому пристрої — скопіюйте код і вставте його там.</p>
+          <div class="btn-row"><button class="btn btn-ghost" id="exp">Скопіювати код прогресу</button></div>
+          <label for="impT">Вставити код з іншого пристрою</label>
+          <textarea id="impT" rows="3"></textarea>
+          <div class="btn-row" style="margin-top:10px;"><button class="btn btn-ghost" id="imp">Завантажити прогрес</button></div>
+        </div>
+      </div>
+      <p style="margin-top:28px;"><button class="btn btn-ghost" id="logout">Вийти й очистити дані на цьому пристрої</button></p>`;
+    $('pForm').addEventListener('submit', e => { e.preventDefault(); const n = $('pName').value.trim(), ct = $('pContact').value.trim(); if (n.length < 2) return; S.user.name = n; S.user.contact = ct; save(); send('lms_profile_update'); renderNav(); toast('Збережено ✓'); });
+    $('pCode').addEventListener('submit', async e => { e.preventDefault(); if (await redeem($('pc').value)) location.hash = '#/'; else $('pcErr').textContent = 'Код не знайдено.'; });
+    $('exp').addEventListener('click', async () => {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+      try{ await navigator.clipboard.writeText(code); toast('Код скопійовано ✓'); }
+      catch(e){ $('impT').value = code; $('impT').select(); toast('Скопіюйте код з поля нижче'); }
+    });
+    $('imp').addEventListener('click', () => {
+      try{
+        const data = JSON.parse(decodeURIComponent(escape(atob($('impT').value.trim()))));
+        if (!data.user) throw 0;
+        S = Object.assign(blank(), data); save(); renderNav(); toast('Прогрес завантажено ✓'); location.hash = '#/';
+      }catch(e){ toast('Код не розпізнано'); }
+    });
+    $('logout').addEventListener('click', () => { if (confirm('Видалити прогрес і дані на цьому пристрої? Спершу збережіть код прогресу, якщо хочете продовжити пізніше.')){ localStorage.removeItem(KEY); S = blank(); location.hash = '#/'; route(); } });
+  }
+
+  function notFound(){ app.innerHTML = `<div class="card"><h2>Сторінку не знайдено</h2><p><a href="#/">До моїх курсів</a></p></div>`; }
+
+  // ---------- Router ----------
+  function route(){
+    renderNav();
+    if (!S.user) return viewLogin();
+    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    switch (parts[0]){
+      case 'course': return viewCourse(parts[1]);
+      case 'lesson': return viewLesson(parts[1], parts[2]);
+      case 'certificate': return viewCertificate(parts[1]);
+      case 'profile': return viewProfile();
+      default: return viewHome();
+    }
+  }
+  window.addEventListener('hashchange', route);
+  // Посилання виду learn/?code=START-XXXX відкриває курс одразу після входу
+  const qp = new URLSearchParams(location.search).get('code');
+  if (qp && S.user) redeem(qp).then(route); else route();
+  if (qp && !S.user) setTimeout(() => { const i = $('lCode'); if (i) i.value = qp; }, 0);
+})();
+</script>
+</body>
+</html>

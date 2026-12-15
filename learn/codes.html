@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Генератор кодів доступу — Life Energy</title>
+<link rel="icon" href="../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0; background:#F5F3EF; color:#2B2B2B; font-family:'Golos Text',Arial,sans-serif; line-height:1.6;}
+  .wrap{max-width:640px; margin:40px auto; padding:0 20px;}
+  h1{font-family:'Playfair Display',Georgia,serif; color:#0A478D; margin:16px 0 4px;}
+  .card{background:#fff; border:1px solid rgba(10,71,141,.12); border-radius:18px; padding:26px; margin-top:18px;}
+  label{display:block; font-weight:600; color:#0A478D; margin:14px 0 6px;}
+  input[type=text]{width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #dcdcd6; font:inherit; box-sizing:border-box;}
+  .chk{display:flex; gap:8px; align-items:center; font-weight:400; color:#2B2B2B; margin:6px 0;}
+  button{background:#317A29; color:#fff; border:none; border-radius:100px; padding:12px 22px; font:inherit; font-weight:700; cursor:pointer; margin-top:16px;}
+  button:hover{background:#0A478D;}
+  pre{background:#F5F3EF; padding:14px; border-radius:12px; white-space:pre-wrap; word-break:break-all; font-size:.82rem;}
+  .muted{color:#5E5E5E; font-size:.9rem;}
+  img{height:40px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="../assets/logo.png" alt="Life Energy">
+  <h1>Новий код доступу</h1>
+  <p class="muted">Сторінка для Ірини. Нічого нікуди не надсилає — лише рахує «відбиток» коду, який треба вставити у файл <b>learn/courses.js</b> у список <b>LMS_ACCESS_CODES</b>.</p>
+  <div class="card">
+    <label for="code">Код (латиниця, цифри, дефіс)</label>
+    <input type="text" id="code" placeholder="Напр. START-0127" autocomplete="off">
+    <label>Які курси відкриває</label>
+    <div id="courses"></div>
+    <label for="note">Примітка для себе</label>
+    <input type="text" id="note" placeholder="Напр. Старт, потік січень 2027">
+    <button id="go">Згенерувати рядок</button>
+    <div id="out"></div>
+  </div>
+</div>
+<script src="courses.js"></script>
+<script>
+  const box = document.getElementById('courses');
+  (window.LMS_COURSES || []).forEach(c => {
+    box.insertAdjacentHTML('beforeend', `<label class="chk"><input type="checkbox" value="${c.id}" checked> ${c.title}</label>`);
+  });
+  document.getElementById('go').addEventListener('click', async () => {
+    const code = document.getElementById('code').value.trim().toUpperCase().replace(/\s+/g, '');
+    const ids = [...box.querySelectorAll('input:checked')].map(i => i.value);
+    const note = document.getElementById('note').value.trim().replace(/"/g, "'");
+    const out = document.getElementById('out');
+    if (code.length < 4 || !ids.length){ out.innerHTML = '<p class="muted">Введіть код (мінімум 4 символи) й оберіть хоча б один курс.</p>'; return; }
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('le-lms:' + code));
+    const hash = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    const line = `  { hash: "${hash}", courses: [${ids.map(i => '"' + i + '"').join(', ')}], note: "${note}" },`;
+    out.innerHTML = `<p style="margin-top:18px;"><b>Код для учня:</b> ${code}</p><p class="muted">Вставте цей рядок у learn/courses.js всередину списку LMS_ACCESS_CODES:</p><pre>${line.replace(/</g,'&lt;')}</pre><p class="muted">Можна також надіслати учню пряме посилання: <b>…/learn/?code=${encodeURIComponent(code)}</b></p>`;
+  });
+</script>
+</body>
+</html>
