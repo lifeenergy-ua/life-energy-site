@@ -2,7 +2,8 @@
    Відкривається після тесту (marathon.html): LEStorm.open({score: <бал тесту>}).
    3 загрози → 3 рішення. Правильна відповідь зміцнює купол над родиною. */
 (function(){
-  var BOT = 'https://t.me/LifeEnergyUA_bot';
+  // Фін-моніторинг: особисті повідомлення Ірині Демидовій у Telegram, з готовим текстом
+  var PERSONAL = 'https://t.me/IrinaDemydova';
   var STATS_URL = 'https://script.google.com/macros/s/AKfycbxwoP-eRqDJpCK4MIzkr0fluyzXQ5OLc52nH6m287D8XHOQI7B45aNfCHixUoHiy6Vpcg/exec';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -395,7 +396,7 @@
       banner.style.background = full ? '#317A29' : mid ? '#C9940F' : '#B3261E';
       banner.textContent = full ? 'Ваші фінанси витримали!' : mid ? 'Дах похитнувся, але встояв' : 'Шторм пробив захист';
       banner.classList.add('on');
-      var code = 'storm_' + Math.round(points * 2);
+      var msg = 'Добрий день, Ірино! Я пройшов(-ла) гру «Фінансовий шторм» на сайті Life Energy, мій результат: ' + String(points).replace('.', ',') + ' з ' + ROUNDS.length + '. Хочу отримати короткий фін-моніторинг.';
       track('storm_finish', {points: points, testScore: opts.score});
       panel.innerHTML = dots() +
         '<p class="st-kick ' + (full ? 'ok' : '') + '">Результат: ' + String(points).replace('.', ',') + ' з ' + ROUNDS.length + '</p>'+
@@ -403,7 +404,8 @@
         '<p>' + (full
           ? 'Подушка — для раптових витрат, інвестиції — проти інфляції, страхування — від великих ризиків. Залишилось перевірити, чи все це є у вашому реальному житті.'
           : 'У кожного інструмента своє завдання: подушка — для раптових витрат, інвестиції — проти інфляції, страхування — від великих ризиків. Перевірте, де саме слабке місце у ваших фінансах.') + '</p>'+
-        '<a class="st-btn" id="stCta" href="' + BOT + '?start=' + code + '" target="_blank" rel="noopener">Отримати короткий фін-моніторинг у Telegram</a>'+
+        '<a class="st-btn" id="stCta" href="' + PERSONAL + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Отримати короткий фін-моніторинг у Telegram</a>'+
+        '<p style="font-size:.8rem; color:#7c8a86; text-align:center; margin:6px 0 0;">Відкриється особистий чат з Іриною Демидовою — повідомлення вже буде готове, лише надішліть його.</p>'+
         '<button class="st-btn ghost" id="stAgain">Зіграти ще раз</button>';
       q('#stCta').addEventListener('click', function(){ track('storm_cta', {points: points}); });
       q('#stAgain').addEventListener('click', function(){
