@@ -771,8 +771,8 @@
 (function(){
   var SIGN = 'assets/coin-sign.png';
   var TEST_URL = 'marathon.html#test';
-  // Подарунок за всі 8 монеток: бот має відповідати на /start coins8
-  var GIFT_URL = 'https://t.me/LifeEnergyUA_bot?start=coins8';
+  // Подарунок за всі 8 монеток — гайд «Фінансова опора» на сайті
+  var GIFT_URL = 'guide.html';
   // Статистика гри йде в ту саму таблицю, що й тест
   var STATS_URL = 'https://script.google.com/macros/s/AKfycbxwoP-eRqDJpCK4MIzkr0fluyzXQ5OLc52nH6m287D8XHOQI7B45aNfCHixUoHiy6Vpcg/exec';
   function track(event, extra){
@@ -843,8 +843,8 @@
     g.setAttribute('aria-label', 'Подарунок');
     g.innerHTML = '<button class="le-x" aria-label="Закрити">×</button>'+
       '<h3>🎁 Ви знайшли всі ' + TOTAL + ' монет!</h3>'+
-      '<p>Дякуємо, що дочитали. Для вас подарунок — фінансовий гайд від Ірини Демидової. Заберіть його в нашому Telegram-боті.</p>'+
-      '<a class="btn-primary" href="'+GIFT_URL+'" target="_blank" rel="noopener">Забрати гайд у Telegram</a>';
+      '<p>Дякуємо, що дочитали. Ваш подарунок — гайд «Фінансова опора: 7 кроків до порядку в грошах» від Ірини Демидової та Олександра Попова.</p>'+
+      '<a class="btn-primary" href="'+GIFT_URL+'" target="_blank" rel="noopener">Відкрити гайд</a>';
     document.body.appendChild(g);
     requestAnimationFrame(function(){ g.classList.add('is-on'); });
     function close(){ g.classList.remove('is-on'); setTimeout(function(){ g.remove(); }, 400); }
@@ -1042,7 +1042,7 @@
         bottom.innerHTML += '<a class="btn-primary" href="'+TEST_URL+'">Пройти безкоштовний тест →</a><button class="le-back">Повернутись на сайт</button>';
         bottom.classList.remove('le-fade'); void bottom.offsetWidth; bottom.classList.add('le-fade');
         if (collected === TOTAL){
-          bottom.innerHTML += '<a class="le-gift-link" href="'+GIFT_URL+'" target="_blank" rel="noopener">🎁 Забрати гайд за всі ' + TOTAL + ' монет</a>';
+          bottom.innerHTML += '<a class="le-gift-link" href="'+GIFT_URL+'" target="_blank" rel="noopener">🎁 Відкрити гайд «Фінансова опора»</a>';
           bottom.querySelector('.le-gift-link').addEventListener('click', function(){ track('game_gift_click', {from:'final'}); });
         }
         bottom.querySelector('.btn-primary').addEventListener('click', function(){ track('game_test_click', {choice: save ? 'save' : 'spend'}); });
