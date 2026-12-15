@@ -6,14 +6,14 @@
 <title>Фітнес-фінанс: від дивана до мільйона — Life Energy</title>
 <style>
   :root{
-    --green:#2fae6a; --green-light:#8bd18f; --blue:#2f6fae; --blue-deep:#1c3f66;
-    --yellow:#f3c34e; --bg-soft:#f6f8f7; --text:#1a2b28;
+    --green:#317A29; --green-light:#8fb88a; --blue:#0A478D; --blue-deep:#0A478D;
+    --yellow:#D9A916; --bg-soft:#F5F3EF; --text:#2B2B2B;
   }
   *{box-sizing:border-box;}
   body{
-    margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-    background:linear-gradient(180deg,#eaf6ef 0%,var(--bg-soft) 45%);
-    color:var(--text); min-height:100vh; display:flex; justify-content:center;
+    margin:0; font-family:'Golos Text','Segoe UI',Arial,sans-serif;
+    background:var(--bg-soft);
+    color:var(--text); min-height:100vh; display:flex; flex-direction:column; align-items:center; gap:22px;
     padding:22px 12px 60px;
   }
   .card{width:100%; max-width:540px; background:#fff; border-radius:22px;
@@ -21,7 +21,14 @@
   .logo{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
   .logo-badge{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--blue));flex-shrink:0;}
   .logo-text{font-weight:700; color:var(--blue-deep);}
-  h1{font-size:1.3rem; color:var(--blue-deep); margin:4px 0 6px;}
+  h1{font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; color:var(--blue-deep); margin:4px 0 6px; line-height:1.25;}
+  .logo img{height:40px;}
+  .logo{justify-content:space-between;}
+  .logo a.back{font-size:.85rem; color:var(--blue); text-decoration:none;}
+  .about-list{margin:0 0 16px; padding-left:20px; color:#41504c; font-size:.93rem;}
+  .about-list li{margin-bottom:5px;}
+  .steps-mini{background:var(--bg-soft); border-radius:14px; padding:14px 16px; font-size:.9rem; margin:14px 0;}
+  .steps-mini b{color:var(--blue);}
   .sub{color:#5b6b66; font-size:0.94rem; margin-bottom:20px;}
   .screen{display:none;}
   .screen.active{display:block; animation:fade .25s ease;}
@@ -39,9 +46,9 @@
   .q h3{font-size:1.05rem; margin-bottom:12px;}
   .opt{display:block; width:100%; text-align:left; background:var(--bg-soft); border:2px solid transparent;
     border-radius:14px; padding:13px 15px; margin-bottom:9px; font-size:0.96rem; cursor:pointer;}
-  .opt.selected{border-color:var(--green); background:#eaf7ee; font-weight:600;}
+  .opt.selected{border-color:var(--green); background:#edf4ea; font-weight:600;}
   .nav{display:flex; justify-content:space-between; margin-top:14px;}
-  .btn{border:none; border-radius:12px; padding:12px 20px; font-size:0.94rem; cursor:pointer; font-weight:600;}
+  .btn{text-decoration:none; border:none; border-radius:12px; padding:12px 20px; font-size:0.94rem; cursor:pointer; font-weight:600;}
   .btn-primary{background:var(--green); color:#fff;}
   .btn-primary:disabled{background:#c9dfd0; cursor:not-allowed;}
   .btn-ghost{background:transparent; color:#7c8a86;}
@@ -86,88 +93,97 @@
   .status-msg{font-size:0.86rem; color:var(--green); margin-top:6px; text-align:center;}
   .footnote{font-size:0.76rem; color:#93a29d; margin-top:18px; text-align:center;}
   .error-msg{font-size:0.86rem; color:#c0392b; margin-top:6px; text-align:center;}
+
+  /* ---------- Тест «Де мої гроші?» ---------- */
+  #test, #marathon{scroll-margin-top:16px;}
+  .tscreen{display:none;} .tscreen.active{display:block; animation:fade .25s ease;}
+  .t-eyebrow{font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin:0 0 4px;}
+  .t-progress-row{display:flex; justify-content:space-between; font-size:.82rem; color:#7c8a86; margin-bottom:6px;}
+  .t-q{font-size:1.08rem; font-weight:700; margin:6px 0 14px; line-height:1.4;}
+  .t-opt{display:block; width:100%; min-height:52px; text-align:left; background:var(--bg-soft); border:2px solid transparent; border-radius:14px; padding:13px 15px; margin-bottom:9px; font-size:.97rem; cursor:pointer; font-family:inherit; color:var(--text);}
+  .t-opt.selected{border-color:var(--green); background:#edf4ea; font-weight:600;}
+  .t-score{font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; color:var(--blue); margin:0 0 14px; line-height:1.25;}
+  .t-scale{position:relative; margin:8px 0 48px;}
+  .t-track{display:flex; height:12px; border-radius:99px; overflow:hidden;}
+  .t-track span{display:block; height:100%;}
+  .t-marker{position:absolute; top:-7px; width:26px; height:26px; margin-left:-13px; border-radius:50%; background:#D9A916; border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.25); transition:left .4s ease;}
+  .t-labels{position:absolute; top:18px; left:0; right:0; font-size:.74rem; color:#7c8a86;}
+  .t-labels span{position:absolute; transform:translateX(-50%); white-space:nowrap; line-height:1.3;}
+  .t-level{background:var(--bg-soft); border-left:3px solid #D9A916; border-radius:12px; padding:14px 16px; margin-bottom:14px;}
+  .t-level b{display:block; color:var(--blue); font-size:1.05rem;}
+  .t-small{font-size:.8rem; color:#7c8a86; text-align:center; margin:8px 0 0; line-height:1.45;}
+  .t-small a, .t-small button{color:var(--blue); background:none; border:none; font:inherit; cursor:pointer; padding:0; text-decoration:underline;}
 </style>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="card">
+<!-- ТЕСТ «ДЕ МОЇ ГРОШІ?» — пряме посилання: marathon.html#test -->
+<div class="card" id="test">
+  <div class="logo"><a href="index.html" aria-label="Life Energy — на головну"><img src="assets/logo.png" alt="Life Energy"></a><a class="back" href="index.html">← На сайт</a></div>
 
-  <div class="logo"><div class="logo-badge"></div><div class="logo-text">Life Energy</div></div>
+  <div class="tscreen active" id="t-intro">
+    <p class="t-eyebrow">Безкоштовний тест</p>
+    <h1>Де мої гроші?</h1>
+    <p class="sub">5 запитань, 2 хвилини. Без сум і без реєстрації.</p>
+    <button class="btn btn-primary btn-block" id="tStart">Почати тест →</button>
+  </div>
 
-  <!-- SCREEN -1: PAYWALL -->
-  <div class="screen" id="screen-paywall">
-    <h1>Марафон "Фітнес-фінанс" 🏁</h1>
-    <p class="sub">Безкоштовний тест ти вже пройшов(-ла) — сам 6-тижневий марафон з трекером і нотатками платний.</p>
+  <div class="tscreen" id="t-quiz">
+    <div class="t-progress-row"><span id="tCounter">Запитання 1 з 6</span></div>
+    <div class="progress"><div class="progress-bar" id="tBar"></div></div>
+    <div id="tBox"></div>
+    <div class="nav">
+      <button class="btn btn-ghost" id="tBack">Назад</button>
+      <button class="btn btn-primary" id="tNext" disabled>Далі</button>
+    </div>
+  </div>
+
+  <div class="tscreen" id="t-result">
+    <p class="t-score" id="tScore">Твій фінансовий бал: 0 із&nbsp;10</p>
+    <div class="t-scale">
+      <div class="t-track"><span style="width:40%; background:#d9c4b4;"></span><span style="width:40%; background:#c9d9a8;"></span><span style="width:20%; background:#8fbf86;"></span></div>
+      <div class="t-marker" id="tMarker" style="left:0%"></div>
+      <div class="t-labels"><span style="left:0;transform:none;text-align:left;">Хаотичний<br>0–3</span><span style="left:60%;text-align:center;">Стабільний<br>4–7</span><span style="left:100%;transform:translateX(-100%);text-align:right;">Свідомий<br>8–10</span></div>
+    </div>
+    <div class="t-level"><b id="tLevel"></b><span id="tLevelText"></span></div>
+    <p class="sub" id="tBotText">Повний розбір твого рівня, усі три рівні і пам'ятку з порадами надішлемо в Telegram.</p>
+    <a class="btn btn-primary btn-block" id="tBotBtn" href="https://t.me/LifeEnergyUA_bot">Отримати повний розбір у Telegram</a>
+    <p class="t-small">Натискаючи кнопку, ти погоджуєшся, що Life Energy збереже твої відповіді і Telegram-контакт, щоб надіслати розбір. Ми не передаємо дані третім особам.</p>
+    <p class="t-small"><a href="index.html#contact">Немає Telegram? Напиши нам</a> · <button type="button" id="tRestart">Пройти тест ще раз</button></p>
+  </div>
+</div>
+
+<div class="card" id="marathon">
+
+  <!-- SCREEN 1: ОПЛАТА І КОД ДОСТУПУ -->
+  <div class="screen active" id="screen-paywall">
+    <h1>Марафон «Фітнес-фінанс» 🏁</h1>
+    <p class="sub">6 тижнів по 6 маленьких дій на тиждень (1 день — вихідний). Без тиску — у твоєму темпі.</p>
+    <ul class="about-list">
+      <li>Тиждень 1–2: побачити свої гроші й розібрати завали</li>
+      <li>Тиждень 3–4: відкласти першу суму і закріпити звички</li>
+      <li>Тиждень 5–6: подушка, ризики і ціль на рік</li>
+      <li>Трекер з нотатками і Telegram-канал учасників</li>
+    </ul>
     <div class="price-box">
-      <div class="amount">€1 / 51 грн</div>
+      <div class="amount">51 грн</div>
       <div class="sub2">Разовий символічний внесок — 6 тижнів практики</div>
     </div>
     <p class="sub">Чому не безкоштовно: маленька плата підвищує шанс, що ти дійсно пройдеш марафон, а не забудеш про нього завтра. Це вже перший крок дисципліни 🙂</p>
-    <a class="btn btn-primary btn-block" id="payBtn" href="https://surl.li/jvuldg" target="_blank" rel="noopener">Оплатити €1 / 51 грн</a>
-    <p class="hint">Після оплати напиши мені особисто в Telegram і додай скріншот або чек — у відповідь надішлю код доступу.</p>
-    <input type="text" class="code-input" id="accessCode" placeholder="Введи код доступу">
+    <div class="steps-mini">
+      <b>1.</b> Оплати 51 грн (на сторінці оплати «Life Energy» введи суму 51 грн).<br>
+      <b>2.</b> Надішли чек Ірині в Telegram — у відповідь отримаєш код доступу й посилання на канал марафону.<br>
+      <b>3.</b> Введи код нижче — і марафон відкриється.
+    </div>
+    <a class="btn btn-primary btn-block" id="payBtn" href="https://surl.li/jvuldg" target="_blank" rel="noopener">Оплатити 51 грн</a>
+    <a class="btn btn-ghost btn-block" href="https://t.me/IrinaDemydova" target="_blank" rel="noopener">Надіслати чек у Telegram</a>
+    <input type="text" class="code-input" id="accessCode" placeholder="Введи код доступу, напр. LE-XXXXX" autocomplete="off">
     <button class="btn btn-primary btn-block" id="unlockBtn">Розпочати марафон →</button>
     <div class="error-msg" id="codeError"></div>
-    <a class="btn btn-ghost btn-block" href="https://t.me/IrinaDemydova" target="_blank" rel="noopener">Написати мені в Telegram і надіслати чек</a>
-  </div>
-
-  <!-- SCREEN 0: INTRO -->
-  <div class="screen active" id="screen-intro">
-    <h1>Ласкаво просимо до марафону 🏁</h1>
-    <p class="sub">6 тижнів, по 6 маленьких дій на тиждень (1 день — вихідний). Без тиску — тільки твій темп.</p>
-    <p class="sub">Спочатку — швидкий тест (3 хв), щоб зрозуміти, з чого почати саме тобі.</p>
-    <button class="btn btn-primary btn-block" id="startBtn">Почати тест →</button>
-  </div>
-
-  <!-- SCREEN 1: QUIZ -->
-  <div class="screen" id="screen-quiz">
-    <h1>Наскільки лад у твоїх фінансах?</h1>
-    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-
-    <div class="q active" data-q="0">
-      <h3>1. Чи знаєш ти точно, скільки грошей витрачаєш щомісяця?</h3>
-      <button class="opt" data-v="2">Так, веду облік</button>
-      <button class="opt" data-v="1">Приблизно уявляю</button>
-      <button class="opt" data-v="0">Ні, зовсім не рахую</button>
-    </div>
-    <div class="q" data-q="1">
-      <h3>2. Чи є в тебе фінансова подушка на 3+ місяці витрат?</h3>
-      <button class="opt" data-v="2">Так, є</button>
-      <button class="opt" data-v="1">Є, але менше ніж на 3 місяці</button>
-      <button class="opt" data-v="0">Немає</button>
-    </div>
-    <div class="q" data-q="2">
-      <h3>3. Чи маєш ти письмовий фінансовий план на рік вперед?</h3>
-      <button class="opt" data-v="2">Так</button>
-      <button class="opt" data-v="1">Тримаю в голові, не записував</button>
-      <button class="opt" data-v="0">Ні</button>
-    </div>
-    <div class="q" data-q="3">
-      <h3>4. Чи інвестуєш ти або відкладаєш гроші системно (не випадково)?</h3>
-      <button class="opt" data-v="2">Так, регулярно</button>
-      <button class="opt" data-v="1">Іноді</button>
-      <button class="opt" data-v="0">Ні</button>
-    </div>
-    <div class="q" data-q="4">
-      <h3>5. Чи відчуваєш ти впевненість у своєму фінансовому майбутньому?</h3>
-      <button class="opt" data-v="2">Так, повністю</button>
-      <button class="opt" data-v="1">Частково</button>
-      <button class="opt" data-v="0">Ні, тривожусь</button>
-    </div>
-
-    <div class="nav">
-      <button class="btn btn-ghost" id="backBtn" style="visibility:hidden;">Назад</button>
-      <button class="btn btn-primary" id="nextBtn" disabled>Далі</button>
-    </div>
-  </div>
-
-  <!-- SCREEN 2: RESULT -->
-  <div class="screen" id="screen-result">
-    <div class="result-card">
-      <div class="big" id="resultScore">0/10</div>
-      <div class="lbl">Твій фінансовий бал</div>
-    </div>
-    <p class="sub" id="resultText"></p>
-    <button class="btn btn-primary btn-block" id="beginMarathonBtn">Почати марафон 6 тижнів →</button>
+    <p class="hint" style="text-align:center;">Ще не знаєш, з чого почати? <a href="#test" style="color:var(--blue);">Пройди безкоштовний тест</a></p>
   </div>
 
   <!-- SCREEN 3: MARATHON TRACKER -->
@@ -213,6 +229,7 @@
   </div>
 
   <p class="footnote">Life Energy не гарантує дохід чи результат — це орієнтовна практика, а не фінансова консультація.</p>
+  <p class="footnote"><a href="oferta.html">Договір оферти</a> · <a href="privacy.html">Політика конфіденційності</a> · <a href="refund.html">Повернення коштів</a></p>
 </div>
 
 <script>
@@ -275,7 +292,6 @@
   // ---------- Стан ----------
   let state = loadState() || {
     unlocked: false,
-    answers: new Array(5).fill(null),
     completed: {},
     notes: {},
     streak: 0,
@@ -288,7 +304,7 @@
   function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
   function showScreen(id){
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('#marathon .screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
   }
 
@@ -318,27 +334,11 @@
     "LE-XC0JC","LE-XNTCC","LE-Y9M3Z","LE-Z5OL9"
   ];
 
-  function checkDirectMarathonLink(){
-    const params = new URLSearchParams(window.location.search);
-    return params.get('marathon') === '1';
-  }
-
-  // Пряме посилання виду marathon.html?marathon=1 одразу показує оплату,
-  // минаючи безкоштовний тест.
-  if (!state.unlocked && checkDirectMarathonLink()){
-    showScreen('screen-paywall');
-  }
-
-  // Посилання marathon.html?quiz=1 (з гри на головній) одразу відкриває тест.
-  if (!checkDirectMarathonLink() && new URLSearchParams(window.location.search).get('quiz') === '1'){
-    showScreen('screen-quiz');
-  }
-
   document.getElementById('unlockBtn').addEventListener('click', () => {
     const code = document.getElementById('accessCode').value.trim().toUpperCase();
     const errorEl = document.getElementById('codeError');
     if (!code){
-      errorEl.textContent = 'Введи код доступу, який отримав(-ла) у Telegram після підтвердження оплати.';
+      errorEl.textContent = 'Введи код доступу, який ти отримав(-ла) в Telegram після оплати.';
       return;
     }
     if (VALID_CODES.indexOf(code) === -1){
@@ -355,75 +355,9 @@
     showScreen('screen-marathon');
   });
 
-  // ---------- Intro ----------
-  document.getElementById('startBtn').addEventListener('click', () => showScreen('screen-quiz'));
-
-  // ---------- Quiz ----------
-  const questions = document.querySelectorAll('#screen-quiz .q');
-  const total = questions.length;
-  let current = 0;
-  const nextBtn = document.getElementById('nextBtn');
-  const backBtn = document.getElementById('backBtn');
-  const progressBar = document.getElementById('progressBar');
-
-  function updateProgress(){ progressBar.style.width = (current/total*100) + '%'; }
-  function showQuestion(i){
-    questions.forEach(q => q.classList.remove('active'));
-    questions[i].classList.add('active');
-    backBtn.style.visibility = i === 0 ? 'hidden' : 'visible';
-    nextBtn.textContent = i === total - 1 ? 'Показати результат' : 'Далі';
-    nextBtn.disabled = state.answers[i] === null;
-    updateProgress();
-  }
-  questions.forEach((q, qi) => {
-    q.querySelectorAll('.opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        q.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.answers[qi] = parseInt(btn.dataset.v, 10);
-        saveState();
-        nextBtn.disabled = false;
-      });
-    });
-  });
-  backBtn.addEventListener('click', () => { if (current > 0){ current--; showQuestion(current); } });
-  nextBtn.addEventListener('click', () => {
-    if (current < total - 1){ current++; showQuestion(current); }
-    else { finishQuiz(); }
-  });
-
   let resultKey = '';
-  function finishQuiz(){
-    const score = state.answers.reduce((a,b) => a + b, 0);
-    const confidentCount = state.answers.filter(v => v === 2).length;
-    let text;
-    if (confidentCount >= 4){
-      resultKey = 'A';
-      text = "У тебе вже хороша база. Марафон допоможе закріпити звички та піти на професійний рівень.";
-    } else if (confidentCount >= 2){
-      resultKey = 'B';
-      text = "Ти на правильному шляху, є кілька прогалин. 6 тижнів марафону саме заповнять їх.";
-    } else {
-      resultKey = 'C';
-      text = "Чесний і дуже поширений результат. Марафон — м'який спосіб почати, без тиску.";
-    }
-    document.getElementById('resultScore').textContent = score + '/10';
-    document.getElementById('resultText').textContent = text;
-    sendEvent('quiz_completed', { result: resultKey, score });
-    showScreen('screen-result');
-  }
 
   // ---------- Marathon ----------
-  document.getElementById('beginMarathonBtn').addEventListener('click', () => {
-    if (!state.unlocked){
-      showScreen('screen-paywall');
-      return;
-    }
-    renderMarathon();
-    showScreen('screen-marathon');
-    sendEvent('marathon_started', {});
-  });
-
   function totalTasksCount(){ return plan.reduce((sum,w) => sum + w.tasks.length, 0); }
 
   function isWeekComplete(wi){
@@ -554,7 +488,7 @@
       statusEl.textContent = 'Встав, будь ласка, посилання на пост чи відео.';
       return;
     }
-    statusEl.style.color = '#2fae6a';
+    statusEl.style.color = '#317A29';
     statusEl.textContent = 'Дякуємо! Перевіримо й надішлемо подарунок у Telegram 🎁';
     sendEvent('review_submitted', { reviewLink: link });
   });
@@ -580,7 +514,7 @@
       statusMsg.textContent = "Заповни, будь ласка, ім'я та контакт.";
       return;
     }
-    statusMsg.style.color = '#2fae6a';
+    statusMsg.style.color = '#317A29';
     statusMsg.textContent = 'Надсилаємо...';
     sendEvent('lead_submitted', { name, contact }).then(() => {
       statusMsg.textContent = "Дякуємо! Ми з тобою зв'яжемось найближчим часом.";
@@ -599,7 +533,7 @@
     const payload = Object.assign({
       event: eventType,
       resultKey: resultKey,
-      score: state.answers.reduce((a,b) => a + (b||0), 0),
+      
       streak: state.streak,
       totalDone: Object.values(state.completed).filter(Boolean).length,
       source: 'fitness-finance-marathon',
@@ -613,8 +547,105 @@
   }
 
   // ---------- Init ----------
-  showQuestion(0);
+  // Хто вже ввів код — одразу потрапляє в марафон, без оплати й тесту.
+  if (state.unlocked){
+    renderMarathon();
+    showScreen('screen-marathon');
+    if (location.hash !== '#test'){
+      const m = document.getElementById('marathon');
+      m.parentNode.insertBefore(m, document.getElementById('test'));
+    }
+  }
   saveState();
+</script>
+
+<script>
+  // ================= ТЕСТ «ДЕ МОЇ ГРОШІ?» =================
+  (function(){
+    const BOT = 'https://t.me/LifeEnergyUA_bot';
+    const T_KEY = 'le_test_v3';
+    const T_URL = "https://script.google.com/macros/s/AKfycbxwoP-eRqDJpCK4MIzkr0fluyzXQ5OLc52nH6m287D8XHOQI7B45aNfCHixUoHiy6Vpcg/exec";
+    // Варіанти: перший = 2 бали, другий = 1, третій = 0
+    const Q = [
+      ['Чи знаєш ти точно, скільки грошей витрачаєш щомісяця?', ['Так, веду облік','Приблизно уявляю','Ні, зовсім не рахую']],
+      ['Чи є в тебе фінансова подушка на 3+ місяці витрат?', ['Так, є','Є, але менше ніж на 3 місяці','Немає']],
+      ['Чи маєш ти письмовий фінансовий план на рік вперед?', ['Так','Тримаю в голові, не записував(-ла)','Ні']],
+      ['Чи інвестуєш ти або відкладаєш гроші системно (не випадково)?', ['Так, регулярно','Іноді','Ні']],
+      ['Чи відчуваєш ти впевненість у своєму фінансовому майбутньому?', ['Так, повністю','Частково','Ні, тривожусь']],
+      ['Що тобі зараз найважливіше?', ['Навести лад у своїх грошах','Почати відкладати й інвестувати','Освоїти професію фінансового радника']]
+    ];
+    const LEVELS = [
+      { max:3,  name:'Хаотичний',  text:'Гроші поки керують тобою, а не ти ними. Це можна змінити маленькими кроками.' },
+      { max:7,  name:'Стабільний', text:'На життя вистачає, але гроші ще не працюють на тебе.' },
+      { max:10, name:'Свідомий',   text:'У тебе є основа. Наступний крок — захист і розумне інвестування.' }
+    ];
+
+    // Відповіді зберігаються до кінця сесії браузера
+    let ans; try { ans = JSON.parse(sessionStorage.getItem(T_KEY)); } catch(e){}
+    if (!Array.isArray(ans) || ans.length !== Q.length) ans = new Array(Q.length).fill(null);
+    let cur = Math.max(0, ans.findIndex(a => a === null));
+    const save = () => sessionStorage.setItem(T_KEY, JSON.stringify(ans));
+    const $ = id => document.getElementById(id);
+    function show(id){ document.querySelectorAll('#test .tscreen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); }
+    function ev(event, extra){
+      try{ fetch(T_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(Object.assign({event, source:'test-v3', timestamp:new Date().toISOString()}, extra||{}))}); }catch(e){}
+    }
+    // answers — бали за запитання 1–5, priority — 1, 2 або 3
+    function botLink(answers, priority){ return BOT + '?start=t_' + answers.join('') + '_' + priority; }
+
+    function renderQ(){
+      const [title, opts] = Q[cur];
+      $('tBox').innerHTML = '<div class="t-q">' + (cur+1) + '. ' + title + '</div>';
+      opts.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 't-opt' + (ans[cur] === oi ? ' selected' : ''); b.textContent = o;
+        b.addEventListener('click', () => {
+          ans[cur] = oi; save();
+          $('tBox').querySelectorAll('.t-opt').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected'); $('tNext').disabled = false;
+        });
+        $('tBox').appendChild(b);
+      });
+      $('tCounter').textContent = 'Запитання ' + (cur+1) + ' з ' + Q.length;
+      $('tBar').style.width = (cur / Q.length * 100) + '%';
+      $('tBack').style.visibility = cur === 0 ? 'hidden' : 'visible';
+      $('tNext').textContent = cur === Q.length-1 ? 'Показати результат' : 'Далі';
+      $('tNext').disabled = ans[cur] === null;
+    }
+    function result(send){
+      const pts = ans.slice(0,5).map(i => 2 - i);
+      const score = pts.reduce((a,b) => a+b, 0);
+      const priority = ans[5] + 1;
+      const lvl = LEVELS.find(l => score <= l.max);
+      $('tScore').textContent = 'Твій фінансовий бал: ' + score + ' із\u00a010';
+      $('tMarker').style.left = (score * 10) + '%';
+      $('tLevel').textContent = lvl.name;
+      $('tLevelText').textContent = lvl.text;
+      $('tBotText').textContent = priority === 3
+        ? 'Повний розбір і що таке шлях фінансового радника — у Telegram.'
+        : 'Повний розбір твого рівня, усі три рівні і пам\'ятку з порадами надішлемо в Telegram.';
+      const link = botLink(pts, priority);
+      $('tBotBtn').href = link;
+      const answers = pts.join(',') + ' · пріоритет ' + priority;
+      $('tBotBtn').onclick = () => ev('test_to_bot', { code: link.split('start=')[1], score, resultKey: lvl.name, answers });
+      $('tBar').style.width = '100%';
+      show('t-result');
+      if (send) ev('test_result', { code: link.split('start=')[1], score, level: lvl.name, resultKey: lvl.name, answers, priority });
+    }
+
+    $('tStart').addEventListener('click', () => { ev('test_start'); show('t-quiz'); renderQ(); });
+    $('tBack').addEventListener('click', () => { if (cur > 0){ cur--; renderQ(); } });
+    $('tNext').addEventListener('click', () => {
+      if (ans[cur] === null) return;
+      if (cur < Q.length-1){ cur++; renderQ(); } else { result(true); }
+    });
+    $('tRestart').addEventListener('click', () => { ans = new Array(Q.length).fill(null); save(); cur = 0; show('t-quiz'); renderQ(); });
+
+    // Повернення на сторінку в тій самій сесії — продовжуємо, а не з нуля
+    if (ans.every(a => a !== null)) result(false);
+    else if (ans.some(a => a !== null)) { show('t-quiz'); renderQ(); }
+  })();
 </script>
 </body>
 </html>
