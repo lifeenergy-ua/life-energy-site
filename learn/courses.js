@@ -12,6 +12,13 @@
    ===================================================================== */
 
 window.LMS_CONFIG = {
+  // База даних Supabase (див. learn/SETUP.md). Поки поля порожні — платформа
+  // працює в тимчасовому режимі: прогрес зберігається лише в браузері учня.
+  // Обидва значення публічні (так задумано в Supabase): дані захищає не ключ,
+  // а правила доступу з setup.sql.
+  supabaseUrl: "",
+  supabaseAnonKey: "",
+
   // Куди надсилати події (вхід, домашні завдання, результати тестів).
   // Це той самий Google Apps Script, що вже приймає дані з марафону й тесту.
   endpoint: "https://script.google.com/macros/s/AKfycbxwoP-eRqDJpCK4MIzkr0fluyzXQ5OLc52nH6m287D8XHOQI7B45aNfCHixUoHiy6Vpcg/exec",

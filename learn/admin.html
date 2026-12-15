@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Адмінка навчальної платформи — Life Energy</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --blue:#0A478D; --green:#317A29; --gold:#D9A916; --warm:#F5F3EF; --ink:#2B2B2B; --muted:#5E5E5E; --line:rgba(10,71,141,0.12); }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--warm); color:var(--ink); font-family:'Golos Text',Arial,sans-serif; line-height:1.55; font-size:15px;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif; color:var(--blue); margin:0 0 .4em; line-height:1.2;}
+  a{color:var(--blue);} button,input,textarea,select{font:inherit;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 20px;}
+  header{background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5;}
+  header .wrap{display:flex; align-items:center; gap:24px; height:64px;}
+  header img{height:36px;}
+  nav{display:flex; gap:4px; flex:1; overflow-x:auto;}
+  nav button{background:none; border:none; padding:8px 14px; border-radius:100px; font-weight:700; color:var(--muted); cursor:pointer; white-space:nowrap;}
+  nav button.on{background:var(--blue); color:#fff;}
+  .badge{display:inline-block; min-width:20px; padding:0 6px; border-radius:100px; background:var(--gold); color:#fff; font-size:.75rem; margin-left:4px;}
+  main{padding:28px 0 60px;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:14px;}
+  .muted{color:var(--muted);} .small{font-size:.86rem;}
+  .btn{display:inline-block; border:none; border-radius:100px; padding:9px 18px; font-weight:700; cursor:pointer; background:var(--green); color:#fff; text-decoration:none;}
+  .btn:hover{background:var(--blue);} .btn[disabled]{opacity:.5; cursor:wait;}
+  .btn.ghost{background:transparent; color:var(--blue); border:1.5px solid rgba(10,71,141,.3);}
+  .btn.ghost:hover{border-color:var(--green); color:var(--green);}
+  input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],textarea,select{width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid #dcdcd6; background:#fff;}
+  label{display:block; font-weight:600; font-size:.88rem; margin:12px 0 5px; color:var(--blue);}
+  table{width:100%; border-collapse:collapse; background:#fff; border-radius:16px; overflow:hidden; border:1px solid var(--line);}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; font-size:.9rem;}
+  th{background:#fbfaf7; color:var(--blue); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em;}
+  .bar{height:6px; background:var(--warm); border-radius:100px; overflow:hidden; width:120px; margin-top:4px;}
+  .bar span{display:block; height:100%; background:var(--green);}
+  .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
+  .grow{flex:1; min-width:200px;}
+  .answer{white-space:pre-wrap; background:var(--warm); border-radius:10px; padding:12px; margin:10px 0;}
+  .ok{color:var(--green); font-weight:600;} .err{color:#a33;}
+  .pill{display:inline-block; padding:2px 10px; border-radius:100px; font-size:.78rem; font-weight:700; background:var(--warm); color:var(--muted);}
+  .pill.new{background:var(--gold); color:#fff;} .pill.done{background:var(--green); color:#fff;}
+  .code-big{font-family:monospace; font-size:1.4rem; font-weight:700; color:var(--blue); background:var(--warm); padding:8px 14px; border-radius:10px; display:inline-block; letter-spacing:.05em;}
+  .login{max-width:420px; margin:60px auto;}
+  .table-wrap{overflow-x:auto;}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:100px; opacity:0; transition:.3s; pointer-events:none;}
+  .toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html"><img src="../assets/logo.png" alt="Life Energy"></a><nav id="nav"></nav><a class="small" href="index.html">Кабінет учня →</a></div></header>
+<main><div class="wrap" id="app"><p class="muted">Завантаження…</p></div></main>
+<div class="toast" id="toast"></div>
+
+<script src="courses.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="db.js"></script>
+<script>
+(function(){
+  'use strict';
+  const DB = window.LMSDB, sb = DB.client, COURSES = window.LMS_COURSES || [];
+  const app = document.getElementById('app'), nav = document.getElementById('nav');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  const fmt = d => d ? new Date(d).toLocaleString('uk-UA', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '—';
+  function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2500); }
+  const courseTitle = id => (COURSES.find(c => c.id === id) || { title: id }).title;
+  const lessonCount = id => { const c = COURSES.find(x => x.id === id); return c ? c.modules.reduce((n, m) => n + m.lessons.length, 0) : 0; };
+  const lessonIds = id => { const c = COURSES.find(x => x.id === id); return c ? new Set(c.modules.flatMap(m => m.lessons.map(l => l.id))) : new Set(); };
+
+  async function all(table, cols, opts){
+    const out = []; let from = 0;
+    for (;;){
+      let q = sb.from(table).select(cols || '*').range(from, from + 999);
+      if (opts && opts.order) q = q.order(opts.order, { ascending: !!opts.asc });
+      const { data, error } = await q;
+      if (error) throw error;
+      out.push(...data);
+      if (data.length < 1000) return out;
+      from += 1000;
+    }
+  }
+
+  if (!DB.remote){
+    app.innerHTML = `<div class="card"><h2>База даних ще не підключена</h2><p>Адмінка запрацює після підключення Supabase — інструкція у файлі <b>learn/SETUP.md</b>. Поки що коди доступу можна створювати на сторінці <a href="codes.html">codes.html</a>.</p></div>`;
+    return;
+  }
+
+  // ---------- Login ----------
+  function viewLogin(msg){
+    nav.innerHTML = '';
+    app.innerHTML = `<div class="login"><h1>Адмінка</h1><form class="card" id="f">
+      <label>Email</label><input type="email" id="e" required autocomplete="email">
+      <label>Пароль</label><input type="password" id="p" required autocomplete="current-password">
+      <p class="err small" id="er">${esc(msg || '')}</p><button class="btn" style="width:100%">Увійти</button></form></div>`;
+    $('f').onsubmit = async e => {
+      e.preventDefault();
+      try{ await DB.signIn($('e').value.trim(), $('p').value); start(); }
+      catch(ex){ $('er').textContent = /Invalid login/.test(ex.message) ? 'Невірний email або пароль.' : ex.message; }
+    };
+  }
+
+  // ---------- Shell ----------
+  let tab = 'hw';
+  const TABS = [['hw','Домашні завдання'],['students','Учні'],['codes','Коди доступу'],['videos','Відео уроків']];
+  async function renderNav(){
+    let pending = 0;
+    try{ const hw = await all('homework', 'sent_at, feedback_at'); pending = hw.filter(h => !h.feedback_at || new Date(h.feedback_at) < new Date(h.sent_at)).length; }catch(e){}
+    nav.innerHTML = TABS.map(([k, t]) => `<button data-k="${k}" class="${tab === k ? 'on' : ''}">${t}${k === 'hw' && pending ? `<span class="badge">${pending}</span>` : ''}</button>`).join('') + '<button data-k="logout">Вийти</button>';
+    nav.querySelectorAll('button').forEach(b => b.onclick = async () => {
+      if (b.dataset.k === 'logout'){ await DB.signOut(); return viewLogin(); }
+      tab = b.dataset.k; show();
+    });
+  }
+  async function show(){
+    renderNav();
+    app.innerHTML = '<p class="muted">Завантаження…</p>';
+    try{ await ({ hw: viewHomework, students: viewStudents, codes: viewCodes, videos: viewVideos })[tab](); }
+    catch(e){ console.error(e); app.innerHTML = `<div class="card err">Помилка: ${esc(e.message)}</div>`; }
+  }
+
+  // ---------- Homework ----------
+  let hwFilter = 'new';
+  async function viewHomework(){
+    const [hw, profiles] = await Promise.all([all('homework', '*', { order: 'sent_at' }), all('profiles', 'id, name, email, contact')]);
+    const P = Object.fromEntries(profiles.map(p => [p.id, p]));
+    const isNew = h => !h.feedback_at || new Date(h.feedback_at) < new Date(h.sent_at);
+    const list = hw.filter(h => hwFilter === 'all' || isNew(h));
+    app.innerHTML = `
+      <div class="row" style="margin-bottom:16px;"><h1 class="grow" style="margin:0;">Домашні завдання</h1>
+        <select id="flt" style="width:auto;"><option value="new" ${hwFilter==='new'?'selected':''}>Чекають відповіді (${hw.filter(isNew).length})</option><option value="all" ${hwFilter==='all'?'selected':''}>Усі (${hw.length})</option></select></div>
+      ${list.length ? '' : '<div class="card muted">Нових завдань немає 🎉</div>'}
+      ${list.map((h, i) => { const p = P[h.user_id] || {}; return `
+        <div class="card">
+          <div class="row"><b class="grow">${esc(p.name || p.email)}</b>${isNew(h) ? '<span class="pill new">нове</span>' : '<span class="pill done">є відповідь</span>'}<span class="small muted">${fmt(h.sent_at)}</span></div>
+          <div class="small muted">${esc(p.contact)} · ${esc(p.email)} · ${esc(courseTitle(h.course_id))} → <b>${esc(h.lesson_title || h.lesson_id)}</b></div>
+          <div class="answer">${esc(h.answer)}</div>
+          <label for="fb${i}">Ваша відповідь учню</label>
+          <textarea id="fb${i}" rows="3">${esc(h.feedback || '')}</textarea>
+          <div class="row" style="margin-top:8px;"><button class="btn" data-i="${i}">Надіслати відповідь</button><span class="small muted">Учень побачить її на сторінці уроку.</span></div>
+        </div>`; }).join('')}`;
+    $('flt').onchange = e => { hwFilter = e.target.value; viewHomework(); };
+    app.querySelectorAll('button[data-i]').forEach(b => b.onclick = async () => {
+      const h = list[+b.dataset.i]; b.disabled = true;
+      const { error } = await sb.rpc('set_feedback', { p_user: h.user_id, p_lesson: h.lesson_id, p_feedback: $('fb' + b.dataset.i).value });
+      b.disabled = false;
+      if (error) return toast('Помилка: ' + error.message);
+      toast('Відповідь збережено ✓'); renderNav();
+      b.closest('.card').querySelector('.pill').outerHTML = '<span class="pill done">є відповідь</span>';
+    });
+  }
+
+  // ---------- Students ----------
+  async function viewStudents(){
+    const [profiles, enr, prog, certs] = await Promise.all([all('profiles', '*', { order: 'created_at' }), all('enrollments'), all('progress', 'user_id, course_id, lesson_id'), all('certificates')]);
+    const q = ($('sq') && $('sq').value) || '';
+    const rows = profiles.map(p => {
+      const courses = enr.filter(e => e.user_id === p.id).map(e => {
+        const ids = lessonIds(e.course_id), done = prog.filter(x => x.user_id === p.id && ids.has(x.lesson_id)).length, total = lessonCount(e.course_id);
+        const pct = total ? Math.round(done / total * 100) : 0, cert = certs.find(c => c.user_id === p.id && c.course_id === e.course_id);
+        return `<div style="margin-bottom:6px;"><span class="small">${esc(courseTitle(e.course_id))}</span> <span class="small muted">${done}/${total}${cert ? ' · 🎓 ' + esc(cert.number) : ''}</span><div class="bar"><span style="width:${pct}%"></span></div></div>`;
+      }).join('') || '<span class="small muted">немає курсів</span>';
+      return { p, html: `<tr><td><b>${esc(p.name)}</b>${p.is_admin ? ' <span class="pill">адмін</span>' : ''}<div class="small muted">${esc(p.email)}</div><div class="small muted">${esc(p.contact)}</div></td><td>${courses}</td><td class="small">${fmt(p.created_at)}</td><td class="small">${fmt(p.last_seen)}</td>
+        <td><select data-u="${p.id}" style="width:auto;"><option value="">+ відкрити курс…</option>${COURSES.filter(c => !enr.some(e => e.user_id === p.id && e.course_id === c.id)).map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select></td></tr>` };
+    });
+    app.innerHTML = `
+      <div class="row" style="margin-bottom:16px;"><h1 class="grow" style="margin:0;">Учні <span class="muted small">(${profiles.length})</span></h1>
+        <input type="text" id="sq" placeholder="Пошук: ім'я, email, телефон" style="max-width:300px;" value="${esc(q)}"></div>
+      <div class="table-wrap"><table><thead><tr><th>Учень</th><th>Курси і прогрес</th><th>Реєстрація</th><th>Був(-ла) на платформі</th><th>Доступ</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+    const draw = () => { const s = $('sq').value.toLowerCase(); $('tb').innerHTML = rows.filter(r => !s || [r.p.name, r.p.email, r.p.contact].join(' ').toLowerCase().includes(s)).map(r => r.html).join(''); bind(); };
+    function bind(){
+      app.querySelectorAll('select[data-u]').forEach(sel => sel.onchange = async () => {
+        if (!sel.value || !confirm('Відкрити учню курс «' + courseTitle(sel.value) + '»?')) { sel.value = ''; return; }
+        const { error } = await sb.from('enrollments').insert({ user_id: sel.dataset.u, course_id: sel.value });
+        if (error) return toast('Помилка: ' + error.message);
+        toast('Курс відкрито ✓'); viewStudents();
+      });
+    }
+    $('sq').oninput = draw; draw();
+  }
+
+  // ---------- Codes ----------
+  function randomCode(prefix){
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = '';
+    const r = crypto.getRandomValues(new Uint32Array(6)); r.forEach(n => s += abc[n % abc.length]);
+    return (prefix || 'LE') + '-' + s;
+  }
+  async function viewCodes(created){
+    const codes = await all('access_codes', '*', { order: 'created_at' });
+    app.innerHTML = `
+      <h1>Коди доступу</h1>
+      <form class="card" id="cf">
+        <h3>Новий код</h3>
+        <div class="row">
+          <div class="grow"><label for="cc">Код</label><div class="row"><input type="text" id="cc" class="grow" value="${randomCode('START')}"><button type="button" class="btn ghost" id="rnd">Інший</button></div></div>
+          <div style="width:180px;"><label for="cm">Скільки разів можна використати</label><input type="number" id="cm" min="1" placeholder="без обмежень"></div>
+        </div>
+        <label>Які курси відкриває</label>
+        ${COURSES.map(c => `<label style="font-weight:400; color:var(--ink); margin:4px 0;"><input type="checkbox" value="${c.id}" checked> ${esc(c.title)}</label>`).join('')}
+        <label for="cn">Примітка (для себе)</label><input type="text" id="cn" placeholder="Напр. Старт, потік лютий 2027 або ім'я учня">
+        <div style="margin-top:14px;"><button class="btn">Створити код</button></div>
+        <p class="small muted" style="margin:10px 0 0;">Порада: для кожного учня — окремий код на 1 використання. Тоді переслати його іншим не вийде.</p>
+      </form>
+      ${created ? `<div class="card" style="border-color:var(--green);"><div class="ok">Код створено ✓ Надішліть його учню:</div><p><span class="code-big">${esc(created)}</span></p><p class="small">Або посилання, яке одразу відкриє курс: <b>${esc(location.origin + location.pathname.replace(/admin\.html$/, '') + '?code=' + encodeURIComponent(created))}</b></p><p class="small muted">Збережіть код зараз — у базі зберігається лише його «відбиток», побачити код повторно не вийде.</p></div>` : ''}
+      <div class="table-wrap"><table><thead><tr><th>Код</th><th>Курси</th><th>Примітка</th><th>Використано</th><th>Створено</th><th></th></tr></thead><tbody>
+        ${codes.slice().reverse().map(c => `<tr style="${c.active ? '' : 'opacity:.5'}"><td><b>${esc(c.code_hint || '—')}</b></td><td class="small">${c.courses.map(id => esc(courseTitle(id))).join('<br>')}</td><td class="small">${esc(c.note)}</td><td>${c.uses}${c.max_uses ? ' / ' + c.max_uses : ''}</td><td class="small">${fmt(c.created_at)}</td>
+          <td><button class="btn ghost" data-id="${c.id}" data-a="${c.active ? 0 : 1}">${c.active ? 'Вимкнути' : 'Увімкнути'}</button></td></tr>`).join('')}
+      </tbody></table></div>`;
+    $('rnd').onclick = () => $('cc').value = randomCode('START');
+    $('cf').onsubmit = async e => {
+      e.preventDefault();
+      const code = DB.normCode($('cc').value), courses = [...$('cf').querySelectorAll('input[type=checkbox]:checked')].map(i => i.value);
+      if (code.length < 6) return toast('Код має бути не коротший за 6 символів');
+      if (!courses.length) return toast('Оберіть хоча б один курс');
+      const hash = await DB.sha256('le-lms:' + code);
+      const { error } = await sb.from('access_codes').insert({ code_hash: hash, code_hint: code.slice(0, Math.min(code.length - 4, 7)) + '…', courses, note: $('cn').value.trim() || null, max_uses: +$('cm').value || null });
+      if (error) return toast(/duplicate/.test(error.message) ? 'Такий код уже існує' : 'Помилка: ' + error.message);
+      viewCodes(code);
+    };
+    app.querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
+      const { error } = await sb.from('access_codes').update({ active: b.dataset.a === '1' }).eq('id', b.dataset.id);
+      if (error) return toast('Помилка: ' + error.message);
+      viewCodes();
+    });
+  }
+
+  // ---------- Videos ----------
+  async function viewVideos(){
+    const vids = Object.fromEntries((await all('lesson_videos')).map(v => [v.lesson_id, v.url]));
+    app.innerHTML = `<h1>Відео уроків</h1>
+      <div class="card small"><b>Як додати відео:</b> завантажте відео на Vimeo (або Bunny Stream), скопіюйте посилання на нього і вставте навпроти уроку. Посилання бачать лише учні, яким відкрито курс. Підходять також посилання YouTube (з доступом «за посиланням») і Google Drive, але вони захищені гірше.</div>
+      ${COURSES.map(c => `<div class="card"><h2>${esc(c.title)}</h2>${c.modules.map((m, mi) => `
+        <h3 style="margin-top:16px;">${mi + 1}. ${esc(m.title)}</h3>
+        ${m.lessons.map(l => `<div class="row" style="margin-bottom:8px;"><div style="width:320px;" class="small">${esc(l.title)}</div>
+          <input type="url" class="grow" data-l="${l.id}" data-c="${c.id}" placeholder="https://vimeo.com/…" value="${esc(vids[l.id] || '')}"><button class="btn ghost" data-save="${l.id}">Зберегти</button><span class="small" id="st-${l.id}">${vids[l.id] ? '✓' : ''}</span></div>`).join('')}`).join('')}</div>`).join('')}`;
+    app.querySelectorAll('button[data-save]').forEach(b => b.onclick = async () => {
+      const inp = app.querySelector(`input[data-l="${b.dataset.save}"]`), url = inp.value.trim(), st = $('st-' + b.dataset.save);
+      b.disabled = true;
+      const res = url ? await sb.from('lesson_videos').upsert({ lesson_id: inp.dataset.l, course_id: inp.dataset.c, url, updated_at: new Date().toISOString() })
+                      : await sb.from('lesson_videos').delete().eq('lesson_id', inp.dataset.l);
+      b.disabled = false;
+      if (res.error){ st.innerHTML = '<span class="err">помилка</span>'; return toast('Помилка: ' + res.error.message); }
+      st.innerHTML = url ? '<span class="ok">✓ збережено</span>' : 'видалено';
+    });
+  }
+
+  // ---------- Start ----------
+  async function start(){
+    await DB.load();
+    const u = DB.state.user;
+    if (!u) return viewLogin();
+    if (!u.isAdmin){ await DB.signOut(); return viewLogin('Цей акаунт не має прав адміністратора. Див. крок «Зробити себе адміном» у SETUP.md.'); }
+    show();
+  }
+  start();
+})();
+</script>
+</body>
+</html>

@@ -120,6 +120,21 @@
   .cert .c-foot{display:flex; justify-content:space-between; width:100%; margin-top:auto; font-size:.8rem; color:var(--muted); gap:20px;}
   .cert .c-note{font-size:.7rem; color:var(--muted); max-width:60ch; margin-top:14px;}
 
+  /* Video protection */
+  .video .wm{position:absolute; z-index:3; pointer-events:none; color:rgba(255,255,255,.55); font-size:.85rem; font-weight:600; text-shadow:0 1px 2px rgba(0,0,0,.6); transition:top 1.2s, left 1.2s; white-space:nowrap; user-select:none;}
+  .video .fs-btn{position:absolute; z-index:4; right:10px; top:10px; background:rgba(43,43,43,.7); color:#fff; border:none; border-radius:100px; padding:6px 12px; font-size:.8rem; cursor:pointer;}
+  .video:fullscreen{border-radius:0; aspect-ratio:auto;}
+  .video-loading{aspect-ratio:16/9; border-radius:16px; margin-bottom:22px; background:#2B2B2B;}
+
+  /* Auth tabs, curator feedback, loading */
+  .tabs{display:flex; gap:6px; margin-bottom:6px;}
+  .tabs button{flex:1; background:var(--warm); border:none; border-radius:100px; padding:10px; font-weight:700; color:var(--muted); cursor:pointer;}
+  .tabs button.on{background:var(--blue); color:#fff;}
+  .linkbtn{background:none; border:none; color:var(--blue); text-decoration:underline; cursor:pointer; padding:0; font-size:.88rem;}
+  .feedback{margin-top:14px; background:rgba(49,122,41,.07); border-left:3px solid var(--green); border-radius:10px; padding:12px 16px;}
+  .loading{text-align:center; padding:80px 0; color:var(--muted);}
+  .notice{background:#fff; border:1px solid var(--gold); border-radius:12px; padding:10px 16px; font-size:.86rem; margin-bottom:22px;}
+
   footer{border-top:1px solid var(--line); background:#fff; padding:24px 0; font-size:.8rem; color:var(--muted);}
   footer a{color:var(--muted);}
   .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(30px); opacity:0; background:var(--ink); color:#fff; padding:12px 20px; border-radius:100px; font-size:.92rem; transition:.3s; z-index:50; pointer-events:none;}
@@ -150,7 +165,7 @@
   </div>
 </header>
 
-<main><div class="wrap" id="app"></div></main>
+<main><div class="wrap" id="app"><div class="loading">Завантаження…</div></div></main>
 
 <footer class="no-print">
   <div class="wrap">
@@ -161,37 +176,38 @@
 <div class="toast" id="toast"></div>
 
 <script src="courses.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="db.js"></script>
 <script>
 (function(){
   'use strict';
   const CFG = window.LMS_CONFIG || {};
   const COURSES = window.LMS_COURSES || [];
-  const CODES = window.LMS_ACCESS_CODES || [];
-  const KEY = 'le_lms_v1';
+  const DB = window.LMSDB;
   const app = document.getElementById('app');
-
-  // ---------- State ----------
-  function load(){
-    try{ return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); }
-    catch(e){ return blank(); }
-  }
-  function blank(){ return { user:null, unlocked:[], done:{}, homework:{}, quiz:{}, certs:{}, last:null }; }
-  let S = load();
-  function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+  let S = DB.state;
+  let recovery = false;
 
   // ---------- Helpers ----------
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $ = id => document.getElementById(id);
-  function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2600); }
+  function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2800); }
+  function fail(e){ console.error(e); toast('Не вдалося зберегти. Перевірте інтернет і спробуйте ще раз.'); }
+  function authError(e){
+    const m = (e && e.message) || '';
+    if (/Invalid login/i.test(m)) return 'Невірний email або пароль.';
+    if (/already registered|already exists/i.test(m)) return 'Цей email уже зареєстровано — увійдіть або відновіть пароль.';
+    if (/Email not confirmed/i.test(m)) return 'Email ще не підтверджено — перевірте пошту (і папку «Спам»).';
+    if (/Password should be|weak/i.test(m)) return 'Пароль закороткий — мінімум 6 символів.';
+    if (/rate limit|too many/i.test(m)) return 'Забагато спроб. Зачекайте кілька хвилин.';
+    if (/valid email|invalid.*email/i.test(m)) return 'Перевірте адресу email.';
+    return 'Помилка: ' + m;
+  }
   function send(event, extra){
     if (!CFG.endpoint) return;
     const u = S.user || {};
-    const body = Object.assign({ event, source:'lms', timestamp:new Date().toISOString(), name:u.name, contact:u.contact, studentId:u.id }, extra || {});
-    try{ fetch(CFG.endpoint, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body) }); }catch(e){}
-  }
-  async function sha256(text){
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    const body = Object.assign({ event, source:'lms', timestamp:new Date().toISOString(), name:u.name, contact:u.contact, email:u.email, studentId:u.id }, extra || {});
+    try{ fetch(CFG.endpoint, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body) }).catch(()=>{}); }catch(e){}
   }
   const course = id => COURSES.find(c => c.id === id);
   const lessonsOf = c => c.modules.flatMap((m, mi) => m.lessons.map(l => Object.assign({ moduleIndex:mi, moduleTitle:m.title }, l)));
@@ -211,30 +227,103 @@
     return ls.find(l => !S.done[l.id] && isOpen(c, l)) || ls[0];
   }
   function fmtDate(ts){ return new Date(ts).toLocaleDateString('uk-UA', { day:'numeric', month:'long', year:'numeric' }); }
+  async function busy(btn, fn){ const t = btn.textContent; btn.disabled = true; btn.textContent = 'Зачекайте…'; try{ return await fn(); } finally { btn.disabled = false; btn.textContent = t; } }
 
+  // Відео без кнопки «на весь екран» у самому плеєрі: повноекранний режим вмикаємо
+  // для всього блоку, щоб водяний знак з іменем учня залишався поверх відео.
   function embed(url){
     if (!url) return '';
     let m;
     if ((m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/)))
-      return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/)))
-      return `<iframe src="https://player.vimeo.com/video/${m[1]}${m[2] ? '?h=' + m[2] : ''}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&fs=0&modestbranding=1" allow="accelerometer; encrypted-media; gyroscope"></iframe>`;
+    if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?(?:\?h=(\w+))?/)))
+      return `<iframe src="https://player.vimeo.com/video/${m[1]}?${(m[2] || m[3]) ? 'h=' + (m[2] || m[3]) + '&' : ''}dnt=1" allow="autoplay"></iframe>`;
     if ((m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/)))
-      return `<iframe src="https://drive.google.com/file/d/${m[1]}/preview" allow="fullscreen" allowfullscreen></iframe>`;
-    if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) return `<video src="${esc(url)}" controls playsinline></video>`;
-    return `<iframe src="${esc(url)}" allow="fullscreen" allowfullscreen></iframe>`;
+      return `<iframe src="https://drive.google.com/file/d/${m[1]}/preview"></iframe>`;
+    if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) return `<video src="${esc(url)}" controls playsinline controlslist="nodownload nofullscreen" disablepictureinpicture></video>`;
+    return `<iframe src="${esc(url)}" allow="autoplay; encrypted-media"></iframe>`;
+  }
+  function protectVideo(box){
+    const u = S.user || {};
+    const wm = document.createElement('div'); wm.className = 'wm';
+    wm.textContent = [u.name, u.email || u.contact].filter(Boolean).join(' · ');
+    box.appendChild(wm);
+    const move = () => { wm.style.top = (8 + Math.random() * 76) + '%'; wm.style.left = (4 + Math.random() * 55) + '%'; };
+    move(); const t = setInterval(() => { if (!document.body.contains(box)) return clearInterval(t); move(); }, 12000);
+    const fs = document.createElement('button'); fs.className = 'fs-btn'; fs.type = 'button'; fs.textContent = '⛶ На весь екран';
+    fs.onclick = () => document.fullscreenElement ? document.exitFullscreen() : (box.requestFullscreen || box.webkitRequestFullscreen || (()=>{})).call(box);
+    box.appendChild(fs);
+    box.addEventListener('contextmenu', e => e.preventDefault());
   }
 
   // ---------- Header ----------
   function renderNav(){
     const nav = $('topNav');
     if (!S.user){ nav.innerHTML = `<a href="../index.html">Сайт Life Energy</a>`; return; }
-    const initials = S.user.name.split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
-    nav.innerHTML = `<a href="#/">Мої курси</a><a class="hide-sm" href="${esc(CFG.telegramCurator)}" target="_blank" rel="noopener">Куратор</a><a href="#/profile" title="Профіль"><span class="avatar">${esc(initials)}</span></a>`;
+    const initials = (S.user.name || S.user.email || '?').split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
+    nav.innerHTML = `<a href="#/">Мої курси</a>${S.user.isAdmin ? '<a class="hide-sm" href="admin.html">Адмінка</a>' : ''}<a class="hide-sm" href="${esc(CFG.telegramCurator)}" target="_blank" rel="noopener">Куратор</a><a href="#/profile" title="Профіль"><span class="avatar">${esc(initials)}</span></a>`;
   }
 
-  // ---------- Views ----------
-  function viewLogin(){
+  // ---------- Login ----------
+  function viewLogin(tab){
+    if (!DB.remote) return viewLocalLogin();
+    tab = tab || 'in';
+    const pendingCode = new URLSearchParams(location.search).get('code') || '';
+    app.innerHTML = `
+      <div class="login">
+        <div class="eyebrow">Навчальна платформа</div>
+        <h1>Кабінет учня</h1>
+        <div class="gold-line"></div>
+        <div class="tabs"><button type="button" data-t="in" class="${tab==='in'?'on':''}">Вхід</button><button type="button" data-t="up" class="${tab==='up'?'on':''}">Реєстрація</button></div>
+        <form class="card" id="authForm">
+          ${tab === 'up' ? `
+            <label for="aName">Ім'я та прізвище</label>
+            <input type="text" id="aName" autocomplete="name" required placeholder="Як писати у сертифікаті">
+            <label for="aContact">Телефон або нік у Telegram</label>
+            <input type="text" id="aContact" autocomplete="tel" required placeholder="Щоб куратор міг з вами зв'язатися">` : ''}
+          ${tab === 'reset' ? '<p class="small muted">Вкажіть email — надішлемо посилання, щоб задати новий пароль.</p>' : ''}
+          <label for="aEmail">Email</label>
+          <input type="email" id="aEmail" autocomplete="email" required>
+          ${tab !== 'reset' ? `<label for="aPass">Пароль</label><input type="password" id="aPass" autocomplete="${tab==='up'?'new-password':'current-password'}" required minlength="6" style="width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #dcdcd6;">` : ''}
+          ${tab === 'up' ? `<label for="aCode">Код доступу <span class="muted small">(якщо вже маєте)</span></label><input type="text" id="aCode" autocomplete="off" value="${esc(pendingCode)}" placeholder="Напр. START-XXXX">` : ''}
+          <div class="error" id="aErr"></div>
+          <button class="btn btn-primary" style="width:100%; margin-top:8px;">${tab==='in' ? 'Увійти' : tab==='up' ? 'Зареєструватися' : 'Надіслати посилання'}</button>
+          <p class="small" style="margin:14px 0 0; text-align:center;">${tab==='in' ? '<button type="button" class="linkbtn" data-t="reset">Забули пароль?</button>' : tab==='reset' ? '<button type="button" class="linkbtn" data-t="in">← До входу</button>' : 'Реєструючись, ви погоджуєтеся з <a href="../oferta.html">офертою</a> і <a href="../privacy.html">політикою конфіденційності</a>.'}</p>
+        </form>
+        <p class="small muted" style="margin-top:14px;">Код доступу ви отримуєте від Ірини в Telegram після оплати. Ваш прогрес зберігається в акаунті — можна навчатися з будь-якого пристрою.</p>
+      </div>`;
+    app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => viewLogin(b.dataset.t));
+    $('authForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button.btn'), err = $('aErr'); err.textContent = '';
+      const email = $('aEmail').value.trim();
+      try{
+        await busy(btn, async () => {
+          if (tab === 'reset'){ await DB.resetPassword(email); err.innerHTML = '<span class="ok">Посилання надіслано. Перевірте пошту (і «Спам»).</span>'; return; }
+          if (tab === 'in'){ await DB.signIn(email, $('aPass').value); S = DB.state; send('lms_login'); return afterLogin(); }
+          const name = $('aName').value.trim(), contact = $('aContact').value.trim(), code = $('aCode').value;
+          if (name.length < 2){ err.textContent = 'Вкажіть ім\'я та прізвище.'; return; }
+          if (code) localStorage.setItem('le_lms_pending_code', code);
+          const r = await DB.signUp(name, contact, email, $('aPass').value);
+          if (r.needConfirm){
+            app.innerHTML = `<div class="login"><div class="card"><h2>Підтвердіть email</h2><p>Ми надіслали лист на <b>${esc(email)}</b>. Натисніть посилання в листі — і кабінет відкриється. Не бачите листа — перевірте «Спам».</p></div></div>`;
+            return;
+          }
+          S = DB.state; send('lms_signup'); afterLogin();
+        });
+      }catch(ex){ err.textContent = authError(ex); }
+    });
+  }
+
+  async function afterLogin(){
+    const code = new URLSearchParams(location.search).get('code') || localStorage.getItem('le_lms_pending_code');
+    localStorage.removeItem('le_lms_pending_code');
+    if (code) await redeem(code, true);
+    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+    route();
+  }
+
+  function viewLocalLogin(){
     app.innerHTML = `
       <div class="login">
         <div class="eyebrow">Навчальна платформа</div>
@@ -245,41 +334,51 @@
           <label for="lName">Ім'я та прізвище</label>
           <input type="text" id="lName" autocomplete="name" required placeholder="Як писати у сертифікаті">
           <label for="lContact">Телефон, email або нік у Telegram</label>
-          <input type="text" id="lContact" autocomplete="email" required placeholder="Щоб куратор міг з вами зв'язатися">
+          <input type="text" id="lContact" autocomplete="email" required>
           <label for="lCode">Код доступу <span class="muted small">(якщо вже маєте)</span></label>
-          <input type="text" id="lCode" autocomplete="off" placeholder="Напр. START-XXXX">
+          <input type="text" id="lCode" autocomplete="off" value="${esc(new URLSearchParams(location.search).get('code') || '')}" placeholder="Напр. START-XXXX">
           <div class="error" id="lErr"></div>
           <button class="btn btn-primary" style="width:100%; margin-top:8px;">Увійти</button>
-          <p class="small muted" style="margin:14px 0 0;">Код доступу ви отримуєте від Ірини в Telegram після оплати. Прогрес зберігається в цьому браузері — у профілі можна перенести його на інший пристрій. <a href="../privacy.html">Політика конфіденційності</a>.</p>
         </form>
       </div>`;
     $('loginForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const name = $('lName').value.trim(), contact = $('lContact').value.trim(), code = $('lCode').value;
+      const name = $('lName').value.trim(), contact = $('lContact').value.trim();
       if (name.length < 2 || contact.length < 3){ $('lErr').textContent = 'Будь ласка, вкажіть ім\'я та контакт.'; return; }
-      S.user = { name, contact, id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), since: Date.now() };
-      save(); send('lms_login');
-      if (code.trim()){ const ok = await redeem(code); if (!ok) toast('Код не підійшов — його можна ввести пізніше на сторінці курсу'); }
-      route();
+      await DB.localLogin(name, contact); S = DB.state; send('lms_login');
+      const code = $('lCode').value; if (code.trim()) localStorage.setItem('le_lms_pending_code', code);
+      afterLogin();
     });
   }
 
-  async function redeem(code){
-    const clean = code.trim().toUpperCase().replace(/\s+/g,'');
-    if (!clean) return false;
-    const h = await sha256('le-lms:' + clean);
-    const hit = CODES.find(c => c.hash === h);
-    if (!hit){ send('lms_invalid_code', { code: clean }); return false; }
-    const added = hit.courses.filter(id => !S.unlocked.includes(id));
-    S.unlocked.push(...added); save();
-    send('lms_code_redeemed', { code: clean, courses: hit.courses.join(', ') });
-    toast(added.length ? 'Доступ відкрито ✓' : 'Цей курс уже відкритий');
-    return true;
+  function viewNewPassword(){
+    app.innerHTML = `<div class="login"><h1>Новий пароль</h1><div class="gold-line"></div>
+      <form class="card" id="npForm"><label for="np">Новий пароль (мінімум 6 символів)</label>
+      <input type="password" id="np" minlength="6" required autocomplete="new-password" style="width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid #dcdcd6;">
+      <div class="error" id="npErr"></div><button class="btn btn-primary" style="width:100%; margin-top:8px;">Зберегти</button></form></div>`;
+    $('npForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try{ await busy(e.target.querySelector('button'), () => DB.setPassword($('np').value)); recovery = false; toast('Пароль змінено ✓'); location.hash = '#/'; await DB.load(); S = DB.state; route(); }
+      catch(ex){ $('npErr').textContent = authError(ex); }
+    });
   }
 
+  async function redeem(code, quiet){
+    try{
+      const courses = await DB.redeem(code, window.LMS_ACCESS_CODES);
+      if (!courses){ send('lms_invalid_code', { code: DB.normCode(code) }); if (quiet) toast('Код не підійшов — його можна ввести на сторінці курсу'); return false; }
+      send('lms_code_redeemed', { code: DB.normCode(code), courses: courses.join(', ') });
+      toast('Доступ відкрито ✓'); return true;
+    }catch(e){
+      if (e.message === 'code_used_up'){ toast('Цей код уже використано максимальну кількість разів. Напишіть Ірині.'); return false; }
+      fail(e); return false;
+    }
+  }
+
+  // ---------- Home ----------
   function courseCard(c){
     const p = progress(c), open = hasAccess(c);
-    let chip = open ? (p.pct === 100 ? '<span class="chip done">Завершено ✓</span>' : `<span class="chip">${p.done} з ${p.total} уроків</span>`) : '<span class="chip locked">🔒 Потрібен код доступу</span>';
+    const chip = open ? (p.pct === 100 ? '<span class="chip done">Завершено ✓</span>' : `<span class="chip">${p.done} з ${p.total} уроків</span>`) : '<span class="chip locked">🔒 Потрібен код доступу</span>';
     const action = !open
       ? `<a class="btn btn-ghost" href="#/course/${c.id}">Ввести код</a>`
       : p.pct === 100
@@ -298,14 +397,17 @@
 
   function viewHome(){
     const mine = COURSES.filter(hasAccess), other = COURSES.filter(c => !hasAccess(c));
-    const first = S.user.name.split(/\s+/)[0];
+    const first = (S.user.name || '').split(/\s+/)[0];
     let resume = '';
     if (S.last){ const c = course(S.last.course); const l = c && lessonsOf(c).find(x => x.id === S.last.lesson);
       if (c && l && hasAccess(c)) resume = `<div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:26px;"><div><div class="eyebrow">Ви зупинилися тут</div><b style="color:var(--blue)">${esc(l.title)}</b><div class="small muted">${esc(c.title)}</div></div><a class="btn btn-primary" href="#/lesson/${c.id}/${l.id}">Продовжити урок</a></div>`; }
+    const fb = Object.entries(S.homework).filter(([id, h]) => h.feedback && localStorage.getItem('le_lms_fbseen_' + id) !== String(h.feedbackAt)).length;
     app.innerHTML = `
+      ${DB.remote ? '' : '<div class="notice">Тимчасовий режим: прогрес зберігається лише в цьому браузері. Після підключення бази даних він зберігатиметься в акаунті.</div>'}
       <div class="eyebrow">Кабінет учня</div>
-      <h1>Вітаю, ${esc(first)}!</h1>
+      <h1>Вітаю${first ? ', ' + esc(first) : ''}!</h1>
       <div class="gold-line"></div>
+      ${fb ? `<div class="notice">💬 Куратор відповів на ваші завдання (${fb}). Відповіді — на сторінках уроків.</div>` : ''}
       ${resume}
       ${mine.length ? `<h2>Мої курси</h2><div class="grid" style="margin-bottom:36px;">${mine.map(courseCard).join('')}</div>` : `<div class="card" style="margin-bottom:30px;"><h3>У вас поки немає відкритих курсів</h3><p class="muted">Введіть код доступу, який ви отримали після оплати.</p><form id="homeCode" class="btn-row"><input type="text" id="hc" placeholder="Код доступу" style="max-width:260px;"><button class="btn btn-primary">Відкрити</button></form><div class="error" id="hcErr"></div></div>`}
       ${other.length ? `<h2>${mine.length ? 'Інші програми' : 'Програми Life Energy'}</h2><div class="grid">${other.map(courseCard).join('')}</div>` : ''}`;
@@ -313,6 +415,7 @@
     if (f) f.addEventListener('submit', async e => { e.preventDefault(); if (await redeem($('hc').value)) route(); else $('hcErr').textContent = 'Код не знайдено. Перевірте написання або напишіть Ірині в Telegram.'; });
   }
 
+  // ---------- Course ----------
   function viewCourse(id){
     const c = course(id); if (!c) return notFound();
     const p = progress(c), open = hasAccess(c);
@@ -320,7 +423,7 @@
       const d = m.lessons.filter(l => S.done[l.id]).length;
       const rows = m.lessons.map(l => {
         const ok = isOpen(c, l), done = !!S.done[l.id];
-        const tags = (l.video ? '<span class="tag">відео</span>' : '') + (l.homework ? '<span class="tag">завдання</span>' : '') + (l.quiz ? '<span class="tag">тест</span>' : '');
+        const tags = (l.homework ? '<span class="tag">завдання</span>' : '') + (l.quiz ? '<span class="tag">тест</span>' : '') + (S.homework[l.id] && S.homework[l.id].feedback ? '<span class="tag" style="color:var(--green)">💬 відповідь</span>' : '');
         const tick = `<span class="tick ${done ? 'on' : ok ? '' : 'lock'}">${done ? '✓' : ''}</span>`;
         return ok ? `<li><a href="#/lesson/${c.id}/${l.id}">${tick}<span>${esc(l.title)}</span><span class="lesson-tags">${tags}</span></a></li>`
                   : `<li><span class="locked-row">${tick}<span>${esc(l.title)}</span><span class="lesson-tags">${open ? '<span class="tag">після попереднього</span>' : ''}</span></span></li>`;
@@ -358,29 +461,30 @@
     if (f) f.addEventListener('submit', async e => { e.preventDefault(); if (await redeem($('cc').value)) route(); else $('ccErr').textContent = 'Код не знайдено. Перевірте написання.'; });
   }
 
+  // ---------- Lesson ----------
   function viewLesson(cid, lid){
     const c = course(cid); if (!c) return notFound();
     const ls = lessonsOf(c), idx = ls.findIndex(l => l.id === lid), l = ls[idx];
     if (!l) return notFound();
     if (!hasAccess(c)){ location.hash = '#/course/' + c.id; return; }
     if (!isOpen(c, l)){ toast('Спершу завершіть попередній урок'); location.hash = '#/lesson/' + c.id + '/' + nextLesson(c).id; return; }
-    S.last = { course:c.id, lesson:l.id }; save();
+    DB.setLast(c.id, l.id);
     const prev = ls[idx-1], next = ls[idx+1], done = !!S.done[l.id];
     const qState = S.quiz[l.id], hw = S.homework[l.id];
     const quizNeeded = l.quiz && l.quiz.length && !(qState && qState.passed);
+    if (hw && hw.feedback) localStorage.setItem('le_lms_fbseen_' + l.id, String(hw.feedbackAt));
 
-    const video = l.video ? `<div class="video">${embed(l.video)}</div>`
-                          : `<div class="video-empty"><div><div style="font-size:2rem;">🎬</div><b style="color:var(--blue)">Відео з'явиться тут</b><div class="small">після запису ефіру. Поки — матеріали уроку нижче.</div></div></div>`;
     const files = l.files && l.files.length ? `<div class="block card"><h3>Матеріали</h3><div class="files">${l.files.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">📄 ${esc(f.title)}</a>`).join('')}</div></div>` : '';
     const homework = l.homework ? `
       <div class="block card">
         <div class="eyebrow">Практичне завдання</div>
         <p style="font-weight:600;">${esc(l.homework)}</p>
-        <textarea id="hwText" rows="6" placeholder="Ваша відповідь…">${esc(hw ? hw.text : '')}</textarea>
+        <textarea id="hwText" rows="6" placeholder="Ваша відповідь…">${esc(DB.getDraft(l.id) || (hw ? hw.text : ''))}</textarea>
         <div class="btn-row" style="margin-top:10px;">
           <button class="btn btn-ghost" id="hwSend">${hw && hw.sentAt ? 'Надіслати оновлену відповідь' : 'Надіслати куратору'}</button>
           <span class="small muted" id="hwStatus">${hw && hw.sentAt ? 'Надіслано ' + fmtDate(hw.sentAt) : 'Чернетка зберігається автоматично'}</span>
         </div>
+        ${hw && hw.feedback ? `<div class="feedback"><div class="eyebrow">Відповідь куратора${hw.feedbackAt ? ' · ' + fmtDate(hw.feedbackAt) : ''}</div>${esc(hw.feedback).replace(/\n/g,'<br>')}</div>` : ''}
       </div>` : '';
     const quiz = l.quiz && l.quiz.length ? `
       <div class="block card" id="quizBox">
@@ -407,7 +511,7 @@
           <div class="eyebrow">Модуль ${l.moduleIndex + 1} · ${esc(l.moduleTitle)}</div>
           <h1>${esc(l.title)}</h1>
           <div class="gold-line"></div>
-          ${video}
+          <div id="videoSlot"><div class="video-loading"></div></div>
           <div class="lesson-body">${l.text || ''}</div>
           ${files}${homework}${quiz}
           <div class="complete-bar">
@@ -427,16 +531,23 @@
           <p class="small" style="margin:18px 0 0;"><a href="${esc(CFG.telegramCurator)}" target="_blank" rel="noopener">Є питання? Написати куратору →</a></p>
         </aside>
       </div>`;
-    window.scrollTo(0, 0);
+
+    // Video (loaded separately: in database mode links are visible only to enrolled students)
+    DB.getVideo(l).then(url => {
+      const slot = $('videoSlot'); if (!slot || location.hash !== '#/lesson/' + cid + '/' + lid) return;
+      if (!url){ slot.innerHTML = `<div class="video-empty"><div><div style="font-size:2rem;">🎬</div><b style="color:var(--blue)">Відео з'явиться тут</b><div class="small">після запису ефіру. Поки — матеріали уроку нижче.</div></div></div>`; return; }
+      slot.innerHTML = `<div class="video">${embed(url)}</div>`;
+      protectVideo(slot.firstChild);
+    });
 
     // Homework
     const ta = $('hwText');
     if (ta){
-      ta.addEventListener('input', () => { S.homework[l.id] = Object.assign({}, S.homework[l.id], { text: ta.value }); save(); });
-      $('hwSend').addEventListener('click', () => {
+      ta.addEventListener('input', () => DB.setDraft(l.id, ta.value));
+      $('hwSend').addEventListener('click', async e => {
         const text = ta.value.trim();
         if (text.length < 5){ toast('Напишіть, будь ласка, відповідь'); return; }
-        S.homework[l.id] = { text, sentAt: Date.now() }; save();
+        try{ await busy(e.target, () => DB.sendHomework(c.id, l.id, l.title, text)); }catch(ex){ return fail(ex); }
         send('lms_homework', { course: c.title, lesson: l.title, lessonId: l.id, answer: text });
         $('hwStatus').innerHTML = '<span class="ok">Надіслано куратору ✓</span>';
         $('hwSend').textContent = 'Надіслати оновлену відповідь';
@@ -446,9 +557,8 @@
     const qc = $('quizCheck');
     if (qc){
       if (qState && qState.answers) qState.answers.forEach((a, qi) => { const r = document.querySelector(`input[name=q${qi}][value="${a}"]`); if (r) r.checked = true; });
-      qc.addEventListener('click', () => {
-        let score = 0; const answers = [];
-        let missing = false;
+      qc.addEventListener('click', async () => {
+        let score = 0, missing = false; const answers = [];
         l.quiz.forEach((q, qi) => {
           const r = document.querySelector(`input[name=q${qi}]:checked`);
           document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(el => el.classList.remove('right','wrong'));
@@ -459,7 +569,7 @@
         });
         if (missing){ toast('Дайте відповідь на всі запитання'); return; }
         const total = l.quiz.length, passed = score / total * 100 >= (CFG.quizPassPercent || 70);
-        S.quiz[l.id] = { score, total, passed: passed || !!(qState && qState.passed), answers }; save();
+        try{ await busy(qc, () => DB.saveQuiz(c.id, l.id, { score, total, passed: passed || !!(qState && qState.passed), answers })); }catch(ex){ return fail(ex); }
         send('lms_quiz', { course: c.title, lesson: l.title, lessonId: l.id, score, total, passed });
         if (passed){ toast('Тест зараховано ✓'); viewLesson(cid, lid); document.getElementById('quizBox').scrollIntoView({ block:'center' }); }
         else $('quizRes').textContent = `${score} з ${total}. Перегляньте урок і спробуйте ще раз.`;
@@ -467,13 +577,11 @@
     }
     // Complete
     const md = $('markDone');
-    if (md) md.addEventListener('click', () => {
-      S.done[l.id] = Date.now(); save();
+    if (md) md.addEventListener('click', async () => {
+      try{ await busy(md, () => DB.markDone(c.id, l.id)); }catch(ex){ return fail(ex); }
       send('lms_lesson_done', { course: c.title, lesson: l.title, lessonId: l.id });
-      const pr = progress(c);
-      if (pr.pct === 100 && !S.certs[c.id]){
-        S.certs[c.id] = { date: Date.now(), number: 'LE-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2,7).toUpperCase() }; save();
-        send('lms_course_done', { course: c.title, certificate: S.certs[c.id].number });
+      if (progress(c).pct === 100 && !S.certs[c.id]){
+        try{ const cert = await DB.issueCert(c.id); send('lms_course_done', { course: c.title, certificate: cert.number }); }catch(ex){ fail(ex); }
         location.hash = c.certificate ? '#/certificate/' + c.id : '#/course/' + c.id; return;
       }
       if (next){ location.hash = '#/lesson/' + c.id + '/' + next.id; toast('Урок пройдено ✓'); }
@@ -481,6 +589,7 @@
     });
   }
 
+  // ---------- Certificate ----------
   function viewCertificate(cid){
     const c = course(cid); if (!c) return notFound();
     const cert = S.certs[c.id];
@@ -504,18 +613,20 @@
       </div>`;
   }
 
+  // ---------- Profile ----------
   function viewProfile(){
     const u = S.user;
     const totalDone = Object.keys(S.done).length, hwCount = Object.values(S.homework).filter(h => h.sentAt).length;
     app.innerHTML = `
       <div class="crumbs"><a href="#/">← Мої курси</a></div>
       <div class="eyebrow">Профіль</div><h1>${esc(u.name)}</h1><div class="gold-line"></div>
+      ${u.email ? `<p class="muted" style="margin-top:-6px;">${esc(u.email)}</p>` : ''}
       <div class="grid">
         <div class="card"><div class="stat">${totalDone}</div><p class="muted small">уроків пройдено</p><div class="stat">${hwCount}</div><p class="muted small" style="margin:0;">завдань надіслано куратору</p></div>
         <form class="card" id="pForm">
           <h3>Мої дані</h3>
           <label for="pName">Ім'я для сертифіката</label><input type="text" id="pName" value="${esc(u.name)}">
-          <label for="pContact">Контакт</label><input type="text" id="pContact" value="${esc(u.contact)}">
+          <label for="pContact">Телефон / Telegram</label><input type="text" id="pContact" value="${esc(u.contact)}">
           <button class="btn btn-ghost" style="margin-top:14px;">Зберегти</button>
         </form>
         <form class="card" id="pCode">
@@ -525,6 +636,7 @@
           <div class="error" id="pcErr"></div>
           <button class="btn btn-primary">Відкрити</button>
         </form>
+        ${DB.remote ? '' : `
         <div class="card">
           <h3>Перенести прогрес</h3>
           <p class="small muted">Прогрес зберігається в цьому браузері. Щоб продовжити на іншому пристрої — скопіюйте код і вставте його там.</p>
@@ -532,24 +644,30 @@
           <label for="impT">Вставити код з іншого пристрою</label>
           <textarea id="impT" rows="3"></textarea>
           <div class="btn-row" style="margin-top:10px;"><button class="btn btn-ghost" id="imp">Завантажити прогрес</button></div>
-        </div>
+        </div>`}
       </div>
-      <p style="margin-top:28px;"><button class="btn btn-ghost" id="logout">Вийти й очистити дані на цьому пристрої</button></p>`;
-    $('pForm').addEventListener('submit', e => { e.preventDefault(); const n = $('pName').value.trim(), ct = $('pContact').value.trim(); if (n.length < 2) return; S.user.name = n; S.user.contact = ct; save(); send('lms_profile_update'); renderNav(); toast('Збережено ✓'); });
+      <p style="margin-top:28px;"><button class="btn btn-ghost" id="logout">${DB.remote ? 'Вийти' : 'Вийти й очистити дані на цьому пристрої'}</button></p>`;
+    $('pForm').addEventListener('submit', async e => {
+      e.preventDefault(); const n = $('pName').value.trim(), ct = $('pContact').value.trim(); if (n.length < 2) return;
+      try{ await busy(e.target.querySelector('button'), () => DB.updateProfile(n, ct)); }catch(ex){ return fail(ex); }
+      send('lms_profile_update'); renderNav(); toast('Збережено ✓');
+    });
     $('pCode').addEventListener('submit', async e => { e.preventDefault(); if (await redeem($('pc').value)) location.hash = '#/'; else $('pcErr').textContent = 'Код не знайдено.'; });
-    $('exp').addEventListener('click', async () => {
-      const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
-      try{ await navigator.clipboard.writeText(code); toast('Код скопійовано ✓'); }
-      catch(e){ $('impT').value = code; $('impT').select(); toast('Скопіюйте код з поля нижче'); }
+    if (!DB.remote){
+      $('exp').addEventListener('click', async () => {
+        const code = DB.exportLocal();
+        try{ await navigator.clipboard.writeText(code); toast('Код скопійовано ✓'); }
+        catch(e){ $('impT').value = code; $('impT').select(); toast('Скопіюйте код з поля нижче'); }
+      });
+      $('imp').addEventListener('click', () => {
+        try{ DB.importLocal($('impT').value); S = DB.state; toast('Прогрес завантажено ✓'); location.hash = '#/'; route(); }
+        catch(e){ toast('Код не розпізнано'); }
+      });
+    }
+    $('logout').addEventListener('click', async () => {
+      if (!DB.remote && !confirm('Видалити прогрес на цьому пристрої? Спершу збережіть код прогресу, якщо хочете продовжити пізніше.')) return;
+      await DB.signOut(); S = DB.state; location.hash = '#/'; route();
     });
-    $('imp').addEventListener('click', () => {
-      try{
-        const data = JSON.parse(decodeURIComponent(escape(atob($('impT').value.trim()))));
-        if (!data.user) throw 0;
-        S = Object.assign(blank(), data); save(); renderNav(); toast('Прогрес завантажено ✓'); location.hash = '#/';
-      }catch(e){ toast('Код не розпізнано'); }
-    });
-    $('logout').addEventListener('click', () => { if (confirm('Видалити прогрес і дані на цьому пристрої? Спершу збережіть код прогресу, якщо хочете продовжити пізніше.')){ localStorage.removeItem(KEY); S = blank(); location.hash = '#/'; route(); } });
   }
 
   function notFound(){ app.innerHTML = `<div class="card"><h2>Сторінку не знайдено</h2><p><a href="#/">До моїх курсів</a></p></div>`; }
@@ -557,6 +675,7 @@
   // ---------- Router ----------
   function route(){
     renderNav();
+    if (recovery) return viewNewPassword();
     if (!S.user) return viewLogin();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     switch (parts[0]){
@@ -567,11 +686,22 @@
       default: return viewHome();
     }
   }
-  window.addEventListener('hashchange', route);
-  // Посилання виду learn/?code=START-XXXX відкриває курс одразу після входу
-  const qp = new URLSearchParams(location.search).get('code');
-  if (qp && S.user) redeem(qp).then(route); else route();
-  if (qp && !S.user) setTimeout(() => { const i = $('lCode'); if (i) i.value = qp; }, 0);
+
+  // ---------- Start ----------
+  const authInHash = /access_token=|type=recovery|error_description=/.test(location.hash);
+  if (/type=recovery/.test(location.hash)) recovery = true;
+  DB.onAuth(async event => {
+    if (event === 'PASSWORD_RECOVERY'){ recovery = true; history.replaceState(null, '', location.pathname + '#/'); route(); }
+    if (event === 'SIGNED_IN' && authInHash && !S.user){ await DB.load(); S = DB.state; history.replaceState(null, '', location.pathname + '#/'); afterLogin(); }
+  });
+  window.addEventListener('hashchange', () => { if (!/access_token=/.test(location.hash)) route(); });
+  DB.load().then(() => {
+    S = DB.state;
+    if (authInHash && !S.user) return;   // чекаємо, поки Supabase обробить посилання з листа
+    if (authInHash) history.replaceState(null, '', location.pathname + location.search + '#/');
+    if (S.user && (new URLSearchParams(location.search).get('code') || localStorage.getItem('le_lms_pending_code'))) return afterLogin();
+    route();
+  }).catch(e => { console.error(e); app.innerHTML = '<div class="card"><h2>Не вдалося завантажити кабінет</h2><p>Перевірте інтернет і оновіть сторінку.</p></div>'; });
 })();
 </script>
 </body>
