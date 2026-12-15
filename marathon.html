@@ -329,6 +329,11 @@
     showScreen('screen-paywall');
   }
 
+  // Посилання marathon.html?quiz=1 (з гри на головній) одразу відкриває тест.
+  if (!checkDirectMarathonLink() && new URLSearchParams(window.location.search).get('quiz') === '1'){
+    showScreen('screen-quiz');
+  }
+
   document.getElementById('unlockBtn').addEventListener('click', () => {
     const code = document.getElementById('accessCode').value.trim().toUpperCase();
     const errorEl = document.getElementById('codeError');
