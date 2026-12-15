@@ -112,6 +112,10 @@
   .t-level{background:var(--bg-soft); border-left:3px solid #D9A916; border-radius:12px; padding:14px 16px; margin-bottom:14px;}
   .t-level b{display:block; color:var(--blue); font-size:1.05rem;}
   .t-small{font-size:.8rem; color:#7c8a86; text-align:center; margin:8px 0 0; line-height:1.45;}
+  .storm-teaser{background:#1A2740; color:#fff; border-radius:16px; padding:16px; margin:16px 0 8px;}
+  .storm-teaser b{display:block; font-size:1rem; margin-bottom:2px;}
+  .storm-teaser span{font-size:.88rem; opacity:.85;}
+  .storm-teaser .btn{background:#D9A916; color:#2B2B2B;}
   .t-small a, .t-small button{color:var(--blue); background:none; border:none; font:inherit; cursor:pointer; padding:0; text-decoration:underline;}
 </style>
 <link rel="icon" href="assets/favicon.png">
@@ -152,6 +156,11 @@
     <p class="sub" id="tBotText">Повний розбір твого рівня, усі три рівні і пам'ятку з порадами надішлемо в Telegram.</p>
     <a class="btn btn-primary btn-block" id="tBotBtn" href="https://t.me/LifeEnergyUA_bot">Отримати повний розбір у Telegram</a>
     <p class="t-small">Натискаючи кнопку, ти погоджуєшся, що Life Energy збереже твої відповіді і Telegram-контакт, щоб надіслати розбір. Ми не передаємо дані третім особам.</p>
+    <div class="storm-teaser">
+      <b>⛈ Бонус-гра «Фінансовий шторм»</b>
+      <span>Чи витримають ваші фінанси бурю? 3 загрози, 2 хвилини.</span>
+      <button type="button" class="btn btn-primary btn-block" id="stormBtn">Зіграти</button>
+    </div>
     <p class="t-small"><a href="index.html#contact">Немає Telegram? Напиши нам</a> · <button type="button" id="tRestart">Пройти тест ще раз</button></p>
   </div>
 </div>
@@ -646,6 +655,13 @@
     if (ans.every(a => a !== null)) result(false);
     else if (ans.some(a => a !== null)) { show('t-quiz'); renderQ(); }
   })();
+</script>
+<script src="assets/storm-game.js"></script>
+<script>
+  document.getElementById('stormBtn').addEventListener('click', function(){
+    var m = document.getElementById('tScore').textContent.match(/\d+/);
+    window.LEStorm && LEStorm.open({ score: m ? +m[0] : null });
+  });
 </script>
 </body>
 </html>
