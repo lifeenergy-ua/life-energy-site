@@ -639,10 +639,28 @@
     position:absolute; z-index:5; width:46px; height:46px; padding:0; border:0; border-radius:50%;
     cursor:pointer; background:radial-gradient(circle at 35% 30%, #fff 0%, #FBF6E6 60%, #F1E3B0 100%);
     box-shadow:0 0 0 3px var(--le-gold), 0 0 0 5px #F3DE8E, 0 8px 18px -6px rgba(43,43,43,.45);
-    animation:le-bob 3.2s ease-in-out infinite; transition:transform .2s;
+    animation:le-bob 2.6s ease-in-out infinite, le-glow 1.8s ease-in-out infinite; transition:transform .2s;
   }
-  .le-coin:hover{transform:scale(1.12);}
-  .le-coin img{width:72%; height:72%; margin:14%; pointer-events:none;}
+  .le-coin:hover{transform:scale(1.15);}
+  .le-coin img{position:relative; z-index:1; width:72%; height:72%; margin:14%; pointer-events:none;}
+  /* відблиск, що пробігає по монетці */
+  .le-coin .le-shine{position:absolute; inset:0; border-radius:50%; overflow:hidden; pointer-events:none; z-index:2;}
+  .le-coin .le-shine::before{content:""; position:absolute; top:-20%; left:-80%; width:45%; height:140%;
+    background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,255,255,0));
+    transform:rotate(25deg); animation:le-sweep 2.4s ease-in-out infinite;}
+  /* іскорки навколо */
+  .le-coin::before, .le-coin::after{content:"✦"; position:absolute; color:#F5C242; pointer-events:none; z-index:3;
+    text-shadow:0 0 6px #FFE58A; animation:le-twinkle 1.6s ease-in-out infinite;}
+  .le-coin::before{top:-12px; right:-8px; font-size:15px;}
+  .le-coin::after{bottom:-8px; left:-10px; font-size:11px; animation-delay:.8s;}
+  .le-tap{position:absolute; left:50%; bottom:calc(100% + 14px); transform:translateX(-50%); white-space:nowrap; pointer-events:none;
+    background:var(--navy); color:#fff; font:700 .74rem 'Inter',sans-serif; padding:5px 10px; border-radius:100px; animation:le-tap 1.2s ease-in-out infinite;}
+  .le-tap::after{content:""; position:absolute; left:50%; top:100%; margin-left:-5px; border:5px solid transparent; border-top-color:var(--navy);}
+  @keyframes le-glow{0%,100%{box-shadow:0 0 0 3px var(--le-gold), 0 0 0 5px #F3DE8E, 0 8px 18px -6px rgba(43,43,43,.45);}
+    50%{box-shadow:0 0 0 3px var(--le-gold), 0 0 0 6px #F3DE8E, 0 0 22px 8px rgba(245,194,66,.75);}}
+  @keyframes le-sweep{0%,55%{left:-80%;} 100%{left:140%;}}
+  @keyframes le-twinkle{0%,100%{opacity:0; transform:scale(.3) rotate(0);} 50%{opacity:1; transform:scale(1.15) rotate(45deg);}}
+  @keyframes le-tap{0%,100%{translate:-0 0;} 50%{translate:0 -4px;}}
   .le-coin.is-taken{visibility:hidden; pointer-events:none;}
   .le-coin-fly{
     position:fixed; z-index:9998; width:46px; height:46px; border-radius:50%; pointer-events:none;
@@ -651,7 +669,7 @@
     transition:transform .75s cubic-bezier(.5,-.3,.6,1), opacity .75s;
   }
   .le-coin-fly img{width:72%; height:72%; margin:14%;}
-  @keyframes le-bob{0%,100%{translate:0 0; rotate:-6deg;} 50%{translate:0 -7px; rotate:6deg;}}
+  @keyframes le-bob{0%,100%{translate:0 0; rotate:-8deg;} 25%{translate:0 -10px; rotate:6deg;} 40%{translate:0 0; rotate:-4deg;} 55%{translate:0 -5px; rotate:8deg;} 70%{translate:0 0; rotate:-8deg;}}
 
   .le-wallet{
     position:fixed; right:22px; bottom:22px; z-index:60; display:flex; flex-direction:column; align-items:center; gap:4px;
@@ -751,7 +769,7 @@
     .le-tip.is-on{transform:none;}
   }
   @media (prefers-reduced-motion: reduce){
-    .le-coin{animation:none;}
+    .le-coin, .le-coin::before, .le-coin::after, .le-coin .le-shine::before, .le-tap{animation:none;}
     .le-stage.pour .le-wallet-body{animation:none;}
   }
 </style>
@@ -912,7 +930,10 @@
       saved++; collected++;
       bump(1);
       foundEl.textContent = 'Знайдено ' + collected + '/' + TOTAL;
-      if (collected === 1) track('game_first_coin');
+      if (collected === 1){
+        track('game_first_coin');
+        var tap = document.querySelector('.le-tap'); if (tap) tap.remove();
+      }
       if (collected === TOTAL){
         tip.classList.remove('is-on');
         track('game_all_coins');
@@ -938,7 +959,7 @@
     b.style.left = 'calc(' + s[1] + '% - 23px)';
     b.style.top = s[2] + '%';
     b.style.animationDelay = (i * 0.4) + 's';
-    b.innerHTML = coinImg();
+    b.innerHTML = coinImg() + '<span class="le-shine"></span>' + (i === 0 ? '<span class="le-tap">Натисніть 👆</span>' : '');
     b.addEventListener('click', function(){ collect(b); });
     sec.appendChild(b);
   });
