@@ -675,6 +675,7 @@
   // ---------- Router ----------
   function route(){
     renderNav();
+    window.scrollTo(0, 0);
     if (recovery) return viewNewPassword();
     if (!S.user) return viewLogin();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
