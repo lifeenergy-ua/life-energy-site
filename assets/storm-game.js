@@ -8,7 +8,7 @@
 
   // Інструменти захисту
   var TOOLS = {
-    cushion: { name:'Фінансова подушка', icon:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="16" ry="12" fill="#F4A3B4"/><circle cx="34" cy="22" r="3" fill="#F4A3B4"/><rect x="14" y="36" width="5" height="6" rx="2" fill="#E58AA0"/><rect x="29" y="36" width="5" height="6" rx="2" fill="#E58AA0"/><rect x="20" y="15" width="8" height="2.5" rx="1" fill="#B85C74"/><circle cx="35" cy="26" r="1.2" fill="#7a3346"/><circle cx="24" cy="10" r="5" fill="#D9A916"/></svg>' },
+    cushion: { name:'Фінансова подушка', icon:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="16" ry="12" fill="#B5D98A"/><circle cx="35" cy="22" r="3.5" fill="#B5D98A"/><ellipse cx="40" cy="28" rx="3.5" ry="3" fill="#9CC873"/><rect x="14" y="36" width="5" height="6" rx="2" fill="#9CC873"/><rect x="29" y="36" width="5" height="6" rx="2" fill="#9CC873"/><rect x="20" y="15" width="8" height="2.5" rx="1" fill="#6E9A48"/><circle cx="34" cy="25" r="1.3" fill="#3E5A26"/><circle cx="24" cy="10" r="5" fill="#D9A916"/></svg>' },
     deposit: { name:'Депозит', icon:'<svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="4" fill="#6B7A8F"/><rect x="11" y="13" width="26" height="24" rx="3" fill="#8D9BB0"/><circle cx="24" cy="25" r="7" fill="#D7DEE8" stroke="#4A5568" stroke-width="2"/><path d="M24 20v5l3 3" stroke="#4A5568" stroke-width="2" fill="none"/><rect x="12" y="40" width="5" height="3" fill="#4A5568"/><rect x="31" y="40" width="5" height="3" fill="#4A5568"/></svg>' },
     invest: { name:'Інвестиції', icon:'<svg viewBox="0 0 48 48"><rect x="8" y="30" width="6" height="12" rx="1" fill="#8BC53F"/><rect x="17" y="24" width="6" height="18" rx="1" fill="#5DB04D"/><rect x="26" y="18" width="6" height="24" rx="1" fill="#2E9E5B"/><rect x="35" y="11" width="6" height="31" rx="1" fill="#22874C"/><path d="M7 26 L18 18 L26 21 L40 7" stroke="#D9A916" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 6h7v7" stroke="#D9A916" stroke-width="3" fill="none" stroke-linecap="round"/></svg>' },
     insure: { name:'Страхування', icon:'<svg viewBox="0 0 48 48"><path d="M24 6 L39 12 V24 C39 33 32 39 24 42 C16 39 9 33 9 24 V12 Z" fill="#2D9CDB"/><path d="M24 10 L35 14.5 V24 C35 31 30 36 24 38.5 Z" fill="#1E77B0"/><path d="M17 24 l5 5 l9 -10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
@@ -61,12 +61,17 @@
     display:flex; align-items:center; justify-content:center; padding:12px; opacity:0; transition:opacity .35s;
     font-family:'Golos Text','Inter','Segoe UI',Arial,sans-serif;}
   .st-ov.on{opacity:1;}
-  .st-card{position:relative; width:100%; max-width:400px; height:min(740px, calc(100vh - 24px)); background:#2B2B2B;
+  .st-card{position:relative; width:100%; max-width:400px; height:min(780px, calc(100vh - 24px)); background:#fff;
     border-radius:28px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 30px 80px -20px rgba(0,0,0,.6);
     border:6px solid #1d1d1d;}
   .st-close{position:absolute; top:10px; right:12px; z-index:5; width:36px; height:36px; border-radius:50%; border:0;
-    background:rgba(0,0,0,.35); color:#fff; font-size:1.4rem; line-height:1; cursor:pointer;}
-  .st-scene{position:relative; flex:0 0 auto; height:min(400px, 52vh); overflow:hidden; background:#F6E7CF;}
+    background:#F5F3EF; color:#2B2B2B; font-size:1.4rem; line-height:1; cursor:pointer;}
+  .st-head{flex:0 0 auto; background:#fff; display:flex; justify-content:center; align-items:center; padding:10px 50px; border-bottom:1px solid #EEE7DA;}
+  .st-head img{height:34px; width:auto;}
+  .room .m-sad, .room .br-sad{display:none;}
+  .room.sad .m-sad, .room.sad .br-sad{display:inline;}
+  .room.sad .m-ok, .room.sad .br-ok{display:none;}
+  .st-scene{position:relative; flex:0 0 auto; height:min(380px, 48vh); overflow:hidden; background:#F6E7CF;}
   .st-scene svg.room{position:absolute; inset:0; width:100%; height:100%;}
   .st-panel{flex:1 1 auto; overflow:auto; background:#fff; padding:18px 18px 20px; color:#2B2B2B;}
   .st-panel h2{font-family:'Playfair Display',Georgia,serif; color:#0A478D; font-size:1.35rem; margin:0 0 6px; line-height:1.2;}
@@ -113,99 +118,126 @@
   @media (prefers-reduced-motion: reduce){ .st-funnel,.st-orbit,.st-shake,.st-dome.pulse{animation:none;} }
   `;
 
-  // Кімната: вікно, телевізор з новинами, диван, мама з гаманцем, дитина з кубиками
+  // Персонажі: місцеві координати, ноги в (0,0). Обличчя мають два роти: усмішка й тривога
+  var SKIN = '#F6CBA8', SHOE = '#5A3A28', HAIR = '#7A4A2A';
+  function face(y, r){
+    var e = r * .36;
+    return '<circle cx="'+(-e)+'" cy="'+y+'" r="2.1" fill="#2B2B2B"/><circle cx="'+e+'" cy="'+y+'" r="2.1" fill="#2B2B2B"/>'+
+      '<path class="br-sad" d="M'+(-e-4)+' '+(y-5)+'l7 -3M'+(e+4)+' '+(y-5)+'l-7 -3" stroke="#5A3A28" stroke-width="1.6" stroke-linecap="round"/>'+
+      '<path class="br-ok" d="M'+(-e-4)+' '+(y-6)+'q4 -3 7 0M'+(e+4)+' '+(y-6)+'q-4 -3 -7 0" stroke="#5A3A28" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+      '<circle cx="'+(-e-3)+'" cy="'+(y+6)+'" r="3" fill="#F4A3A3" opacity=".6"/><circle cx="'+(e+3)+'" cy="'+(y+6)+'" r="3" fill="#F4A3A3" opacity=".6"/>'+
+      '<path class="m-ok" d="M-5 '+(y+8)+'q5 6 10 0" stroke="#8A3B3B" stroke-width="1.8" fill="#fff" stroke-linecap="round"/>'+
+      '<path class="m-sad" d="M-5 '+(y+11)+'q5 -5 10 0" stroke="#8A3B3B" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  }
+  function adult(o){
+    var s = '<g transform="translate('+o.x+' '+o.y+') scale('+o.s+')">';
+    s += '<rect x="-13" y="-62" width="11" height="58" rx="4" fill="'+o.pants+'"/><rect x="2" y="-62" width="11" height="58" rx="4" fill="'+o.pants+'"/>';
+    s += '<ellipse cx="-8" cy="-3" rx="9" ry="4.5" fill="'+SHOE+'"/><ellipse cx="8" cy="-3" rx="9" ry="4.5" fill="'+SHOE+'"/>';
+    s += '<rect x="-30" y="-100" width="9" height="40" rx="4.5" fill="'+SKIN+'"/><rect x="21" y="-100" width="9" height="40" rx="4.5" fill="'+SKIN+'"/>';
+    s += '<rect x="-21" y="-110" width="42" height="54" rx="12" fill="'+o.shirt+'"/>';
+    s += '<path d="M-21 -100 l-10 14 l9 4 z M21 -100 l10 14 l-9 4 z" fill="'+o.shirt+'"/>';
+    s += '<rect x="-5" y="-118" width="10" height="10" fill="'+SKIN+'"/>';
+    s += '<circle cx="0" cy="-134" r="18" fill="'+SKIN+'"/>';
+    if (o.bun) s += '<circle cx="0" cy="-154" r="8" fill="'+HAIR+'"/><path d="M-19 -130 c-3 -22 8 -30 19 -30 s22 8 19 30 c-5 -9 -11 -14 -19 -14 s-14 5 -19 14z" fill="'+HAIR+'"/><path d="M-19 -134 c-4 10 -3 18 2 22 l3 -16z" fill="'+HAIR+'"/>';
+    else s += '<path d="M-19 -134 c-2 -20 8 -27 19 -27 s21 6 19 24 c-6 -10 -14 -12 -22 -11 c-6 1 -12 5 -16 14z" fill="'+HAIR+'"/>';
+    s += face(-134, 18) + '</g>';
+    return s;
+  }
+  function kid(o){
+    var s = '<g transform="translate('+o.x+' '+o.y+') scale('+o.s+')">';
+    if (o.sit){
+      s += '<ellipse cx="0" cy="-8" rx="22" ry="9" fill="'+o.pants+'"/><ellipse cx="-20" cy="-6" rx="6" ry="4" fill="'+SHOE+'"/><ellipse cx="20" cy="-6" rx="6" ry="4" fill="'+SHOE+'"/>';
+      s += '<rect x="-16" y="-50" width="32" height="42" rx="11" fill="'+o.shirt+'"/>';
+      s += '<rect x="-23" y="-46" width="8" height="26" rx="4" fill="'+SKIN+'" transform="rotate(25 -19 -46)"/><rect x="15" y="-46" width="8" height="26" rx="4" fill="'+SKIN+'" transform="rotate(-20 19 -46)"/>';
+      s += '<circle cx="0" cy="-66" r="17" fill="'+SKIN+'"/><path d="M-17 -66 c-1 -16 8 -22 17 -22 s18 6 17 20 c-6 -8 -12 -10 -17 -10 s-12 3 -17 12z" fill="'+HAIR+'"/>';
+      return s + face(-66, 17) + '</g>';
+    }
+    if (o.dress){
+      s += '<rect x="-9" y="-34" width="7" height="30" rx="3" fill="'+SKIN+'"/><rect x="2" y="-34" width="7" height="30" rx="3" fill="'+SKIN+'"/>';
+      s += '<path d="M-14 -72 h28 l8 40 h-44 z" fill="'+o.shirt+'"/><path d="M-6 -72 h12 l-6 6z" fill="#fff"/>';
+    } else {
+      s += '<rect x="-11" y="-40" width="9" height="36" rx="3" fill="'+o.pants+'"/><rect x="2" y="-40" width="9" height="36" rx="3" fill="'+o.pants+'"/>';
+      s += '<rect x="-15" y="-74" width="30" height="38" rx="9" fill="'+o.shirt+'"/>';
+    }
+    s += '<ellipse cx="-6" cy="-3" rx="7" ry="3.5" fill="'+SHOE+'"/><ellipse cx="6" cy="-3" rx="7" ry="3.5" fill="'+SHOE+'"/>';
+    s += '<rect x="-22" y="-70" width="7" height="30" rx="3.5" fill="'+SKIN+'"/><rect x="15" y="-70" width="7" height="30" rx="3.5" fill="'+SKIN+'"/>';
+    s += '<circle cx="0" cy="-90" r="17" fill="'+SKIN+'"/>';
+    if (o.dress) s += '<path d="M-18 -88 c-2 -18 8 -24 18 -24 s20 6 18 24 c-5 -8 -11 -12 -18 -12 s-13 4 -18 12z" fill="'+HAIR+'"/><path d="M-18 -92 c-6 8 -6 20 -1 26 l4 -20z M18 -92 c6 8 6 20 1 26 l-4 -20z" fill="'+HAIR+'"/>';
+    else s += '<path d="M-17 -90 c-1 -16 8 -22 17 -22 s18 6 17 20 c-6 -8 -12 -10 -17 -10 s-12 3 -17 12z" fill="'+HAIR+'"/>';
+    return s + face(-90, 17) + '</g>';
+  }
+  var FAMILY =
+    adult({x:92, y:356, s:1.02, shirt:'#F2C94C', pants:'#2F8F83', bun:true}) +
+    adult({x:280, y:356, s:1.08, shirt:'#5DB04D', pants:'#2F5E8A'}) +
+    kid({x:140, y:350, s:.92, sit:true, shirt:'#F2C94C', pants:'#2F5E8A'}) +
+    kid({x:184, y:356, s:1, shirt:'#4FA3E0', pants:'#2F5E8A'}) +
+    kid({x:226, y:356, s:1.02, dress:true, shirt:'#6CC070'});
+
+  // Кімната: вікно з зеленими шторами, телевізор з новинами, диван, лампа, родина на килимі
   var ROOM = `
   <svg class="room" viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <pattern id="stWall" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#F6E7CF"/><circle cx="12" cy="12" r="1.6" fill="#EBD5B3"/></pattern>
-      <radialGradient id="stDomeFill" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#BFE6FF" stop-opacity=".05"/><stop offset="1" stop-color="#7CC6F2" stop-opacity=".35"/></radialGradient>
+      <radialGradient id="stDomeFill" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#E3F4FF" stop-opacity=".05"/><stop offset="1" stop-color="#9FD3F0" stop-opacity=".35"/></radialGradient>
     </defs>
-    <rect width="360" height="400" fill="url(#stWall)"/>
-    <rect y="232" width="360" height="40" fill="#E9CFA9"/>
-    <rect y="230" width="360" height="5" fill="#D9B98C"/>
-    <rect y="272" width="360" height="128" fill="#C98E56"/>
-    <g stroke="#B57A45" stroke-width="2"><path d="M0 300H360M0 330H360M0 362H360"/><path d="M60 272v28M170 300v30M260 272v28M110 330v32M300 330v32M40 362v38M200 362v38"/></g>
+    <rect width="360" height="400" fill="#FBF0DC"/>
+    <rect y="262" width="360" height="138" fill="#E2B47E"/>
+    <rect y="258" width="360" height="6" fill="#EBD2AE"/>
+    <g stroke="#D29E66" stroke-width="2"><path d="M0 292H360M0 326H360M0 362H360"/><path d="M70 264v28M190 292v34M290 264v28M120 326v36M250 326v36M40 362v38M210 362v38"/></g>
 
     <!-- вікно -->
-    <rect x="18" y="36" width="104" height="96" rx="4" fill="#fff"/>
-    <rect class="st-sky" id="stSky" x="24" y="42" width="92" height="84" fill="#9ED9F5"/>
-    <g id="stSun"><circle cx="92" cy="64" r="12" fill="#F5C242"/><ellipse cx="54" cy="70" rx="16" ry="7" fill="#fff"/><ellipse cx="66" cy="66" rx="11" ry="7" fill="#fff"/></g>
-    <g id="stRain" opacity="0" stroke="#CFE3F5" stroke-width="2"><path d="M36 50l-6 14M56 58l-6 14M78 48l-6 14M98 60l-6 14M46 86l-6 14M70 92l-6 14M96 88l-6 14"/></g>
-    <path d="M70 42v84M24 84h92" stroke="#fff" stroke-width="4"/>
-    <path d="M12 30h116" stroke="#8B5A3C" stroke-width="5" stroke-linecap="round"/>
-    <path d="M14 32c10 30 6 70 -2 104h18c-4-36-2-74 8-104z" fill="#D9577F"/>
-    <path d="M126 32c-10 30-6 70 2 104h-18c4-36 2-74-8-104z" fill="#D9577F"/>
+    <rect x="30" y="38" width="96" height="104" rx="3" fill="#fff"/>
+    <rect class="st-sky" id="stSky" x="36" y="44" width="84" height="92" fill="#BFE3F5"/>
+    <g id="stSun"><circle cx="100" cy="66" r="11" fill="#F5C242"/><ellipse cx="62" cy="72" rx="14" ry="6" fill="#fff"/></g>
+    <g id="stRain" opacity="0" stroke="#E6F0F8" stroke-width="2"><path d="M46 54l-5 12M66 60l-5 12M90 52l-5 12M108 64l-5 12M54 92l-5 12M80 98l-5 12M104 92l-5 12"/></g>
+    <path d="M78 44v92M36 90h84" stroke="#fff" stroke-width="4"/>
+    <path d="M18 30h122" stroke="#8B5A3C" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="18" cy="30" r="5" fill="#8B5A3C"/><circle cx="140" cy="30" r="5" fill="#8B5A3C"/>
+    <path d="M22 32c8 34 6 76 0 116h22c-8-40-6-82 4-116z" fill="#8CC79B"/><path d="M30 34c4 30 4 70 -2 112" stroke="#6FB07F" stroke-width="3" fill="none"/>
+    <path d="M136 32c-8 34-6 76 0 116h-22c8-40 6-82-4-116z" fill="#8CC79B"/><path d="M128 34c-4 30-4 70 2 112" stroke="#6FB07F" stroke-width="3" fill="none"/>
+    <rect x="22" y="96" width="24" height="5" rx="2" fill="#F2C94C"/><rect x="112" y="96" width="24" height="5" rx="2" fill="#F2C94C"/>
 
     <!-- телевізор -->
-    <rect x="160" y="32" width="184" height="118" rx="8" fill="#26303B"/>
-    <rect x="168" y="40" width="168" height="102" rx="4" fill="#9ED9F5"/>
+    <rect x="160" y="30" width="186" height="120" rx="8" fill="#2E4757"/>
+    <rect x="168" y="38" width="170" height="104" rx="4" fill="#BFE3F5"/>
     <g id="stTvCalm">
-      <path d="M168 112c40-18 80-18 168-6v36H168z" fill="#7CC36A"/>
-      <path d="M168 120c50-14 110-10 168 0v22H168z" fill="#5DB04D"/>
-      <rect x="236" y="88" width="34" height="26" fill="#fff"/><path d="M230 90l23-18 23 18z" fill="#D9577F"/><rect x="249" y="100" width="9" height="14" fill="#8B5A3C"/>
-      <circle cx="306" cy="62" r="11" fill="#F5C242"/>
-      <ellipse cx="200" cy="62" rx="16" ry="6" fill="#fff"/>
+      <circle cx="306" cy="60" r="10" fill="#F5C242"/><ellipse cx="200" cy="60" rx="15" ry="6" fill="#fff"/>
+      <path d="M168 114c40-18 80-18 170-6v34H168z" fill="#8CC79B"/>
+      <path d="M168 122c50-14 110-10 170 0v20H168z" fill="#5DB04D"/>
+      <rect x="236" y="90" width="34" height="24" fill="#FBF0DC"/><path d="M230 92l23-18 23 18z" fill="#317A29"/><rect x="249" y="100" width="9" height="14" fill="#8B5A3C"/>
     </g>
     <g id="stTvAlert" class="st-tv-alert" opacity="0">
-      <rect x="168" y="40" width="168" height="102" rx="4" fill="#1A2740"/>
-      <rect x="168" y="40" width="168" height="20" fill="#C62828"/>
-      <text x="252" y="54" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="800" font-family="Montserrat, Arial, sans-serif">УВАГА! ФІНАНСОВИЙ ШТОРМ</text>
-      <g transform="translate(184 70)"><path d="M0 0h40l-6 8h-28zM4 10h30l-5 7h-20zM8 19h20l-4 7h-12zM12 28h10l-3 6h-4z" fill="#C7D2E0"/></g>
+      <rect x="168" y="38" width="170" height="104" rx="4" fill="#1F3A4D"/>
+      <rect x="172" y="42" width="162" height="18" rx="3" fill="#2E7D32"/>
+      <text x="253" y="55" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="800" font-family="Montserrat, Arial, sans-serif">УВАГА! ФІНАНСОВИЙ ШТОРМ</text>
+      <g transform="translate(184 70)"><path d="M0 0h40l-6 8h-28zM4 10h30l-5 7h-20zM8 19h20l-4 7h-12zM12 28h10l-3 6h-4z" fill="#DCE6EE"/></g>
       <g id="stTvList" font-size="9" font-weight="700" fill="#fff" font-family="Golos Text, Arial, sans-serif"></g>
     </g>
-    <rect x="236" y="150" width="32" height="6" fill="#26303B"/>
+    <rect x="238" y="150" width="32" height="6" fill="#2E4757"/>
 
     <!-- лампа -->
-    <rect x="322" y="170" width="4" height="110" fill="#8B5A3C"/>
-    <path d="M306 150h36l-8 26h-20z" fill="#F5D27A"/>
-    <ellipse cx="324" cy="282" rx="14" ry="4" fill="#8B5A3C"/>
+    <rect x="334" y="176" width="4" height="100" fill="#8B5A3C"/>
+    <path d="M318 150h36l-8 28h-20z" fill="#F5D27A"/>
+    <ellipse cx="336" cy="276" rx="13" ry="4" fill="#8B5A3C"/>
 
     <!-- диван -->
-    <rect x="18" y="188" width="132" height="58" rx="16" fill="#2FA3B5"/>
-    <rect x="12" y="222" width="144" height="40" rx="12" fill="#3DB8C9"/>
-    <rect x="6" y="206" width="24" height="60" rx="10" fill="#2894A5"/>
-    <rect x="138" y="206" width="24" height="60" rx="10" fill="#2894A5"/>
-    <rect x="34" y="198" width="30" height="28" rx="7" fill="#F5C242" transform="rotate(-8 49 212)"/>
-    <rect x="98" y="198" width="30" height="28" rx="7" fill="#D9577F" transform="rotate(7 113 212)"/>
-    <rect x="18" y="262" width="8" height="12" fill="#6B4A2F"/><rect x="142" y="262" width="8" height="12" fill="#6B4A2F"/>
+    <rect x="26" y="184" width="132" height="54" rx="16" fill="#7BB8B5"/>
+    <rect x="20" y="216" width="144" height="38" rx="12" fill="#8CC6C2"/>
+    <rect x="12" y="200" width="24" height="58" rx="10" fill="#68A8A4"/>
+    <rect x="148" y="200" width="24" height="58" rx="10" fill="#68A8A4"/>
+    <rect x="42" y="194" width="30" height="26" rx="7" fill="#F2C94C" transform="rotate(-8 57 207)"/>
+    <rect x="108" y="194" width="30" height="26" rx="7" fill="#F2C94C" transform="rotate(7 123 207)"/>
+    <rect x="26" y="254" width="8" height="12" fill="#6B4A2F"/><rect x="150" y="254" width="8" height="12" fill="#6B4A2F"/>
 
     <!-- килим -->
-    <ellipse cx="180" cy="344" rx="150" ry="34" fill="#D9577F"/>
-    <ellipse cx="180" cy="344" rx="136" ry="27" fill="none" stroke="#F4A3B4" stroke-width="3" stroke-dasharray="6 6"/>
+    <ellipse cx="184" cy="352" rx="160" ry="36" fill="#7BB8B5"/>
+    <ellipse cx="184" cy="352" rx="128" ry="27" fill="#F2D27A"/>
+    <ellipse cx="184" cy="352" rx="96" ry="19" fill="#8CC6C2"/>
 
-    <!-- дитина з кубиками -->
-    <g id="stKid">
-      <rect x="102" y="300" width="14" height="14" fill="#2D9CDB"/><rect x="104" y="286" width="14" height="14" fill="#8BC53F"/><rect x="102" y="272" width="14" height="14" fill="#F5C242"/>
-      <ellipse cx="148" cy="338" rx="20" ry="8" fill="#1E77B0"/>
-      <path d="M132 334c0-20 6-30 16-30s16 10 16 30z" fill="#F5C242"/>
-      <circle cx="148" cy="292" r="15" fill="#F5C9A6"/>
-      <path d="M133 290c0-12 7-18 15-18s15 6 15 18c-4-6-10-8-15-8s-11 2-15 8z" fill="#6B3E26"/>
-      <circle cx="132" cy="288" r="5" fill="#6B3E26"/><circle cx="164" cy="288" r="5" fill="#6B3E26"/>
-      <circle cx="143" cy="294" r="1.8" fill="#2B2B2B"/><circle cx="153" cy="294" r="1.8" fill="#2B2B2B"/>
-      <path class="st-mouth-k" d="M144 300q4 3 8 0" stroke="#7a3346" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    </g>
-
-    <!-- мама з гаманцем -->
-    <g id="stMom">
-      <rect x="238" y="320" width="9" height="22" fill="#F5C9A6"/><rect x="254" y="320" width="9" height="22" fill="#F5C9A6"/>
-      <ellipse cx="242" cy="344" rx="8" ry="4" fill="#6B3E26"/><ellipse cx="259" cy="344" rx="8" ry="4" fill="#6B3E26"/>
-      <path d="M228 326l10-82h26l10 82z" fill="#D9577F"/>
-      <path d="M238 244h26l3 22h-32z" fill="#C2456C"/>
-      <circle cx="244" cy="258" r="2" fill="#fff"/><circle cx="244" cy="270" r="2" fill="#fff"/><circle cx="244" cy="282" r="2" fill="#fff"/>
-      <rect x="236" y="276" width="30" height="20" rx="4" fill="#2E9E5B"/><rect x="236" y="276" width="30" height="7" rx="3" fill="#3DB36B"/><circle cx="260" cy="287" r="3" fill="#D9A916"/>
-      <path d="M236 250c-8 10-10 22-4 30l8-2c-2-6 0-14 4-20z" fill="#D9577F"/><path d="M266 250c8 10 10 22 4 30l-8-2c2-6 0-14-4-20z" fill="#D9577F"/>
-      <circle cx="238" cy="282" r="5" fill="#F5C9A6"/><circle cx="264" cy="282" r="5" fill="#F5C9A6"/>
-      <rect x="246" y="232" width="10" height="12" fill="#F5C9A6"/>
-      <circle cx="251" cy="220" r="17" fill="#F5C9A6"/>
-      <path d="M233 220c-2-16 8-24 18-24s20 8 18 24c-4-8-10-12-18-12s-14 4-18 12z" fill="#6B3E26"/>
-      <circle cx="251" cy="196" r="9" fill="#6B3E26"/>
-      <circle cx="245" cy="222" r="2" fill="#2B2B2B"/><circle cx="257" cy="222" r="2" fill="#2B2B2B"/>
-      <circle cx="241" cy="228" r="3" fill="#F4A3B4" opacity=".7"/><circle cx="261" cy="228" r="3" fill="#F4A3B4" opacity=".7"/>
-      <path class="st-mouth-m" d="M246 229q5 4 10 0" stroke="#7a3346" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    </g>
+    <!-- родина -->
+    <g id="stFamily">${FAMILY}</g>
 
     <!-- купол захисту -->
-    <path id="stDome" class="st-dome" d="M10 372 A170 210 0 0 1 350 372 Z" fill="url(#stDomeFill)" stroke="#BFE6FF" stroke-width="4" opacity="0"/>
+    <path id="stDome" class="st-dome" d="M14 384 A170 220 0 0 1 354 384 Z" fill="url(#stDomeFill)" stroke="#CFEAFF" stroke-width="4" opacity="0"/>
 
     <!-- шторм -->
     <g id="stStorm" class="st-storm" opacity="0">
@@ -241,6 +273,7 @@
     ov.setAttribute('aria-modal', 'true');
     ov.setAttribute('aria-label', 'Гра «Фінансовий шторм»');
     ov.innerHTML = '<div class="st-card"><button class="st-close" aria-label="Закрити">×</button>'+
+      '<div class="st-head"><img src="assets/logo.png" alt="Life Energy"></div>'+
       '<div class="st-scene">'+ROOM+'<div class="st-banner" id="stBanner"></div></div>'+
       '<div class="st-panel" id="stPanel"></div></div>';
     document.body.appendChild(ov);
@@ -263,9 +296,7 @@
     q('.st-close').addEventListener('click', close);
 
     function setMood(worried){
-      var m = q('.st-mouth-m'), k = q('.st-mouth-k');
-      m.setAttribute('d', worried ? 'M246 231q5 -4 10 0' : 'M246 229q5 4 10 0');
-      k.setAttribute('d', worried ? 'M144 302q4 -3 8 0' : 'M144 300q4 3 8 0');
+      q('svg.room').classList.toggle('sad', !!worried);
     }
     function setStormy(on){
       q('#stSky').setAttribute('fill', on ? '#4A5568' : '#9ED9F5');
@@ -286,7 +317,7 @@
       g.innerHTML = '';
       for (var i = 0; i < n; i++){
         var y = 72 + i * 22;
-        g.insertAdjacentHTML('beforeend', '<rect x="228" y="'+(y-11)+'" width="102" height="17" rx="3" fill="#C62828"/><text x="233" y="'+(y+1)+'">⚠ '+ROUNDS[i].tv+'</text>');
+        g.insertAdjacentHTML('beforeend', '<rect x="226" y="'+(y-11)+'" width="106" height="17" rx="3" fill="#3E8E41"/><text x="231" y="'+(y+1)+'"><tspan fill="#F5C242">⚠</tspan> '+ROUNDS[i].tv+'</text>');
       }
     }
     function dots(){
