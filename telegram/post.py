@@ -68,7 +68,7 @@ def where(state):
 
 def find_chat(state):
     """Група: зі змінної TG_CHAT_ID, зі state.json або з останніх оновлень бота."""
-    cid = os.environ.get("TG_CHAT_ID", "").strip() or state.get("chat_id")
+    cid = os.environ.get("TG_CHAT_ID", "").strip() or CONFIG.get("chat_id") or state.get("chat_id")
     if cid:
         return cid
     for upd in reversed(tg("getUpdates", allowed_updates=["my_chat_member", "message"])):
