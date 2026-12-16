@@ -816,7 +816,7 @@
   var SIGN = 'assets/coin-sign.png';
   var TEST_URL = 'marathon.html#test';
   // Подарунок за всі 8 монеток — гайд «Фінансова опора» на сайті
-  var GIFT_URL = 'guide.html';
+  var GIFT_URL = 'https://t.me/LifeEnergyUA_bot?start=guide';
   // Статистика гри йде в ту саму таблицю, що й тест
   var STATS_URL = 'https://script.google.com/macros/s/AKfycbxwoP-eRqDJpCK4MIzkr0fluyzXQ5OLc52nH6m287D8XHOQI7B45aNfCHixUoHiy6Vpcg/exec';
   function track(event, extra){
@@ -887,8 +887,8 @@
     g.setAttribute('aria-label', 'Подарунок');
     g.innerHTML = '<button class="le-x" aria-label="Закрити">×</button>'+
       '<h3>🎁 Ви знайшли всі ' + TOTAL + ' монет!</h3>'+
-      '<p>Дякуємо, що дочитали. Ваш подарунок — гайд «Фінансова опора: 7 кроків до порядку в грошах» від Ірини Демидової та Олександра Попова.</p>'+
-      '<a class="btn-primary" href="'+GIFT_URL+'" target="_blank" rel="noopener">Відкрити гайд</a>';
+      '<p>Дякуємо, що дочитали. Ваш подарунок — гайд «Фінансова опора: 7 кроків до порядку в грошах» від Ірини Демидової та Олександра Попова. Бот у Telegram надішле його одразу.</p>'+
+      '<a class="btn-primary" href="'+GIFT_URL+'" target="_blank" rel="noopener">Отримати гайд у Telegram</a>';
     document.body.appendChild(g);
     requestAnimationFrame(function(){ g.classList.add('is-on'); });
     function close(){ g.classList.remove('is-on'); setTimeout(function(){ g.remove(); }, 400); }
@@ -1089,7 +1089,7 @@
         bottom.innerHTML += '<a class="btn-primary" href="'+TEST_URL+'">Пройти безкоштовний тест →</a><button class="le-back">Повернутись на сайт</button>';
         bottom.classList.remove('le-fade'); void bottom.offsetWidth; bottom.classList.add('le-fade');
         if (collected === TOTAL){
-          bottom.innerHTML += '<a class="le-gift-link" href="'+GIFT_URL+'" target="_blank" rel="noopener">🎁 Відкрити гайд «Фінансова опора»</a>';
+          bottom.innerHTML += '<a class="le-gift-link" href="'+GIFT_URL+'" target="_blank" rel="noopener">🎁 Отримати гайд «Фінансова опора» у Telegram</a>';
           bottom.querySelector('.le-gift-link').addEventListener('click', function(){ track('game_gift_click', {from:'final'}); });
         }
         bottom.querySelector('.btn-primary').addEventListener('click', function(){ track('game_test_click', {choice: save ? 'save' : 'spend'}); });
