@@ -58,6 +58,14 @@ def save_state(state):
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
 
+def where(state):
+    """chat_id і, якщо група з гілками, номер гілки (topic_id у config.json)."""
+    p = {"chat_id": find_chat(state)}
+    if CONFIG.get("topic_id"):
+        p["message_thread_id"] = int(CONFIG["topic_id"])
+    return p
+
+
 def find_chat(state):
     """Група: зі змінної TG_CHAT_ID, зі state.json або з останніх оновлень бота."""
     cid = os.environ.get("TG_CHAT_ID", "").strip() or state.get("chat_id")
@@ -116,7 +124,8 @@ def do_post(state, force=False):
         log(f"День {day} уже опубліковано.")
         return False
 
-    chat = find_chat(state)
+    at = where(state)
+    chat = at["chat_id"]
     d = days[day - 1]
 
     line = None
@@ -136,14 +145,14 @@ def do_post(state, force=False):
     text = fill_results(d["post"], line)
     if day == len(days) and CONFIG.get("final_link"):
         text = text.replace(QUEST.get("default_final_link", "\0"), CONFIG["final_link"])
-    tg("sendMessage", chat_id=chat, text=text, disable_web_page_preview=False)
+    tg("sendMessage", **at, text=text)
 
     reply_to = None
     state["poll_message_id"] = None
     if d.get("poll"):
         msg = tg(
             "sendPoll",
-            chat_id=chat,
+            **at,
             question=d["poll"]["question"],
             options=[{"text": o} for o in d["poll"]["options"]],
             is_anonymous=True,
@@ -152,7 +161,7 @@ def do_post(state, force=False):
         state["poll_message_id"] = reply_to = msg["message_id"]
         state["poll_day"] = day
 
-    params = {"chat_id": chat, "text": d["ask"]}
+    params = {**at, "text": d["ask"]}
     if reply_to:
         params["reply_parameters"] = {"message_id": reply_to, "allow_sending_without_reply": True}
     tg("sendMessage", **params)
@@ -164,11 +173,11 @@ def do_post(state, force=False):
 
 
 def do_test(state):
-    chat = find_chat(state)
+    at = where(state)
     start = dt.date.fromisoformat(CONFIG["start_date"])
     tg(
         "sendMessage",
-        chat_id=chat,
+        **at,
         text=(
             "✅ Бот підключений до групи.\n"
             f"«Розслідування тижня» стартує {start:%d.%m.%Y} о {CONFIG.get('post_hour', 9)}:00 за Києвом."
