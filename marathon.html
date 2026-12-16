@@ -112,6 +112,26 @@
   .t-level{background:var(--bg-soft); border-left:3px solid #D9A916; border-radius:12px; padding:14px 16px; margin-bottom:14px;}
   .t-level b{display:block; color:var(--blue); font-size:1.05rem;}
   .t-small{font-size:.8rem; color:#7c8a86; text-align:center; margin:8px 0 0; line-height:1.45;}
+  .storm-teaser{position:relative; overflow:hidden; color:#fff; border-radius:16px; padding:16px; margin:16px 0 8px;
+    background:linear-gradient(120deg,#1A2740,#24506B,#1A2740,#2E7D32,#1A2740); background-size:300% 300%;
+    animation:st-bg 6s ease infinite, st-ring 1.8s ease-in-out infinite;}
+  .storm-teaser::before{content:""; position:absolute; top:-30%; left:-60%; width:40%; height:160%; transform:rotate(20deg);
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0)); animation:st-sweep 3s ease-in-out infinite;}
+  .storm-teaser .spark{position:absolute; color:#F5C242; text-shadow:0 0 8px #FFE58A; animation:st-twinkle 1.6s ease-in-out infinite;}
+  .storm-teaser .spark.a{top:8px; right:14px; font-size:18px;}
+  .storm-teaser .spark.b{bottom:58px; right:46px; font-size:12px; animation-delay:.5s;}
+  .storm-teaser .spark.c{top:30px; right:70px; font-size:10px; animation-delay:1s;}
+  .storm-teaser b{position:relative; display:block; font-size:1.05rem; margin-bottom:2px;}
+  .storm-teaser span{position:relative; font-size:.88rem; opacity:.9;}
+  .storm-teaser .btn{position:relative; overflow:hidden; background:#D9A916; color:#2B2B2B; font-size:1rem; animation:st-pulse 1.4s ease-in-out infinite;}
+  .storm-teaser .btn::after{content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; transform:skewX(-20deg);
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0)); animation:st-sweep 2.2s ease-in-out infinite;}
+  @keyframes st-bg{0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;}}
+  @keyframes st-ring{0%,100%{box-shadow:0 0 0 0 rgba(217,169,22,.0);} 50%{box-shadow:0 0 0 4px rgba(217,169,22,.55), 0 0 24px 4px rgba(217,169,22,.35);}}
+  @keyframes st-sweep{0%,50%{left:-60%;} 100%{left:140%;}}
+  @keyframes st-twinkle{0%,100%{opacity:0; transform:scale(.3) rotate(0);} 50%{opacity:1; transform:scale(1.2) rotate(45deg);}}
+  @keyframes st-pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.035);}}
+  @media (prefers-reduced-motion: reduce){ .storm-teaser, .storm-teaser::before, .storm-teaser .spark, .storm-teaser .btn, .storm-teaser .btn::after{animation:none;} }
   .t-small a, .t-small button{color:var(--blue); background:none; border:none; font:inherit; cursor:pointer; padding:0; text-decoration:underline;}
 </style>
 <link rel="icon" href="assets/favicon.png">
@@ -152,6 +172,12 @@
     <p class="sub" id="tBotText">Повний розбір твого рівня, усі три рівні і пам'ятку з порадами надішлемо в Telegram.</p>
     <a class="btn btn-primary btn-block" id="tBotBtn" href="https://t.me/LifeEnergyUA_bot">Отримати повний розбір у Telegram</a>
     <p class="t-small">Натискаючи кнопку, ти погоджуєшся, що Life Energy збереже твої відповіді і Telegram-контакт, щоб надіслати розбір. Ми не передаємо дані третім особам.</p>
+    <div class="storm-teaser">
+      <i class="spark a" aria-hidden="true">✦</i><i class="spark b" aria-hidden="true">✦</i><i class="spark c" aria-hidden="true">✦</i>
+      <b>⛈ Бонус-гра «Фінансовий шторм»</b>
+      <span>Чи витримають ваші фінанси бурю? 3 загрози, 2 хвилини.</span>
+      <button type="button" class="btn btn-primary btn-block" id="stormBtn">Зіграти</button>
+    </div>
     <p class="t-small"><a href="index.html#contact">Немає Telegram? Напиши нам</a> · <button type="button" id="tRestart">Пройти тест ще раз</button></p>
   </div>
 </div>
@@ -672,6 +698,13 @@
     if (ans.every(a => a !== null)) result(false);
     else if (ans.some(a => a !== null)) { show('t-quiz'); renderQ(); }
   })();
+</script>
+<script src="assets/storm-game.js"></script>
+<script>
+  document.getElementById('stormBtn').addEventListener('click', function(){
+    var m = document.getElementById('tScore').textContent.match(/\d+/);
+    window.LEStorm && LEStorm.open({ score: m ? +m[0] : null });
+  });
 </script>
 </body>
 </html>
