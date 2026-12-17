@@ -641,10 +641,21 @@
     function show(id){ document.querySelectorAll('#test .tscreen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); }
     function ev(event, extra){
       try{ fetch(T_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify(Object.assign({event, source:'test-v3', timestamp:new Date().toISOString()}, extra||{}))}); }catch(e){}
+        body:JSON.stringify(Object.assign({event, source:'test-v3', timestamp:new Date().toISOString()}, extra||{}))}).catch(()=>{}); }catch(e){}
     }
-    // answers — бали за запитання 1–5, priority — 1, 2 або 3
-    function botLink(answers, priority){ return BOT + '?start=t_' + answers.join('') + '_' + priority; }
+    // Людина прийшла з гри з монетками на головній (?from=game) — рахуємо окремо для аналітики гри
+    const FROM_GAME_NOW = /[?&]from=game\b/.test(location.search);
+    try { if (FROM_GAME_NOW) sessionStorage.setItem('le_from_game', '1'); } catch(e){}
+    let FROM_GAME = FROM_GAME_NOW;
+    try { FROM_GAME = FROM_GAME || sessionStorage.getItem('le_from_game') === '1'; } catch(e){}
+    function gameEv(event, extra){
+      if (!FROM_GAME) return;
+      try{ fetch(T_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(Object.assign({event, source:'home-coin-game', timestamp:new Date().toISOString()}, extra||{}))}).catch(()=>{}); }catch(e){}
+    }
+    if (FROM_GAME_NOW) gameEv('game_test_opened');
+    // answers — бали за запитання 1–5, priority — 1, 2 або 3; _g — прийшли з гри
+    function botLink(answers, priority){ return BOT + '?start=t_' + answers.join('') + '_' + priority + (FROM_GAME ? '_g' : ''); }
 
     function renderQ(){
       const [title, opts] = Q[cur];
@@ -680,10 +691,13 @@
       const link = botLink(pts, priority);
       $('tBotBtn').href = link;
       const answers = pts.join(',') + ' · пріоритет ' + priority;
-      $('tBotBtn').onclick = () => ev('test_to_bot', { code: link.split('start=')[1], score, resultKey: lvl.name, answers });
+      $('tBotBtn').onclick = () => { ev('test_to_bot', { code: link.split('start=')[1], score, resultKey: lvl.name, answers }); gameEv('game_test_to_bot', { score }); };
       $('tBar').style.width = '100%';
       show('t-result');
-      if (send) ev('test_result', { code: link.split('start=')[1], score, level: lvl.name, resultKey: lvl.name, answers, priority });
+      if (send){
+        ev('test_result', { code: link.split('start=')[1], score, level: lvl.name, resultKey: lvl.name, answers, priority });
+        gameEv('game_test_done', { score, level: lvl.name });
+      }
     }
 
     $('tStart').addEventListener('click', () => { ev('test_start'); show('t-quiz'); renderQ(); });

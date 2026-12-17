@@ -722,35 +722,33 @@
   }
   .le-hint.is-on{opacity:1; transform:translate(-50%,0);}
 
-  .le-expense{
-    position:fixed; left:0; right:0; bottom:0; z-index:59; height:46px; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(180deg,#7A1F1A,#4E1411); color:#fff; transform:translateY(100%); transition:transform .35s;
-  }
-  .le-expense.is-on{transform:none;}
-  .le-expense b{position:absolute; left:24px; font:800 .8rem 'Montserrat',sans-serif; letter-spacing:.08em;}
-  .le-expense span{background:#fff; color:#7A1F1A; padding:5px 14px; border-radius:100px; font:700 .84rem 'Inter',sans-serif;}
-
   .le-wallet-found{font:600 .7rem 'Inter',sans-serif; color:var(--navy); background:rgba(255,255,255,.9); padding:1px 8px; border-radius:100px;}
-  .le-tip{
-    position:fixed; left:50%; bottom:24px; z-index:62; width:min(440px, calc(100vw - 150px));
-    transform:translate(-50%,30px); opacity:0; pointer-events:none;
-    background:#fff; color:var(--navy); border-radius:16px; padding:12px 16px 12px 52px;
-    box-shadow:0 16px 36px -14px rgba(27,51,88,.45); border:1px solid var(--line);
-    font:500 .9rem/1.45 'Inter',sans-serif; transition:opacity .35s, transform .35s;
+  /* Плашка над гаманцем: поради, витрати, подарунок — там, куди летить монетка і дивляться очі */
+  .le-plate{
+    position:fixed; right:22px; bottom:160px; z-index:62; width:min(300px, calc(100vw - 24px));
+    background:#fff; color:var(--navy); border:1px solid var(--line); border-radius:16px;
+    padding:11px 14px 12px 50px; font:500 .88rem/1.42 'Inter',sans-serif;
+    box-shadow:0 16px 36px -14px rgba(27,51,88,.45);
+    opacity:0; transform:translateY(10px); transition:opacity .3s, transform .3s; pointer-events:none;
   }
-  .le-tip.is-on{opacity:1; transform:translate(-50%,0);}
-  .le-tip small{display:block; font:700 .68rem 'Montserrat',sans-serif; color:var(--green); letter-spacing:.04em; margin-bottom:2px;}
-  .le-tip img{position:absolute; left:12px; top:50%; width:30px; height:30px; margin-top:-15px;}
-  .le-gift{
-    position:fixed; left:50%; bottom:24px; z-index:63; width:min(420px, calc(100vw - 24px));
-    transform:translate(-50%,40px); opacity:0; transition:opacity .4s, transform .4s;
-    background:#fff; border-radius:20px; padding:20px 22px; text-align:center;
-    box-shadow:0 24px 50px -16px rgba(27,51,88,.5); border:2px solid var(--le-gold);
+  .le-plate.is-on{opacity:1; transform:none; pointer-events:auto;}
+  .le-plate::after{
+    content:''; position:absolute; bottom:-7px; right:var(--tail, 40px); width:14px; height:14px;
+    background:inherit; border-right:1px solid var(--line); border-bottom:1px solid var(--line); transform:rotate(45deg);
   }
-  .le-gift.is-on{opacity:1; transform:translate(-50%,0);}
-  .le-gift h3{font-size:1.1rem; margin:0 0 6px;}
-  .le-gift p{font-size:.92rem; color:rgba(27,51,88,.75); margin:0 0 14px;}
-  .le-gift .le-x{position:absolute; top:6px; right:10px; background:none; border:0; font-size:1.5rem; color:rgba(27,51,88,.5); cursor:pointer;}
+  .le-plate small{display:block; font:700 .68rem 'Montserrat',sans-serif; color:var(--green); letter-spacing:.04em; margin-bottom:2px;}
+  .le-plate > img{position:absolute; left:11px; top:12px; width:30px; height:30px;}
+  .le-plate .le-ico{position:absolute; left:12px; top:10px; font-size:1.5rem; line-height:1;}
+  .le-plate.exp{background:#7A1F1A; color:#fff; border-color:#7A1F1A;}
+  .le-plate.exp::after{border-color:#7A1F1A;}
+  .le-plate.exp small{color:#FFD9D4;}
+  .le-plate.exp b{font-weight:800;}
+  .le-plate.gift{border:2px solid var(--le-gold);}
+  .le-plate.gift::after{border-color:var(--le-gold); border-width:0 2px 2px 0; border-style:solid;}
+  .le-plate .btn-primary{display:inline-block; margin-top:9px; padding:9px 16px; font-size:.86rem;}
+  .le-plate .le-x{position:absolute; top:2px; right:6px; background:none; border:0; font-size:1.3rem; color:rgba(27,51,88,.45); cursor:pointer; padding:4px; line-height:1;}
+  .le-plate.swap{animation:le-swap .3s;}
+  @keyframes le-swap{from{opacity:.2; transform:translateY(6px);}}
   .le-gift-link{display:inline-block; margin-top:12px; color:#fff; font-weight:600; text-decoration:underline;}
   .le-final{
     position:fixed; inset:0; z-index:9990; display:flex; align-items:center; justify-content:center;
@@ -790,13 +788,12 @@
     .le-coin{width:40px; height:40px;}
     .le-wallet{right:12px; bottom:12px;}
     .le-wallet-body{width:60px; height:42px;}
-    .le-expense b{display:none;}
-    .le-tip{left:12px; width:calc(100vw - 110px); transform:translateY(30px); bottom:12px;}
-    .le-tip.is-on{transform:none;}
+    .le-plate{right:12px; font-size:.84rem;}
   }
   @media (prefers-reduced-motion: reduce){
     .le-coin, .le-coin::before, .le-coin::after, .le-coin .le-shine::before, .le-tap{animation:none;}
     .le-stage.pour .le-wallet-body{animation:none;}
+    .le-plate, .le-plate.swap{transition:none; animation:none;}
   }
 </style>
 
@@ -814,9 +811,9 @@
 <script>
 (function(){
   var SIGN = 'assets/coin-sign.png';
-  var TEST_URL = 'marathon.html#test';
-  // Подарунок за всі 8 монеток — гайд «Фінансова опора» на сайті
-  var GIFT_URL = 'https://t.me/LifeEnergyUA_bot?start=guide';
+  var TEST_URL = 'marathon.html?from=game#test';
+  // Подарунок за всі 8 монеток — гайд «Фінансова опора» в боті (за номер телефону)
+  var GIFT_URL = 'https://t.me/LifeEnergyUA_bot?start=guide_game';
   // Статистика гри йде в ту саму таблицю, що й тест
   var STATS_URL = 'https://script.google.com/macros/s/AKfycbxwoP-eRqDJpCK4MIzkr0fluyzXQ5OLc52nH6m287D8XHOQI7B45aNfCHixUoHiy6Vpcg/exec';
   function track(event, extra){
@@ -867,40 +864,63 @@
   var countEl = wallet.querySelector('.le-wallet-count');
   var foundEl = wallet.querySelector('.le-wallet-found');
 
-  var tip = document.createElement('div');
-  tip.className = 'le-tip';
-  tip.setAttribute('aria-live', 'polite');
-  document.body.appendChild(tip);
-  var tipTimer;
+  // --- Плашка над гаманцем: усі повідомлення по черзі ---
+  var plate = document.createElement('div');
+  plate.className = 'le-plate';
+  plate.setAttribute('aria-live', 'polite');
+  document.body.appendChild(plate);
+  var queue = [], cur = null, curAt = 0, plateTimer, TIP_MIN = 2600;
+
+  function placePlate(){
+    var w = wallet.getBoundingClientRect();
+    plate.style.bottom = (window.innerHeight - w.top + 12) + 'px';
+    var right = parseFloat(getComputedStyle(plate).right) || 0;
+    var tail = window.innerWidth - (w.left + w.width / 2) - right - 8;
+    plate.style.setProperty('--tail', Math.max(14, tail) + 'px');
+  }
+  function say(item){
+    // Показуємо лише найсвіжішу пораду; «Витрати» і подарунок не губляться
+    if (item.kind === 'tip') queue = queue.filter(function(q){ return q.kind !== 'tip'; });
+    queue.push(item);
+    if (!cur){ nextMsg(); return; }
+    if (cur.kind === 'tip'){
+      // нова порада замінює стару одразу; «Витрати» й подарунок чекають, поки порада встигне прочитатися
+      var wait = queue[0].kind === 'tip' ? 0 : Math.max(0, TIP_MIN - (Date.now() - curAt));
+      clearTimeout(plateTimer);
+      plateTimer = setTimeout(nextMsg, wait);
+    }
+  }
+  function nextMsg(){
+    clearTimeout(plateTimer);
+    var it = queue.shift();
+    if (!it){ cur = null; plate.classList.remove('is-on'); return; }
+    cur = it; curAt = Date.now();
+    plate.className = 'le-plate ' + (it.kind || '');
+    plate.innerHTML = it.html;
+    placePlate();
+    void plate.offsetWidth;
+    plate.classList.add('is-on', 'swap');
+    var x = plate.querySelector('.le-x');
+    if (x) x.addEventListener('click', nextMsg);
+    if (it.onShow) it.onShow();
+    var waiting = queue.some(function(q){ return q.kind !== 'tip'; });
+    plateTimer = setTimeout(nextMsg, it.kind === 'tip' && waiting ? TIP_MIN : it.ms);
+  }
+  window.addEventListener('resize', function(){ if (cur) placePlate(); });
+
   function showTip(n){
-    tip.innerHTML = '<img src="'+SIGN+'" alt=""><small>ПОРАДА ' + n + ' З ' + TOTAL + '</small>';
-    tip.appendChild(document.createTextNode(TIPS[(n - 1) % TIPS.length]));
-    tip.classList.add('is-on');
-    clearTimeout(tipTimer);
-    tipTimer = setTimeout(function(){ tip.classList.remove('is-on'); }, 5000);
+    say({kind:'tip', ms:6500, html:'<img src="'+SIGN+'" alt=""><small>ПОРАДА ' + n + ' З ' + TOTAL + '</small>' + TIPS[(n - 1) % TIPS.length]});
   }
 
   function showGift(){
-    var g = document.createElement('div');
-    g.className = 'le-gift';
-    g.setAttribute('role', 'dialog');
-    g.setAttribute('aria-label', 'Подарунок');
-    g.innerHTML = '<button class="le-x" aria-label="Закрити">×</button>'+
-      '<h3>🎁 Ви знайшли всі ' + TOTAL + ' монет!</h3>'+
-      '<p>Дякуємо, що дочитали. Ваш подарунок — гайд «Фінансова опора: 7 кроків до порядку в грошах» від Ірини Демидової та Олександра Попова. Бот у Telegram надішле його одразу.</p>'+
-      '<a class="btn-primary" href="'+GIFT_URL+'" target="_blank" rel="noopener">Отримати гайд у Telegram</a>';
-    document.body.appendChild(g);
-    requestAnimationFrame(function(){ g.classList.add('is-on'); });
-    function close(){ g.classList.remove('is-on'); setTimeout(function(){ g.remove(); }, 400); }
-    g.querySelector('.le-x').addEventListener('click', close);
-    g.querySelector('a').addEventListener('click', function(){ track('game_gift_click'); close(); });
-    setTimeout(close, 15000);
+    say({kind:'gift', ms:15000, html:
+      '<button class="le-x" aria-label="Закрити">×</button><span class="le-ico">🎁</span>'+
+      '<small>ВСІ ' + TOTAL + ' МОНЕТ ЗНАЙДЕНО</small>Ваш подарунок — гайд «Фінансова опора: 7 кроків до порядку в грошах».'+
+      '<br><a class="btn-primary" href="'+GIFT_URL+'" target="_blank" rel="noopener">Отримати гайд у Telegram</a>',
+      onShow: function(){
+        plate.querySelector('a').addEventListener('click', function(){ track('game_gift_click', {from:'plate'}); nextMsg(); });
+      }});
   }
-
-  var expenseBar = document.createElement('div');
-  expenseBar.className = 'le-expense';
-  expenseBar.innerHTML = '<b>ВИТРАТИ</b><span></span>';
-  document.body.appendChild(expenseBar);
 
   var hint = document.createElement('div');
   hint.className = 'le-hint';
@@ -934,16 +954,13 @@
   }
 
   function expense(name){
-    expenseBar.querySelector('span').textContent = '− ' + name;
-    expenseBar.classList.add('is-on');
-    setTimeout(function(){
-      var r = walletBody.getBoundingClientRect();
-      var bar = expenseBar.getBoundingClientRect();
-      flyCoin({left:r.left+14, top:r.top}, {left:bar.left+bar.width/2-20, top:bar.top, width:40, height:40});
-      saved = Math.max(0, saved - 1);
-      bump(-1);
-    }, 500);
-    setTimeout(function(){ expenseBar.classList.remove('is-on'); }, 2400);
+    say({kind:'exp', ms:3400, html:'<span class="le-ico">💸</span><small>ВИТРАТИ</small><b>' + name + '</b>: мінус одна монетка з гаманця',
+      onShow: function(){
+        var r = walletBody.getBoundingClientRect(), p = plate.getBoundingClientRect();
+        flyCoin({left:r.left + 14, top:r.top}, {left:p.left + 20, top:p.top, width:30, height:30});
+        saved = Math.max(0, saved - 1);
+        bump(-1);
+      }});
   }
 
   function collect(btn){
@@ -961,12 +978,11 @@
         var tap = document.querySelector('.le-tap'); if (tap) tap.remove();
       }
       if (collected === TOTAL){
-        tip.classList.remove('is-on');
         track('game_all_coins');
-        setTimeout(showGift, 600);
+        showGift();
       } else {
         showTip(collected);
-        if (EXPENSES[collected]) setTimeout(function(){ expense(EXPENSES[collected]); }, 700);
+        if (EXPENSES[collected]) expense(EXPENSES[collected]);
       }
     });
   }
@@ -1034,6 +1050,7 @@
     try { sessionStorage.setItem('le_game_final', '1'); } catch(e){}
     track('game_final_shown', {score: collected, saved: saved});
     wallet.classList.remove('is-on');
+    queue = []; nextMsg();
 
     var ov = document.createElement('div');
     ov.className = 'le-final';
@@ -1084,8 +1101,8 @@
           });
         }
         bottom.innerHTML = save
-          ? '<div class="q">Розумне рішення!</div><p>Заощадження — перший крок до фінансової свободи. Перевірте за 3 хвилини, наскільки лад у ваших фінансах і з чого почати саме вам.</p>'
-          : '<div class="q">Гаманець спорожнів</div><p>Саме так, непомітно, зникає більшість грошей. Дізнайтесь за 3 хвилини, куди витікають саме ваші — і як це змінити.</p>';
+          ? '<div class="q">Розумне рішення!</div><p>Як примножити заощадження? Тест — 3 хвилини.</p>'
+          : '<div class="q">Гаманець спорожнів</div><p>Як витрачати, щоб лишалось? Тест — 3 хвилини.</p>';
         bottom.innerHTML += '<a class="btn-primary" href="'+TEST_URL+'">Пройти безкоштовний тест →</a><button class="le-back">Повернутись на сайт</button>';
         bottom.classList.remove('le-fade'); void bottom.offsetWidth; bottom.classList.add('le-fade');
         if (collected === TOTAL){
