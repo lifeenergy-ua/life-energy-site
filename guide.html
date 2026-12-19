@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фінансова опора: 7 кроків до порядку в грошах — Life Energy</title>
+<meta name="description" content="Практичний путівник для українців від Life Energy: фінансова картина, особистий мінімум, резерв, борги, захист, цілі, цифрова безпека і план на 30 днів.">
+<meta property="og:title" content="Фінансова опора: 7 кроків до порядку в грошах — гайд Life Energy">
+<meta property="og:description" content="Безкоштовний практичний путівник: фінансова картина, резерв, борги, захист, цілі, цифрова безпека і план на 30 днів.">
+<meta property="og:image" content="https://lifeenergy-ua.github.io/life-energy-site/assets/founders.jpg">
+<meta property="og:url" content="https://lifeenergy-ua.github.io/life-energy-site/gaid/">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0A478D; --green:#317A29; --gold:#D9A916; --gray:#F5F3EF; --ink:#2B2B2B;
+    --muted:#5E6670; --line:#E4DFD6; --pale-green:#EDF4EA; --pale-blue:#EAF1F9;
+  }
+  *{box-sizing:border-box; min-width:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:70px;}
+  body{margin:0; background:var(--gray); color:var(--ink); font:16.5px/1.6 'Golos Text','Segoe UI',Arial,sans-serif; overflow-x:clip;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif; color:var(--blue); line-height:1.15; margin:0 0 .45em;}
+  h2{font-size:clamp(1.6rem,3.4vw,2.3rem);}
+  h3{font-size:1.25rem; margin-top:1.4em;}
+  p{margin:0 0 .9em;}
+  a{color:var(--blue);}
+  ul,ol{padding-left:1.25em; margin:0 0 1em;} li{margin-bottom:.4em;}
+
+  .bar{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+  .bar-in{max-width:980px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:14px;}
+  .bar img{height:34px; width:auto;}
+  .bar nav{display:flex; gap:6px; overflow-x:auto; flex:1; scrollbar-width:none;}
+  .bar nav a{flex:none; text-decoration:none; font-size:.82rem; font-weight:600; color:var(--blue); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--line);}
+  .bar nav a:hover{border-color:var(--green); color:var(--green);}
+  .btn{display:inline-flex; align-items:center; gap:8px; border:0; border-radius:100px; padding:11px 20px; font:700 .92rem 'Golos Text',sans-serif; cursor:pointer; text-decoration:none; background:var(--green); color:#fff; white-space:nowrap;}
+  .btn:hover{background:#26621F;}
+  .btn.light{background:#fff; color:var(--green); border:1.5px solid var(--green);}
+
+  main{max-width:980px; margin:0 auto; padding:0 20px 60px;}
+  .page{background:#fff; border-radius:22px; padding:clamp(24px,5vw,52px); margin-top:24px; box-shadow:0 18px 44px -30px rgba(10,71,141,.35);}
+
+  .cover{background:linear-gradient(140deg,#0A478D 0%,#1B6A8F 55%,#317A29 100%); color:#fff; position:relative; overflow:hidden;}
+  .cover::after{content:""; position:absolute; right:-120px; bottom:-140px; width:420px; height:420px; border-radius:50%; border:2px solid rgba(217,169,22,.55);}
+  .cover .kick{font-weight:700; letter-spacing:.06em; font-size:.85rem; color:#F3DE8E; margin-bottom:18px;}
+  .cover h1{color:#fff; font-size:clamp(2.8rem,9vw,5.2rem); line-height:.95; margin:0 0 10px;}
+  .cover .sub{font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.3rem,3vw,1.8rem); margin-bottom:16px;}
+  .cover .lede{max-width:44ch; font-size:1.05rem; opacity:.92;}
+  .steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:28px 0 26px; position:relative; z-index:1;}
+  .steps a{display:flex; gap:10px; align-items:center; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:12px; color:#fff; text-decoration:none; font-weight:600; font-size:.92rem;}
+  .steps a:hover{background:rgba(255,255,255,.2);}
+  .steps b{flex:none; width:30px; height:30px; border-radius:50%; background:var(--gold); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:.9rem;}
+  .steps a.d30 b{width:auto; padding:0 8px; border-radius:100px;}
+  .cover .foot{position:relative; z-index:1; font-size:.86rem; opacity:.85; border-top:1px solid rgba(255,255,255,.25); padding-top:14px;}
+  .cover-actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; position:relative; z-index:1;}
+  .cover-actions .btn{background:var(--gold); color:var(--ink);}
+  .cover-actions .btn.light{background:transparent; color:#fff; border-color:rgba(255,255,255,.6);}
+
+  .step-head{display:flex; gap:18px; align-items:flex-start; margin-bottom:18px;}
+  .step-num{flex:none; width:64px; height:64px; border-radius:50%; background:var(--blue); color:#fff; font:700 2rem 'Playfair Display',serif; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 4px #fff, 0 0 0 6px var(--gold);}
+  .step-head h2{margin-bottom:6px;}
+  .result{display:inline-block; background:var(--pale-green); color:var(--green); font-weight:600; border-radius:10px; padding:6px 12px; font-size:.95rem;}
+  .ws-tag{display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.05em; color:var(--gold); border:1.5px solid var(--gold); border-radius:100px; padding:3px 12px; margin-bottom:10px;}
+  .note{border-radius:14px; padding:14px 18px; margin:16px 0; background:var(--pale-blue); border-left:4px solid var(--blue);}
+  .note.gold{background:#FFF8E3; border-left-color:var(--gold);}
+  .note.green{background:var(--pale-green); border-left-color:var(--green);}
+  .note.red{background:#FBEDEA; border-left-color:#B3261E;}
+  .note b:first-child{color:var(--blue);}
+  .note.red b:first-child{color:#B3261E;}
+  .formula{text-align:center; font-family:'Playfair Display',serif; font-size:clamp(1.1rem,2.6vw,1.4rem); color:var(--blue); background:var(--gray); border-radius:14px; padding:16px; margin:16px 0;}
+  .formula small{display:block; font-family:'Golos Text',sans-serif; font-size:.9rem; color:var(--muted); margin-top:4px;}
+  .scroll{overflow-x:auto; margin:14px 0 18px;}
+  table{width:100%; border-collapse:collapse; font-size:.93rem;}
+  th{background:var(--blue); color:#fff; text-align:left; padding:9px 11px; font-weight:600;}
+  th:first-child{border-radius:10px 0 0 0;} th:last-child{border-radius:0 10px 0 0;}
+  td{padding:8px 11px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#FBFAF7;}
+  td.n{width:36px; color:var(--muted);}
+  tr.total td{font-weight:700; background:var(--pale-green);}
+  .f{width:100%; min-width:90px; border:0; border-bottom:1.5px dashed #BFB7A8; background:transparent; font:inherit; font-size:16px; color:var(--blue); padding:3px 2px;}
+  .f:focus{outline:none; border-bottom-color:var(--green); background:var(--pale-green);}
+  .line{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; margin:10px 0;}
+  .line span{font-weight:600;}
+  .line .f{flex:1 1 220px;}
+  .ck{display:flex; gap:10px; align-items:flex-start; padding:7px 0; cursor:pointer;}
+  .ck input{flex:none; width:20px; height:20px; margin-top:3px; accent-color:var(--green);}
+  .two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px;}
+  .card{background:var(--gray); border-radius:14px; padding:16px 18px;}
+  .card h4{margin:0 0 6px; color:var(--blue); font-size:1rem;}
+  .rules{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:14px 0;}
+  .rules .card{border-top:4px solid var(--gold);}
+  .big-total{font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--blue); margin:14px 0;}
+  .big-total .f{max-width:260px; font-size:1.1rem;}
+  .src li{word-break:break-word; font-size:.9rem;}
+  .small{font-size:.86rem; color:var(--muted);}
+  .final-cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+  .saved{font-size:.8rem; color:var(--muted);}
+
+  @media (max-width:720px){
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .two,.rules{grid-template-columns:1fr;}
+    .bar .btn span{display:none;}
+    .step-num{width:52px; height:52px; font-size:1.6rem;}
+  }
+  @media print{
+    @page{margin:14mm;}
+    body{background:#fff; font-size:11.5pt;}
+    .bar,.cover-actions,.final-cta,.saved{display:none !important;}
+    main{max-width:none; padding:0;}
+    .page{box-shadow:none; border-radius:0; padding:0; margin:0; break-before:page;}
+    .page:first-child{break-before:auto;}
+    .cover{-webkit-print-color-adjust:exact; print-color-adjust:exact; padding:18mm 14mm; border-radius:12px;}
+    th,.step-num,.note,.formula,.result,.card,tr.total td{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    tr,.note,.card,.formula{break-inside:avoid;}
+    .scroll{overflow:visible;}
+    .f{color:#000;}
+    a{color:inherit; text-decoration:none;}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a href="index.html" aria-label="Life Energy — на головну"><img src="assets/logo.png" alt="Life Energy"></a>
+  <nav aria-label="Кроки гайда">
+    <a href="#s1" title="Фінансова картина">1</a><a href="#s2" title="Особистий мінімум">2</a><a href="#s3" title="Резерв">3</a><a href="#s4" title="Борги">4</a><a href="#s5" title="Захист">5</a><a href="#s6" title="Цілі та зростання">6</a><a href="#s7" title="Цифрова безпека">7</a><a href="#plan30" title="30 днів до системи">30</a>
+  </nav>
+  <button class="btn" type="button" data-print>⤓ <span>Зберегти PDF</span></button>
+</div></div>
+
+<main>
+
+<!-- ОБКЛАДИНКА -->
+<section class="page cover">
+  <p class="kick">ПРАКТИЧНИЙ ПУТІВНИК ДЛЯ УКРАЇНЦІВ</p>
+  <h1>Фінансова<br>опора</h1>
+  <p class="sub">7 кроків до порядку в грошах</p>
+  <p class="lede">Побачте реальну фінансову картину, створіть резервний план, упорядкуйте борги, захистіть родину та визначте наступний крок.</p>
+  <div class="steps">
+    <a href="#s1"><b>1</b>Фінансова картина</a>
+    <a href="#s2"><b>2</b>Особистий мінімум</a>
+    <a href="#s3"><b>3</b>Резерв</a>
+    <a href="#s4"><b>4</b>Борги</a>
+    <a href="#s5"><b>5</b>Захист</a>
+    <a href="#s6"><b>6</b>Цілі та зростання</a>
+    <a href="#s7"><b>7</b>Цифрова безпека</a>
+    <a href="#plan30" class="d30"><b>30</b>Днів до системи</a>
+  </div>
+  <div class="cover-actions">
+    <button class="btn" type="button" data-print>⤓ Зберегти або роздрукувати PDF</button>
+    <a class="btn light" href="#start">Почати читати ↓</a>
+  </div>
+  <p class="saved" style="color:#fff; opacity:.8; position:relative; z-index:1;">Поля в гайді можна заповнювати прямо тут — вони зберігаються лише у вашому браузері.</p>
+  <p class="foot">Life Energy — екосистема фінансової культури та розвитку людини<br>Ірина Демидова • Олександр Попов &nbsp;|&nbsp; Україна • 2026</p>
+</section>
+
+<!-- ВСТУП -->
+<section class="page" id="start">
+  <h2>Цей гайд — про опору, а не про ідеальність</h2>
+  <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.15rem; color:var(--green);">Починайте з тієї точки, у якій перебуваєте сьогодні.</p>
+  <div class="note green"><b>Головна думка.</b> Гроші не визначають цінність людини. Це ресурс і система рішень, якою можна навчитися керувати — поступово, без сорому та без крайнощів.</div>
+  <p>Світові програми фінансової освіти дедалі рідше вимірюють успіх лише рівнем доходу. Справжній фінансовий добробут означає: контролювати поточні гроші, мати змогу пережити непередбачувану подію, рухатися до важливих цілей і зберігати свободу життєвого вибору. Саме ці чотири результати лежать в основі гайда.</p>
+  <h3>Як працювати з гайдом</h3>
+  <ul>
+    <li>Виділіть 60–90 хвилин для першого проходження. Не намагайтеся зробити все за один вечір.</li>
+    <li>Візьміть виписки з банківських рахунків за 30–90 днів, дані про борги, договори та калькулятор.</li>
+    <li>Записуйте реальні цифри. Приблизна, але чесна картина корисніша за «ідеальний» бюджет.</li>
+    <li>Оберіть лише одну дію після кожного кроку. Система зростає з повторюваних малих рішень.</li>
+  </ul>
+  <h3>Три правила Life Energy</h3>
+  <div class="rules">
+    <div class="card"><h4>Без універсальних відсотків</h4>Схеми на кшталт 50/30/20 можуть бути орієнтиром, але не законом. Родина, дохід, здоров’я, житло та умови війни змінюють реальність.</div>
+    <div class="card"><h4>Спочатку стійкість — потім зростання</h4>Резерв, керовані борги й захист важливіші за гонитву за високою дохідністю.</div>
+    <div class="card"><h4>Від довіри до самостійності</h4>Фінансовий радник може допомогти побачити систему, але мета — щоб ви розуміли рішення і могли ними керувати.</div>
+  </div>
+  <div class="note gold"><b>Важливо.</b> Це освітній матеріал, а не персональна інвестиційна, податкова, юридична чи страхова рекомендація. Для значних рішень перевіряйте актуальні умови та звертайтеся до відповідного фахівця.</div>
+</section>
+
+<!-- СВІТОВИЙ ДОСВІД -->
+<section class="page">
+  <h2>Що ми взяли зі світового досвіду</h2>
+  <p class="small">Огляд підходів США, ЄС, Великої Британії, Канади, Австралії, Нової Зеландії, Сінгапуру та України.</p>
+  <div class="scroll"><table>
+    <tr><th>Джерело</th><th>Сильна ідея</th><th>Як адаптовано в гайді</th></tr>
+    <tr><td><b>США — CFPB</b></td><td>Не лише цифри, а 4 результати: контроль, стійкість до удару, цілі, свобода вибору.</td><td>Фінансовий дашборд і перевірка прогресу.</td></tr>
+    <tr><td><b>OECD / ЄС</b></td><td>Знання мають переходити в поведінку: бюджет, борги, ризики, інвестиції, цифрова безпека.</td><td>Кожен крок завершується конкретною дією.</td></tr>
+    <tr><td><b>Австралія / Канада</b></td><td>Прості калькулятори, доступний резерв, планування нерегулярного доходу.</td><td>Формули та робочі таблиці без складної термінології.</td></tr>
+    <tr><td><b>Велика Британія</b></td><td>Фінанси пов’язані з життєвими подіями, захистом сім’ї, пенсією та документами.</td><td>Карта ризиків і сімейна фінансова папка.</td></tr>
+    <tr><td><b>Нова Зеландія</b></td><td>Послідовність: резерв → борги → захист → довгі цілі.</td><td>Стійкість перед інвестуванням.</td></tr>
+    <tr><td><b>Сінгапур</b></td><td>Фінансова система має охоплювати резерв, захист і довгострокове накопичення.</td><td>Єдина система «сьогодні — ризики — майбутнє».</td></tr>
+    <tr><td><b>Україна — НБУ</b></td><td>Контроль сімейних фінансів, боргів і ризиків; заощадження на втрату доходу; захист від шахрайства.</td><td>Воєнна адаптація, перевірка установ, цифрова безпека.</td></tr>
+  </table></div>
+  <div class="note"><b>Чому це потрібно.</b> За Global Findex 2025 лише 56% дорослих у світі можуть надійно знайти додаткові гроші в екстреній ситуації. У ЄС тільки 18% громадян мають високий рівень фінансової грамотності. Отже, проблема не в окремій країні — людям потрібні прості системи, які працюють у реальному житті.</div>
+  <h3>Що ми свідомо не копіювали</h3>
+  <ul>
+    <li>Фіксовані «правильні» відсотки для всіх.</li>
+    <li>Рейтинги конкретних продуктів, валют або інвестицій, які швидко застарівають.</li>
+    <li>Поради, розраховані лише на стабільну зарплату й мирне середовище.</li>
+    <li>Мову провини: «ви забагато витрачаєте», «треба просто відмовитися від кави».</li>
+  </ul>
+</section>
+
+<!-- ДАШБОРД -->
+<section class="page">
+  <h2>Ваш фінансовий дашборд</h2>
+  <p class="small">Заповніть зараз приблизно. Після семи кроків поверніться й уточніть.</p>
+  <div class="scroll"><table>
+    <tr><th>№</th><th>Показник</th><th>Ваше значення</th></tr>
+    <tr><td class="n">1</td><td>Середній чистий дохід родини за місяць</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td class="n">2</td><td>Середні загальні витрати за місяць</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td class="n">3</td><td>Особистий фінансовий мінімум (ОФМ)</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td class="n">4</td><td>Ліквідний резерв, доступний без втрат</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td class="n">5</td><td>Скільки місяців ОФМ покриває резерв</td><td><input class="f" placeholder="міс."></td></tr>
+    <tr><td class="n">6</td><td>Загальна сума боргів</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td class="n">7</td><td>Щомісячні платежі за боргами</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td class="n">8</td><td>Вартість активів</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td class="n">9</td><td>Чистий капітал: активи мінус борги</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td class="n">10</td><td>Головна фінансова ціль на 12 місяців</td><td><input class="f"></td></tr>
+  </table></div>
+  <div class="formula">Місяці фінансової опори = ліквідний резерв ÷ ОФМ<small>Наприклад: 90 000 грн ÷ 30 000 грн = 3 місяці.</small></div>
+  <h3>Швидка самооцінка</h3>
+  <label class="ck"><input type="checkbox"> Я знаю, скільки грошей реально приходить і куди вони йдуть.</label>
+  <label class="ck"><input type="checkbox"> Я можу назвати мінімальну суму, потрібну родині на один місяць.</label>
+  <label class="ck"><input type="checkbox"> Непередбачувана витрата не змусить мене одразу брати новий кредит.</label>
+  <label class="ck"><input type="checkbox"> Я знаю повну вартість своїх боргів і дати платежів.</label>
+  <label class="ck"><input type="checkbox"> Моя родина захищена від ризиків, які ми не можемо покрити самостійно.</label>
+  <label class="ck"><input type="checkbox"> Я розумію, для якої цілі, на який строк і з яким ризиком відкладаю гроші.</label>
+  <label class="ck"><input type="checkbox"> Мої рахунки, документи й цифровий доступ захищені.</label>
+  <div class="note green"><b>Не оцінка, а точка старту.</b> Кількість позначок не говорить, «добре» чи «погано» ви поводитеся з грошима. Вона лише показує, який крок дасть найбільший результат зараз.</div>
+</section>
+
+<!-- КРОК 1 -->
+<section class="page" id="s1">
+  <div class="step-head"><div class="step-num">1</div><div><h2>Побачте повну фінансову картину</h2><span class="result">Результат: одна сторінка з доходами, витратами, активами та зобов’язаннями.</span></div></div>
+  <h3>Починаємо не з економії, а з ясності</h3>
+  <p>Бюджет без повної картини часто не працює: людина скорочує дрібні витрати, але не бачить нерегулярних платежів, податків, боргів або того, скільки насправді приносить бізнес. Ваше перше завдання — зібрати факти.</p>
+  <h3>Чотири блоки фінансової карти</h3>
+  <div class="two">
+    <div class="card"><h4>Доходи</h4>Зарплата після податків, чистий дохід бізнесу, соціальні виплати, оренда, підробітки, підтримка, інші надходження. Кредитні кошти не є доходом.</div>
+    <div class="card"><h4>Витрати</h4>Регулярні, змінні, сезонні та річні. Річну суму поділіть на 12, щоб побачити її місячний вплив.</div>
+    <div class="card"><h4>Активи</h4>Гроші, депозити, інвестиції, майно та бізнес-активи, які мають реальну ринкову вартість.</div>
+    <div class="card"><h4>Зобов’язання</h4>Кредити, розстрочки, позики, податкова заборгованість, борги близьким та інші суми, які треба повернути.</div>
+  </div>
+  <div class="formula">Чистий капітал = усі активи − усі зобов’язання<small>Це фотографія фінансового стану на конкретну дату, а не оцінка людини.</small></div>
+  <h3>Як рахувати нерегулярний дохід</h3>
+  <ul>
+    <li>Візьміть 6–12 місяців, якщо бізнес або заробіток сезонний.</li>
+    <li>Рахуйте чистий дохід після витрат бізнесу й податків, а не всю виручку.</li>
+    <li>Для базового плану використовуйте консервативну суму: нижчу стабільну або обережний середній показник.</li>
+    <li>Особисті та бізнес-гроші тримайте в окремому обліку.</li>
+  </ul>
+  <div class="note gold"><b>Сигнал для дії.</b> Якщо баланс місяця від’ємний, перше завдання — зупинити збільшення розриву. Якщо нульовий — створити навіть невеликий запас. Якщо позитивний — свідомо розподілити залишок між резервом, боргами та цілями.</div>
+</section>
+
+<section class="page">
+  <span class="ws-tag">РОБОЧА СТОРІНКА 1</span>
+  <h2>Моя фінансова карта</h2>
+  <div class="line"><span>Дата заповнення:</span><input class="f" type="text"></div>
+  <h3>Щомісячний рух грошей</h3>
+  <div class="scroll"><table>
+    <tr><th>Категорія</th><th>План, грн</th><th>Факт, грн</th></tr>
+    <tr><td>Стабільні доходи</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Нерегулярні доходи (середнє)</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr class="total"><td>Загальний дохід</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Обов’язкові витрати</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Змінні витрати</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Сезонні / річні витрати ÷ 12</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr class="total"><td>Загальні витрати</td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr class="total"><td>Баланс місяця</td><td><input class="f"></td><td><input class="f"></td></tr>
+  </table></div>
+  <h3>Балансова карта</h3>
+  <div class="scroll"><table>
+    <tr><th>Активи</th><th>Сума, грн</th><th>Зобов’язання</th><th>Сума, грн</th></tr>
+    <tr><td>Гроші на рахунках / готівка</td><td><input class="f"></td><td>Кредити банків</td><td><input class="f"></td></tr>
+    <tr><td>Депозити / ліквідні заощадження</td><td><input class="f"></td><td>Кредитні картки / розстрочки</td><td><input class="f"></td></tr>
+    <tr><td>Інвестиції</td><td><input class="f"></td><td>Позики / борги близьким</td><td><input class="f"></td></tr>
+    <tr><td>Нерухомість / авто</td><td><input class="f"></td><td>Податки / інші зобов’язання</td><td><input class="f"></td></tr>
+    <tr><td>Бізнес-активи / інше</td><td><input class="f"></td><td>Іпотека / заставні борги</td><td><input class="f"></td></tr>
+    <tr class="total"><td>УСІ АКТИВИ</td><td><input class="f"></td><td>УСІ ЗОБОВ’ЯЗАННЯ</td><td><input class="f"></td></tr>
+  </table></div>
+  <p class="big-total">Мій чистий капітал: <input class="f" placeholder="грн"></p>
+  <div class="line"><span>Одна цифра, яку я раніше не бачила / не бачив:</span><input class="f"></div>
+  <div class="line"><span>Одна дія цього тижня:</span><input class="f"></div>
+</section>
+
+<!-- КРОК 2 -->
+<section class="page" id="s2">
+  <div class="step-head"><div class="step-num">2</div><div><h2>Визначте особистий фінансовий мінімум</h2><span class="result">Результат: сума, потрібна саме вашій родині для базового місяця.</span></div></div>
+  <div class="note"><b>Не плутайте.</b> Особистий фінансовий мінімум (ОФМ) — не державний прожитковий мінімум. Це ваша реальна сума обов’язкових витрат для безпечного функціонування родини.</div>
+  <h3>Що входить до ОФМ</h3>
+  <ul>
+    <li>житло: оренда або іпотека, обов’язкові платежі;</li>
+    <li>базове харчування та вода;</li>
+    <li>комунальні послуги, зв’язок та мінімальний інтернет;</li>
+    <li>транспорт, необхідний для роботи й потреб родини;</li>
+    <li>ліки, лікування та базові потреби здоров’я;</li>
+    <li>потреби дітей, літніх людей або інших утриманців;</li>
+    <li>мінімальні обов’язкові платежі за боргами, податками та договорами;</li>
+    <li>критичні витрати, без яких дохід або безпека родини зупиняться.</li>
+  </ul>
+  <div class="formula">ОФМ = сума всіх необхідних витрат базового місяця</div>
+  <h3>Три бюджети замість одного</h3>
+  <div class="scroll"><table>
+    <tr><th>Рівень</th><th>Що це</th><th>Навіщо</th></tr>
+    <tr><td><b>1. Мінімальний</b></td><td>Кризовий режим: тільки необхідне.</td><td>Допомагає пережити втрату доходу або різку зміну умов.</td></tr>
+    <tr><td><b>2. Базовий</b></td><td>Нормальний місяць без надмірностей.</td><td>Дає реалістичний план регулярного життя.</td></tr>
+    <tr><td><b>3. Бажаний</b></td><td>Розвиток, комфорт, подорожі, навчання, благодійність.</td><td>Показує, до якого рівня доходу й системи ви рухаєтесь.</td></tr>
+  </table></div>
+  <h3>Як адаптувати до української реальності</h3>
+  <ul>
+    <li>Для нестабільного доходу плануйте базові витрати від консервативної суми, а надлишок сильного місяця не вважайте постійним.</li>
+    <li>Додайте сезонність: опалення, навчальний рік, лікування, обслуговування авто, податки ФОП, переїзди.</li>
+    <li>Якщо частина витрат у євро або доларах, фіксуйте ціль у валюті зобов’язання, а в бюджеті перераховуйте за актуальним курсом.</li>
+    <li>Окремо передбачте невелику категорію «адаптація»: резервне живлення, мобільність, документи, тимчасове житло.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <span class="ws-tag">РОБОЧА СТОРІНКА 2</span>
+  <h2>Мій особистий фінансовий мінімум</h2>
+  <p class="small">Заповнюйте не «як хотілося б», а за реальними рахунками.</p>
+  <div class="scroll"><table>
+    <tr><th>Категорія</th><th>Мінімум</th><th>Базовий</th><th>Бажаний</th></tr>
+    <tr><td>Житло</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Харчування</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Комунальні послуги та зв’язок</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Транспорт</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Здоров’я та ліки</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Діти / утриманці</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Борги / податки / обов’язкові договори</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Сезонні витрати ÷ 12</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Інше необхідне</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr class="total"><td>РАЗОМ</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+  </table></div>
+  <p class="big-total">Мій ОФМ на місяць = <input class="f" placeholder="грн"></p>
+  <h3>Перевірка реалістичності</h3>
+  <label class="ck"><input type="checkbox"> Я врахувала / врахував сезонні й річні платежі.</label>
+  <label class="ck"><input type="checkbox"> Я не включала / не включав кредити як джерело доходу.</label>
+  <label class="ck"><input type="checkbox"> Для бізнесу я рахую чисті гроші після витрат і податків.</label>
+  <label class="ck"><input type="checkbox"> Сума дозволяє родині функціонувати, а не лише «вижити на папері».</label>
+  <label class="ck"><input type="checkbox"> Партнер або дорослий член родини розуміє цей бюджет.</label>
+  <h3>Мій наступний крок</h3>
+  <div class="line"><span>Категорія, яку треба уточнити:</span><input class="f"></div>
+  <div class="line"><span>Витрата, яку треба планувати щомісяця:</span><input class="f"></div>
+  <div class="line"><span>Дата сімейної розмови про бюджет:</span><input class="f"></div>
+</section>
+
+<!-- КРОК 3 -->
+<section class="page" id="s3">
+  <div class="step-head"><div class="step-num">3</div><div><h2>Створіть резерв у кілька рівнів</h2><span class="result">Результат: гроші на несподіване не змішуються з інвестиціями та відпусткою.</span></div></div>
+  <p>Резерв потрібен не для максимальної дохідності. Його функція — бути доступним, зберігати купівельну спроможність настільки, наскільки це можливо, і не змушувати вас продавати довгі активи або брати дорогий кредит у невдалий момент.</p>
+  <h3>Чотири рівні фінансової опори</h3>
+  <div class="scroll"><table>
+    <tr><th>Рівень</th><th>Орієнтир</th><th>Функція</th></tr>
+    <tr><td><b>1. Оперативні гроші</b></td><td>1–2 тижні необхідних витрат</td><td>Швидкий доступ, платежі під час технічних збоїв.</td></tr>
+    <tr><td><b>2. Стартовий резерв</b></td><td>Перший місяць ОФМ</td><td>Зупиняє автоматичний перехід до кредиту.</td></tr>
+    <tr><td><b>3. Подушка безпеки</b></td><td>Орієнтир 3–6 місяців ОФМ</td><td>Втрата доходу, хвороба, переїзд, ремонт. Строк персональний.</td></tr>
+    <tr><td><b>4. Фонди планових витрат</b></td><td>Окремі суми на відомі події</td><td>Лікування, освіта, податки, авто, свята, переїзд — це не «несподіване».</td></tr>
+  </table></div>
+  <div class="note"><b>Для України.</b> Якщо дохід нерегулярний, у родині один годувальник, є медичні ризики, часті переїзди або фінансові зобов’язання за кордоном, цільовий запас може бути більшим за загальний орієнтир 3–6 місяців.</div>
+  <h3>Де тримати резерв</h3>
+  <ul>
+    <li>Розділіть доступ: невелика сума готівки на технічні збої, оперативні гроші на рахунку, решта — у ліквідних низькоризикових інструментах.</li>
+    <li>Не вкладайте подушку в активи, які можуть різко впасти в ціні або які складно швидко продати.</li>
+    <li>Перевіряйте надійність установи, умови дострокового доступу, комісії, валюту майбутніх витрат і державні гарантії.</li>
+    <li>Майте резервний спосіб платежу та, за можливості, рахунки у двох різних банках.</li>
+  </ul>
+  <div class="note gold"><b>Гарантування вкладів.</b> Станом на дату цього гайда під час воєнного стану та ще три місяці після його завершення гарантується 100% банківських вкладів; далі — 600 000 грн на одного вкладника в одному банку. Умови можуть змінюватися: перевіряйте актуальну інформацію на <a href="https://www.fg.gov.ua/" target="_blank" rel="noopener">fg.gov.ua</a>.</div>
+</section>
+
+<section class="page">
+  <span class="ws-tag">РОБОЧА СТОРІНКА 3</span>
+  <h2>Мій резервний план</h2>
+  <p class="small">Рухайтеся рівнями — від першої доступної суми до повної подушки.</p>
+  <div class="formula">Ціль резерву = ОФМ × обрана кількість місяців</div>
+  <div class="scroll"><table>
+    <tr><th>Показник</th><th>Моє значення</th></tr>
+    <tr><td>Мій ОФМ</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td>Цільова кількість місяців</td><td><input class="f" placeholder="міс."></td></tr>
+    <tr><td>Повна ціль резерву</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td>Уже є в ліквідному резерві</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td>Розрив до цілі</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td>Скільки можу додавати щомісяця</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td>Орієнтовний строк до цілі</td><td><input class="f" placeholder="міс."></td></tr>
+  </table></div>
+  <h3>Мої окремі «конверти»</h3>
+  <div class="scroll"><table>
+    <tr><th>Фонд</th><th>Ціль, грн</th><th>Є зараз</th><th>Щомісяця</th></tr>
+    <tr><td>Оперативний запас</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Стартовий резерв</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Подушка безпеки</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Податки</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Здоров’я</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Освіта / діти</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Переїзд / мобільність</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td>Інше: <input class="f" style="min-width:60px;"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+  </table></div>
+  <h3>Автоматизація</h3>
+  <div class="line"><span>Сума автоматичного переказу, грн:</span><input class="f"></div>
+  <div class="line"><span>Дата переказу після надходження доходу:</span><input class="f"></div>
+  <div class="line"><span>Рахунок / інструмент для резерву:</span><input class="f"></div>
+  <div class="note green"><b>Почніть з доступного.</b> Навіть мала регулярна сума створює нову поведінку. Першою ціллю може бути не «шість місяців», а одна конкретна непередбачувана витрата, яку ви більше не хочете оплачувати кредитом.</div>
+</section>
+
+<!-- КРОК 4 -->
+<section class="page" id="s4">
+  <div class="step-head"><div class="step-num">4</div><div><h2>Візьміть борги під контроль</h2><span class="result">Результат: повна таблиця боргів, обрана стратегія і дата кожного платежу.</span></div></div>
+  <p>Борг — не моральна характеристика. Це зобов’язання з ціною, строком і ризиком. Коли всі цифри зібрані в одному місці, рішення стають спокійнішими й точнішими.</p>
+  <h3>Безпечна послідовність</h3>
+  <ol>
+    <li>Припиніть збільшувати дорогі борги: не закривайте одну швидку позику іншою без повного розрахунку вартості.</li>
+    <li>Захистіть базові потреби родини та критичні обов’язкові платежі.</li>
+    <li>Зберіть усі договори: залишок, реальну річну процентну ставку, комісії, мінімальний платіж, дату, заставу, прострочення.</li>
+    <li>Платіть установлені мінімальні суми за всіма боргами, якщо інше не погоджено з кредитором.</li>
+    <li>Спрямуйте додаткову суму на один пріоритетний борг.</li>
+    <li>Якщо платіж стає неможливим, зверніться до кредитора письмово до прострочення та попросіть варіанти реструктуризації.</li>
+  </ol>
+  <h3>Дві робочі стратегії</h3>
+  <div class="scroll"><table>
+    <tr><th>Метод</th><th>Принцип</th><th>Перевага</th><th>Обмеження</th></tr>
+    <tr><td><b>Лавина</b></td><td>Спочатку борг із найвищою реальною вартістю.</td><td>Зазвичай мінімізує загальні проценти.</td><td>Потрібна дисципліна, результат може бути не одразу помітним.</td></tr>
+    <tr><td><b>Снігова куля</b></td><td>Спочатку найменший залишок.</td><td>Швидка психологічна перемога та менше платежів.</td><td>Може коштувати дорожче за процентами.</td></tr>
+  </table></div>
+  <div class="note red"><b>Коли потрібна допомога.</b> Якщо новий борг оплачує старий, прострочення ростуть, колектори тиснуть або платежі витісняють житло, їжу та лікування — не залишайтеся з проблемою наодинці. Зверніться до кредитора, юриста або фахівця із захисту прав споживачів фінансових послуг.</div>
+</section>
+
+<section class="page">
+  <span class="ws-tag">РОБОЧА СТОРІНКА 4</span>
+  <h2>Карта боргів</h2>
+  <p class="small">Перепишіть дані саме з договорів і застосунків.</p>
+  <div class="scroll"><table>
+    <tr><th>№</th><th>Кредитор</th><th>Залишок</th><th>Повна вартість</th><th>Мін. платіж</th><th>Дата</th></tr>
+    <tr><td class="n">1</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="n">2</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="n">3</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="n">4</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr><td class="n">5</td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td><td><input class="f"></td></tr>
+    <tr class="total"><td></td><td>РАЗОМ</td><td><input class="f"></td><td></td><td><input class="f"></td><td></td></tr>
+  </table></div>
+  <h3>Мій план</h3>
+  <div class="line"><span>Обраний метод: лавина / снігова куля / інший:</span><input class="f"></div>
+  <div class="line"><span>Пріоритетний борг:</span><input class="f"></div>
+  <div class="line"><span>Додатковий платіж щомісяця, грн:</span><input class="f"></div>
+  <div class="line"><span>Дата повного погашення за планом:</span><input class="f"></div>
+  <h3>Перевірка перед новим кредитом</h3>
+  <label class="ck"><input type="checkbox"> Я знаю повну суму, яку поверну, а не лише щомісячний платіж.</label>
+  <label class="ck"><input type="checkbox"> Я перевірила / перевірив реальну річну процентну ставку та всі комісії.</label>
+  <label class="ck"><input type="checkbox"> Платіж витримує мій мінімальний, а не найкращий місячний дохід.</label>
+  <label class="ck"><input type="checkbox"> У мене є план на випадок втрати доходу.</label>
+  <label class="ck"><input type="checkbox"> Я не використовую кредит для фінансування резерву або ризикових інвестицій.</label>
+  <label class="ck"><input type="checkbox"> Я порівняла / порівняв альтернативи та не приймаю рішення під тиском.</label>
+  <div class="note gold"><b>Правило паузи.</b> Для неекстреної покупки в кредит зробіть паузу щонайменше на одну добу, ще раз прочитайте істотні умови й перерахуйте повну вартість.</div>
+</section>
+
+<!-- КРОК 5 -->
+<section class="page" id="s5">
+  <div class="step-head"><div class="step-num">5</div><div><h2>Захистіть дохід, життя, здоров’я та майно</h2><span class="result">Результат: карта ризиків показує, що покриє резерв, а що варто передати страховикові.</span></div></div>
+  <p>Фінансовий захист — це не одна страховка. Це поєднання резерву, договорів, державних гарантій, документів і домовленостей у родині. Страхування має сенс для втрат, які ви не зможете легко покрити власними грошима.</p>
+  <h3>Карта ризиків родини</h3>
+  <div class="scroll"><table>
+    <tr><th>Ризик</th><th>Запитання</th><th>Можливий захист</th></tr>
+    <tr><td><b>Втрата доходу</b></td><td>Що буде, якщо основний дохід зупиниться на 1, 3 або 6 місяців?</td><td>Резерв, кілька джерел доходу, професійні навички.</td></tr>
+    <tr><td><b>Здоров’я / працездатність</b></td><td>Які витрати й втрата доходу можливі?</td><td>Резерв, медичний захист, убезпечення життя та доходу.</td></tr>
+    <tr><td><b>Життя годувальника</b></td><td>Хто залежить від доходу і які борги залишаться?</td><td>Резерв, договір захисту, визначені отримувачі.</td></tr>
+    <tr><td><b>Житло / майно / авто</b></td><td>Яку велику втрату родина не витримає?</td><td>Обов’язкове та добровільне страхування, документи.</td></tr>
+    <tr><td><b>Бізнес</b></td><td>Що зупинить роботу або створить відповідальність?</td><td>Резерв бізнесу, договори, страхування відповідальності.</td></tr>
+    <tr><td><b>Переїзд / подорож</b></td><td>Які медичні, транспортні та правові ризики?</td><td>Документи, резерв, відповідний поліс.</td></tr>
+  </table></div>
+  <h3>Сім запитань перед договором</h3>
+  <ol>
+    <li>Який ризик я хочу покрити і на яку суму?</li>
+    <li>Хто є страховиком і чи є він у реєстрі НБУ? Чи зареєстрований посередник?</li>
+    <li>Що саме вважається страховим випадком?</li>
+    <li>Які винятки, періоди очікування, франшизи та підстави відмови?</li>
+    <li>Скільки коштує захист за весь строк і що станеться при пропуску платежу?</li>
+    <li>Як подати заяву, які документи потрібні та в які строки?</li>
+    <li>Хто отримає виплату і чи актуальні контактні дані?</li>
+  </ol>
+  <div class="note"><b>Принцип.</b> Не купуйте договір лише через обіцяну виплату або дохідність. Спочатку визначте потребу, прочитайте інформаційний документ і договір, перевірте установу та зрозумійте винятки.</div>
+  <div class="line"><span>Найбільший незакритий ризик моєї родини:</span><input class="f"></div>
+  <div class="line"><span>Моя дія для його зменшення:</span><input class="f"></div>
+</section>
+
+<!-- КРОК 6 -->
+<section class="page" id="s6">
+  <div class="step-head"><div class="step-num">6</div><div><h2>Перетворіть мрії на фінансові цілі</h2><span class="result">Результат: кожна ціль має суму, строк, валюту, пріоритет і щомісячний внесок.</span></div></div>
+  <h3>Заощадження та інвестування — не одне й те саме</h3>
+  <p>Заощадження насамперед зберігають доступність грошей для близької цілі. Інвестування приймає ринковий ризик заради потенційного зростання на довшому горизонті. Чим ближче дата цілі, тим важливіші ліквідність і збереження суми.</p>
+  <div class="scroll"><table>
+    <tr><th>Горизонт</th><th>Приклади</th><th>Головний принцип</th></tr>
+    <tr><td><b>До 2 років</b></td><td>Резерв, лікування, навчання, переїзд, велика покупка.</td><td>Висока ліквідність, низький ризик, відповідна валюта.</td></tr>
+    <tr><td><b>3–5 років</b></td><td>Житло, освіта, розвиток бізнесу.</td><td>Баланс доступності, ризику й потенційного доходу.</td></tr>
+    <tr><td><b>5+ років</b></td><td>Пенсія, капітал, довгі сімейні цілі.</td><td>Диверсифікація, регулярність, прийнятний ринковий ризик.</td></tr>
+  </table></div>
+  <div class="note red"><b>Не інвестуйте</b> подушку безпеки, позичені гроші, кошти на базові потреби або суму, яка точно знадобиться найближчим часом.</div>
+  <h3>Фільтр рішення перед будь-якою інвестицією</h3>
+  <label class="ck"><input type="checkbox"> Чи розумію я, звідки виникає дохід?</label>
+  <label class="ck"><input type="checkbox"> Який найгірший реалістичний сценарій і яку частину суми можу втратити?</label>
+  <label class="ck"><input type="checkbox"> Коли й на яких умовах я можу повернути гроші?</label>
+  <label class="ck"><input type="checkbox"> Які комісії, податки, спреди та штрафи?</label>
+  <label class="ck"><input type="checkbox"> У якій валюті моя ціль і в якій валюті ризик?</label>
+  <label class="ck"><input type="checkbox"> Хто регулює постачальника та де перевірити ліцензію?</label>
+  <label class="ck"><input type="checkbox"> Чи не обіцяють мені гарантований високий дохід або «безризикову» швидку вигоду?</label>
+  <div class="formula">Приблизна реальна дохідність ≈ номінальна дохідність − інфляція<small>Фактичний результат також змінюють податки, комісії, курс і ризик.</small></div>
+  <h3>Моя головна ціль</h3>
+  <div class="scroll"><table>
+    <tr><th>Параметр</th><th>Моє рішення</th></tr>
+    <tr><td>Назва цілі</td><td><input class="f"></td></tr>
+    <tr><td>Потрібна сума та валюта</td><td><input class="f"></td></tr>
+    <tr><td>Дата</td><td><input class="f"></td></tr>
+    <tr><td>Уже накопичено</td><td><input class="f"></td></tr>
+    <tr><td>Щомісячний внесок</td><td><input class="f"></td></tr>
+    <tr><td>Де зберігатиму / інвестуватиму</td><td><input class="f"></td></tr>
+  </table></div>
+</section>
+
+<!-- КРОК 7 -->
+<section class="page" id="s7">
+  <div class="step-head"><div class="step-num">7</div><div><h2>Захистіть цифрові гроші та фінансову безперервність</h2><span class="result">Результат: родина знає, що робити при шахрайстві, втраті доступу або вашій відсутності.</span></div></div>
+  <div class="note red"><b>Український ризик.</b> За даними НБУ, збитки від шахрайства з платіжними картками у 2025 році сягнули 1,4 млрд грн, а 90% суми втрат було спричинено соціальною інженерією — коли люди самі передавали злочинцям дані або коди.</div>
+  <h3>Правила цифрової безпеки</h3>
+  <ul>
+    <li>Нікому не повідомляйте PIN, CVV/CVC, одноразові коди, паролі і повні реквізити картки.</li>
+    <li>Не переходьте за посиланнями з повідомлень про «допомогу», «блокування рахунку», «виграш» або «безпечну оплату».</li>
+    <li>Завершіть розмову й самі зателефонуйте банку за номером із застосунку або офіційного сайту.</li>
+    <li>Увімкніть двофакторний захист, сповіщення про операції та унікальні паролі.</li>
+    <li>Для онлайн-покупок використовуйте окрему картку з невеликим залишком і лімітами.</li>
+    <li>Не встановлюйте програми віддаленого доступу на прохання «служби безпеки».</li>
+    <li>Регулярно оновлюйте телефон і банківські застосунки; завантажуйте їх лише з офіційних магазинів.</li>
+  </ul>
+  <h3>Як діяти, якщо дані вже передані</h3>
+  <ol>
+    <li>Негайно припиніть спілкування.</li>
+    <li>Заблокуйте картку або рахунок через офіційний канал банку.</li>
+    <li>Змініть скомпрометовані паролі і завершіть активні сесії.</li>
+    <li>Збережіть повідомлення, номери, посилання й час операцій.</li>
+    <li>Подайте звернення до банку та повідомте кіберполіцію.</li>
+    <li>Попередьте близьких, якщо шахраї можуть писати від вашого імені.</li>
+  </ol>
+  <h3>Сімейна фінансова папка</h3>
+  <p>Створіть захищений перелік установ, договорів, регулярних платежів, контактів і важливих дат. Не зберігайте відкриті паролі та повні секретні дані. Для паролів використовуйте надійний менеджер із налаштованим екстреним доступом.</p>
+  <label class="ck"><input type="checkbox"> Список банків і контактів для блокування.</label>
+  <label class="ck"><input type="checkbox"> Договори кредитів, захисту, оренди та важливі платежі.</label>
+  <label class="ck"><input type="checkbox"> Копії документів у захищеному сховищі.</label>
+  <label class="ck"><input type="checkbox"> Контакти фінансового радника, юриста, бухгалтера та довіреної особи.</label>
+  <label class="ck"><input type="checkbox"> Інструкція: хто й як оплачує базові рахунки, якщо ви тимчасово не можете.</label>
+  <label class="ck"><input type="checkbox"> Дата квартального оновлення папки.</label>
+</section>
+
+<!-- 30 ДНІВ -->
+<section class="page" id="plan30">
+  <h2>Ваш 30-денний план фінансової опори</h2>
+  <p class="small">Одна коротка дія за раз. Мета — не досконалість, а працююча система.</p>
+  <div class="scroll"><table>
+    <tr><th>Період</th><th>Дні</th><th>Дія</th><th>Результат</th><th>✓</th></tr>
+    <tr><td rowspan="3"><b>Тиждень 1</b><br>Ясність</td><td>1–2</td><td>Зібрати виписки, договори, дані про доходи й борги.</td><td>Усі джерела в одному місці.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>3–4</td><td>Порахувати середній дохід і витрати.</td><td>Баланс місяця.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>5–7</td><td>Скласти карту активів і зобов’язань.</td><td>Чистий капітал.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td rowspan="3"><b>Тиждень 2</b><br>Стійкість</td><td>8–10</td><td>Порахувати ОФМ і три бюджети.</td><td>Мінімальний, базовий, бажаний.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>11–12</td><td>Визначити першу ціль резерву.</td><td>Сума й строк.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>13–14</td><td>Налаштувати окремий рахунок і автопереказ.</td><td>Початок резерву.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td rowspan="3"><b>Тиждень 3</b><br>Контроль</td><td>15–17</td><td>Заповнити карту боргів.</td><td>Повна вартість і дати.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>18–19</td><td>Обрати стратегію погашення.</td><td>Пріоритетний борг.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>20–21</td><td>Скласти карту ризиків і перевірити договори.</td><td>Один незакритий ризик.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td rowspan="4"><b>Тиждень 4</b><br>Майбутнє</td><td>22–24</td><td>Описати одну ціль: сума, дата, валюта.</td><td>Щомісячний внесок.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>25–27</td><td>Перевірити цифровий захист і банківські ліміти.</td><td>2FA, сповіщення, окрема картка.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>28–29</td><td>Створити сімейну фінансову папку.</td><td>Контакти, договори, інструкція.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+    <tr><td>30</td><td>Провести 45-хвилинну фінансову зустріч.</td><td>План наступного місяця.</td><td><input type="checkbox" aria-label="Виконано"></td></tr>
+  </table></div>
+  <h3>Як не зірватися після першого місяця</h3>
+  <ul>
+    <li>Прив’яжіть фінансову зустріч до постійної дати — наприклад, першої суботи місяця.</li>
+    <li>Зберігайте всі цифри в одному простому файлі або зошиті.</li>
+    <li>Щомісяця змінюйте лише 1–2 рішення, а не всю систему.</li>
+    <li>Відзначайте прогрес: перші 1 000 грн резерву, закритий борг, оформлена папка — це реальні результати.</li>
+  </ul>
+  <div class="note green"><b>Критерій успіху.</b> Через 30 днів ви можете одним реченням пояснити, де перебуваєте, що захищає родину і який наступний крок фінансуєте.</div>
+</section>
+
+<!-- ЩОМІСЯЧНА ЗУСТРІЧ -->
+<section class="page">
+  <h2>Щомісячна фінансова зустріч: 45 хвилин</h2>
+  <p class="small">Самостійно або разом із партнером / родиною.</p>
+  <div class="scroll"><table>
+    <tr><th>Час</th><th>Блок</th><th>Що обговорити</th></tr>
+    <tr><td>0–5 хв</td><td><b>Спокійний старт</b></td><td>Що цього місяця вдалося? Без звинувачень.</td></tr>
+    <tr><td>5–15 хв</td><td><b>Факт</b></td><td>Доходи, витрати, баланс, великі відхилення.</td></tr>
+    <tr><td>15–25 хв</td><td><b>Стійкість</b></td><td>ОФМ, місяці резерву, борги, наступні великі платежі.</td></tr>
+    <tr><td>25–35 хв</td><td><b>Цілі</b></td><td>Прогрес однієї головної цілі та щомісячний внесок.</td></tr>
+    <tr><td>35–42 хв</td><td><b>Ризики</b></td><td>Договори, документи, цифрова безпека, зміни в родині.</td></tr>
+    <tr><td>42–45 хв</td><td><b>Рішення</b></td><td>Одна відповідальна особа, одна дата, одна наступна дія.</td></tr>
+  </table></div>
+  <h3>Місячний контрольний лист</h3>
+  <label class="ck"><input type="checkbox"> Усі рахунки та обов’язкові платежі враховані.</label>
+  <label class="ck"><input type="checkbox"> Баланс доходів і витрат не погіршився без пояснення.</label>
+  <label class="ck"><input type="checkbox"> Автоматичний внесок у резерв або ціль відбувся.</label>
+  <label class="ck"><input type="checkbox"> Залишки боргів і дати платежів оновлені.</label>
+  <label class="ck"><input type="checkbox"> Майбутні сезонні витрати додані до плану.</label>
+  <label class="ck"><input type="checkbox"> Немає нових незрозумілих підписок, комісій або списань.</label>
+  <label class="ck"><input type="checkbox"> Договори та контактні дані актуальні.</label>
+  <label class="ck"><input type="checkbox"> У родині є одне спільне рішення на наступний місяць.</label>
+  <h3>П’ять цифр місяця</h3>
+  <div class="scroll"><table>
+    <tr><th>Показник</th><th>Значення</th></tr>
+    <tr><td>Баланс місяця</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td>ОФМ</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td>Резерв</td><td><input class="f" placeholder="місяців"></td></tr>
+    <tr><td>Залишок боргів</td><td><input class="f" placeholder="грн"></td></tr>
+    <tr><td>Прогрес головної цілі</td><td><input class="f" placeholder="%"></td></tr>
+  </table></div>
+  <div class="line"><span>Одне рішення на наступний місяць:</span><input class="f"></div>
+</section>
+
+<!-- НАСТУПНИЙ КРОК -->
+<section class="page">
+  <h2>Ваш наступний крок</h2>
+  <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.15rem; color:var(--green);">Фінансова опора починається з чесної картини й зміцнюється практикою.</p>
+  <p>Якщо ви пройшли гайд, у вас уже є більше, ніж набір порад: особистий показник мінімуму, резервна ціль, карта боргів і ризиків, фінансова ціль та план цифрової безпеки.</p>
+  <h3>Оберіть свій формат</h3>
+  <div class="scroll"><table>
+    <tr><th>Ваш запит</th><th>Наступна дія</th></tr>
+    <tr><td>Хочу розібратися самостійно</td><td>Повторюйте фінансову зустріч щомісяця та оновлюйте дашборд.</td></tr>
+    <tr><td>Хочу побачити слабкі місця</td><td>Пройдіть <a href="marathon.html#test">безкоштовний фінансовий тест Life Energy</a>.</td></tr>
+    <tr><td>Хочу практику маленькими кроками</td><td>Приєднайтеся до <a href="marathon.html">«Фітнес-фінанс»</a> — короткого практичного марафону.</td></tr>
+    <tr><td>Потрібен персональний маршрут</td><td>Зверніться до фінансового радника Life Energy для <a href="index.html#analysis">повного фінансового аналізу</a>.</td></tr>
+    <tr><td>Хочу професійні знання</td><td>Ознайомтеся з навчальною траєкторією Life Energy: від <a href="start.html">START</a> до професії фінансового радника.</td></tr>
+  </table></div>
+  <div class="final-cta">
+    <a class="btn" href="marathon.html#test">Пройти безкоштовний тест</a>
+    <a class="btn light" href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">Написати в Telegram</a>
+  </div>
+  <h3>Контакт Life Energy</h3>
+  <p>Telegram: <a href="https://t.me/LifeEnergyUA_bot" target="_blank" rel="noopener">@LifeEnergyUA_bot</a><br>
+  Instagram: <a href="https://instagram.com/irina_demydova" target="_blank" rel="noopener">@irina_demydova</a><br>
+  Засновники: Ірина Демидова та Олександр Попов</p>
+  <div class="note green"><b>Місія Life Energy.</b> Допомагати людині навчитися управляти собою та своїми фінансами, приймати усвідомлені рішення і поступово переходити від фінансової невпевненості до фінансової самостійності.</div>
+  <p class="small">Збережіть гайд і поверніться до нього через 30 днів. Ваші цифри зміняться — і це добре. Фінансова культура живе не в одному правильному бюджеті, а в регулярному циклі: побачити → вирішити → зробити → перевірити.</p>
+</section>
+
+<!-- ДЖЕРЕЛА -->
+<section class="page">
+  <h2>Джерела та актуальність</h2>
+  <p class="small">Гайд побудовано на офіційних матеріалах міжнародних і українських установ.</p>
+  <ol class="src">
+    <li>World Bank — Global Findex Database 2025<br><a href="https://www.worldbank.org/en/publication/globalfindex" target="_blank" rel="noopener">https://www.worldbank.org/en/publication/globalfindex</a></li>
+    <li>CFPB — Financial Well-Being Resources<br><a href="https://www.consumerfinance.gov/consumer-tools/educator-tools/financial-well-being-resources/" target="_blank" rel="noopener">https://www.consumerfinance.gov/consumer-tools/educator-tools/financial-well-being-resources/</a></li>
+    <li>CFPB — Your Money, Your Goals Toolkit<br><a href="https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/" target="_blank" rel="noopener">https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/</a></li>
+    <li>OECD — Financial Education<br><a href="https://www.oecd.org/en/topics/financial-education.html" target="_blank" rel="noopener">https://www.oecd.org/en/topics/financial-education.html</a></li>
+    <li>European Commission — Financial Literacy<br><a href="https://finance.ec.europa.eu/consumer-finance-and-payments/financial-literacy_en" target="_blank" rel="noopener">https://finance.ec.europa.eu/consumer-finance-and-payments/financial-literacy_en</a></li>
+    <li>Australian Securities and Investments Commission — Moneysmart<br><a href="https://moneysmart.gov.au/" target="_blank" rel="noopener">https://moneysmart.gov.au/</a></li>
+    <li>UK MoneyHelper — Beginner’s Guide to Managing Your Money<br><a href="https://www.moneyhelper.org.uk/en/everyday-money/budgeting/beginners-guide-to-managing-your-money" target="_blank" rel="noopener">https://www.moneyhelper.org.uk/en/everyday-money/budgeting/beginners-guide-to-managing-your-money</a></li>
+    <li>Financial Consumer Agency of Canada — Making a Budget<br><a href="https://www.canada.ca/en/financial-consumer-agency/services/make-budget.html" target="_blank" rel="noopener">https://www.canada.ca/en/financial-consumer-agency/services/make-budget.html</a></li>
+    <li>New Zealand Sorted — Emergency Savings<br><a href="https://sorted.org.nz/guides/saving-and-investing/how-to-build-up-your-emergency-savings/" target="_blank" rel="noopener">https://sorted.org.nz/guides/saving-and-investing/how-to-build-up-your-emergency-savings/</a></li>
+    <li>Singapore MoneySense — Basic Financial Planning Guide<br><a href="https://www.moneysense.gov.sg/planning-your-finances-well/" target="_blank" rel="noopener">https://www.moneysense.gov.sg/planning-your-finances-well/</a></li>
+    <li>НБУ — Національна стратегія розвитку фінансової грамотності до 2030 року<br><a href="https://talan.bank.gov.ua/uploads/files/nbu-strategy-fingramotnosti-2030-compressed.pdf" target="_blank" rel="noopener">https://talan.bank.gov.ua/uploads/files/nbu-strategy-fingramotnosti-2030-compressed.pdf</a></li>
+    <li>НБУ — Шахрайство з платіжними картками у 2025 році<br><a href="https://bank.gov.ua/ua/news/all/shahraystvo-z-platijnimi-kartkami-u-2025-rotsi-kilkist-vipadkiv-znizilasya-suma-zbitkiv--zrosla" target="_blank" rel="noopener">https://bank.gov.ua/ua/news/all/shahraystvo-z-platijnimi-kartkami-u-2025-rotsi-kilkist-vipadkiv-znizilasya-suma-zbitkiv--zrosla</a></li>
+    <li>НБУ — Пошук небанківських установ і страхових посередників<br><a href="https://bank.gov.ua/ua/supervision/nonbanks/registers-lists" target="_blank" rel="noopener">https://bank.gov.ua/ua/supervision/nonbanks/registers-lists</a></li>
+    <li>Гаразд — фінансова грамотність від НБУ<br><a href="https://harazd.bank.gov.ua/" target="_blank" rel="noopener">https://harazd.bank.gov.ua/</a></li>
+    <li>Фонд гарантування вкладів фізичних осіб<br><a href="https://www.fg.gov.ua/" target="_blank" rel="noopener">https://www.fg.gov.ua/</a></li>
+  </ol>
+  <h3>Застереження</h3>
+  <p class="small">Матеріал має загальноосвітній характер. Він не враховує індивідуальну фінансову ситуацію, податковий статус, правові обмеження, стан здоров’я, інвестиційний досвід або толерантність до ризику конкретної людини. Умови фінансових продуктів, державних гарантій, оподаткування та регулювання змінюються. Перед рішенням перевіряйте інформацію на офіційних ресурсах і в договорах.</p>
+  <p class="small">Версія: 25 липня 2026 року. © Life Energy. Можна безкоштовно поширювати без зміни змісту та з посиланням на авторів.</p>
+</section>
+
+</main>
+
+<script>
+{
+  // Поля і позначки зберігаються лише в браузері відвідувача
+  const KEY = 'le_guide_opora_v1';
+  let data = {};
+  try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+  const fields = document.querySelectorAll('.f, input[type=checkbox]');
+  fields.forEach((el, i) => {
+    const id = 'g' + i;
+    if (el.type === 'checkbox') el.checked = !!data[id];
+    else if (data[id]) el.value = data[id];
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+      data[id] = el.type === 'checkbox' ? el.checked : el.value;
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {}
+    });
+  });
+  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => {
+    try { window.print(); } catch(e) {}
+  }));
+}
+</script>
+</body>
+</html>
